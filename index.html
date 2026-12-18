@@ -1154,11 +1154,15 @@ body .nds .tb-stars { color:var(--brand-gold); font-size:18px; line-height:1; le
 body .nds h1.tb-h1 { margin:0 auto 18px; max-width:1100px; font-family:var(--brand-heading); font-size:clamp(28px,3.4vw,44px); line-height:1.15; font-weight:800; color:#111; text-transform:none; letter-spacing:-.01em; }
 body .nds .tb-h1 .tb-hl { color:var(--brand-accent); }
 body .nds .tb-lead { max-width:860px; margin:0 auto 26px; font-size:16px; line-height:1.7; color:var(--brand-text); }
-body .nds .tb-usp { list-style:none; margin:0 auto 6px; padding:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; gap:14px 56px; }
-body .nds .tb-usp li { display:flex; align-items:center; gap:10px; margin:0; font-family:var(--brand-heading); font-size:17px; font-weight:700; line-height:1.3; color:#111; }
-body .nds .tb-check { flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--brand-accent); color:var(--brand-on-accent); }
-body .nds .tb-check svg { width:14px; height:14px; }
-body .nds .tb-usp .tip, body .nds .tb-stat .tip { margin-left:2px; }
+body .nds .tb-usp { list-style:none; margin:0 auto 6px; padding:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; gap:10px 32px; }
+body .nds .tb-usp li { display:flex; align-items:center; gap:9px; margin:0; font-family:var(--brand-heading); font-size:15px; font-weight:700; line-height:1.3; color:#111; }
+body .nds .tb-check { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#1A9E5C; color:var(--brand-on-accent); }
+body .nds .tb-check svg { width:13px; height:13px; }
+body .nds .tb-stat .tip { margin-left:2px; }
+body .nds .tb-usp .tip { margin-left:0; }
+body .nds .tb-usp .tip-btn { color:var(--brand-muted); border-color:var(--brand-accent-line); }
+body .nds .tb-usp .tip-btn:hover, body .nds .tb-usp .tip-btn:focus-visible { color:var(--brand-accent); border-color:var(--brand-accent); }
+body .nds .tb-stat .tip-bubble { white-space:normal; }
 body .nds .tb-proof-wrap { background:var(--brand-bg); padding:18px 16px 26px; }
 body .nds .tb-proof { display:flex; justify-content:center; align-items:stretch; gap:14px; max-width:1220px; margin:0 auto; }
 body .nds .tb-photo { flex:none; align-self:stretch; width:170px; min-height:96px; margin:0; border-radius:16px; overflow:hidden; background:var(--brand-accent-pale); }
@@ -1168,7 +1172,7 @@ body .nds .tb-stats.trust-strip { display:flex; align-items:center; position:sta
 body .nds .tb-stat { margin:0; padding:0 14px; border-left:1px solid var(--brand-border); text-align:left; line-height:1.3; }
 body .nds .tb-stat:first-child { padding-left:0; border-left:0; }
 body .nds .tb-stat b { display:block; font-family:var(--brand-heading); font-size:20px; white-space:nowrap; font-weight:800; color:#111; }
-body .nds .tb-stat small { display:inline-flex; align-items:center; max-width:9.5em; font-size:13px; line-height:1.35; color:var(--brand-muted); }
+body .nds .tb-stat small { display:inline-flex; align-items:center; font-size:13px; line-height:1.35; color:var(--brand-muted); white-space:nowrap; }
 body .nds .tb-cta { flex:none; display:flex; flex-direction:column; gap:8px; }
 body .nds .tb-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 20px; border-radius:12px; color:#fff; font:700 16px/1.2 var(--brand-heading); text-decoration:none; white-space:nowrap; transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
 body .nds .tb-btn:hover { color:#fff; transform:translateY(-2px); }
@@ -1193,17 +1197,16 @@ body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; backgro
   body .nds .tb-score > span:first-child { white-space:nowrap; }
   body .nds .tb-stars { font-size:15px; }
   body .nds .tb-lead { font-size:15px; text-align:left; }
-  body .nds .tb-usp li { font-size:15px; }
   body .nds .tb-trust { padding:14px; }
   body .nds .tb-photo { display:none; }
   body .nds .tb-stats.trust-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; width:100%; }
   body .nds .tb-stat { padding:0 6px; white-space:normal; text-align:center; }
   body .nds .tb-stat:first-child { padding-left:6px; }
   body .nds .tb-stat b { font-size:18px; }
-  body .nds .tb-stat small { justify-content:center; }
+  body .nds .tb-stat small { justify-content:center; white-space:normal; }
   body .nds .tb-cta { flex-direction:column; }
 }
-@media (max-width:479px) { body .nds .tb-usp { grid-template-columns:max-content; gap:10px; } }
+@media (max-width:479px) { body .nds .tb-usp { grid-template-columns:max-content; gap:8px; } body .nds .tb-usp li { font-size:14px; } }
 @media (prefers-reduced-motion: reduce) {
   body .nds .tb-btn { transition:none; }
   body .nds .tb-btn:hover { transform:none; }
@@ -1213,6 +1216,9 @@ body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; backgro
 body .nds .info-panel .info-title { margin:0; color:var(--brand-on-accent); font-family:var(--brand-heading);
   font-size:18px; font-weight:700; line-height:1.3; letter-spacing:.04em; text-transform:uppercase; }
 body .nds .info-panel .info-title + .accent-line { width:56px; height:3px; margin:10px 0 14px; }
+/* user 18/12: tên công ty một dòng, khung rộng thêm (cột ảnh hẹp lại) */
+@media (min-width:901px) { body .nds .info-grid { grid-template-columns:minmax(0,2.2fr) minmax(0,1fr); } }
+@media (min-width:1200px) { body .nds .info-tbl td.info-name { white-space:nowrap; } }
 </style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
@@ -1349,7 +1355,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tb-wrap">
 <p class="tb-rating"><span class="tb-g"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đánh giá Google</span></span><span class="tb-score"><span>Điểm <strong>5,0/5</strong> <a class="tb-rating-link" href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="noopener">(5 lượt đánh giá)</a></span><span class="tb-stars" aria-label="5 trên 5 sao">★★★★★</span></span></p>
 <h1 id="tb-h1" class="tb-h1">Công ty <span class="tb-hl">Bảo vệ Ngày &amp; Đêm</span></h1>
-<p class="tb-lead">Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn là chi nhánh của hệ thống Bảo vệ Ngày &amp; Đêm, cung cấp đa dạng các loại hình dịch vụ bảo vệ cho doanh nghiệp, tổ chức và khu dân cư trên toàn TP.HCM cùng các tỉnh lân cận như Tây Ninh, Long An, Bình Dương, Đồng Nai. Từ trụ sở tại xã Xuân Thới Sơn, cửa ngõ Tây Bắc thành phố, chi nhánh điều phối nhân sự đến từng mục tiêu theo hợp đồng.</p>
+<p class="tb-lead">Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp dịch vụ bảo vệ chuyên nghiệp cho doanh nghiệp, tổ chức và khu dân cư tại TP.HCM và các tỉnh lân cận: bảo vệ khu công nghiệp, nhà máy, kho xưởng, tòa nhà, chung cư, văn phòng, bãi giữ xe và ngày Tết. Chi nhánh đặt trụ sở tại 52/7 Nguyễn Văn Bứa, xã Xuân Thới Sơn – cửa ngõ Tây Bắc thành phố, thuộc hệ thống Bảo vệ Ngày &amp; Đêm với hơn 20 chi nhánh và đơn vị thành viên, quản lý theo ISO 9001:2015. Mỗi mục tiêu được khảo sát tận nơi và báo giá riêng.</p>
 <ul class="tb-usp"><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Đội ngũ chuyên nghiệp</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-1" aria-label="Giải thích: Đội ngũ chuyên nghiệp">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-1">Nhân viên được kiểm tra <strong>lý lịch, sức khỏe, phẩm chất đạo đức</strong> trước khi tuyển, huấn luyện nghiệp vụ chuyên sâu và bồi dưỡng định kỳ kỹ năng kiểm soát an ninh, xử lý tình huống, tác phong theo đặc thù từng mục tiêu.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Giám sát 24/7</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-2" aria-label="Giải thích: Giám sát 24/7">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-2">Bộ phận kiểm tra chất lượng cùng <strong>lực lượng cơ động trực 24/7</strong>: kiểm tra đột xuất, tăng cường nhân sự khi cần và phối hợp xử lý tình huống khẩn cấp, khắc phục kịp thời vấn đề phát sinh.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Bảo hiểm đến 26 tỷ/vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-3" aria-label="Giải thích: Bảo hiểm đến 26 tỷ/vụ">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-3">Bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến <strong>26 tỷ đồng/vụ</strong>, bảo vệ quyền lợi khách hàng trước rủi ro thuộc phạm vi bảo hiểm, theo điều khoản và điều kiện của hợp đồng bảo hiểm.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Chuẩn ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-4" aria-label="Giải thích: Chuẩn ISO 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-4">Hệ thống quản lý chất lượng <strong>ISO 9001:2015 do WCERT cấp năm 2025</strong>: chuẩn hóa quy trình từ tổ chức nhân sự, triển khai nghiệp vụ đến kiểm soát và cải tiến chất lượng dịch vụ.</span></span></li></ul>
 </div>
 </section>
@@ -1371,7 +1377,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p id="h2-thong-tin" class="info-title">Thông tin công ty</p>
 <div class="accent-line" aria-hidden="true"></div>
 <table class="info-tbl" aria-labelledby="h2-thong-tin"><tbody>
-<tr><th scope="row">Tên công ty</th><td>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr>
+<tr><th scope="row">Tên công ty</th><td class="info-name">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr>
 <tr><th scope="row">Địa chỉ</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr>
 <tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
 <tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
