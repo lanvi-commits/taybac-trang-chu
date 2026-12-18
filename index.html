@@ -1220,6 +1220,8 @@ body .nds .info-panel .info-title + .accent-line { width:56px; height:3px; margi
 /* user 18/12: tên công ty một dòng, khung rộng thêm (cột ảnh hẹp lại) */
 @media (min-width:901px) { body .nds .info-grid { grid-template-columns:minmax(0,2.2fr) minmax(0,1fr); } }
 @media (min-width:1200px) { body .nds .info-tbl td.info-name { white-space:nowrap; } }
+/* user 18/12 "đừng gạch dưới": SĐT / email / web in the table */
+body .nds .info-tbl a { text-decoration:none; }
 </style>
 <link rel="stylesheet" id="ban-sao-inter" href="ban-sao/inter-hocmon.css" media="all">
 <style id="ban-sao-typo">
