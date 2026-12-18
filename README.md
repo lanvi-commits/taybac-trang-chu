@@ -10,6 +10,6 @@ Chỉ vá những chỗ không nhìn thấy:
 
 Chỉnh thêm theo yêu cầu (18/12): header có nút đỏ **HOTLINE TƯ VẤN 0931 638 768** cuối menu (chép từ mockup Hóc Môn) + đường kẻ dưới header; hiện từ 768px, mobile ẩn (đã có nút gọi nổi).
 
-Hero dựng lại theo bố cục hero trang chủ In Siêu Tốc (18/12): huy hiệu Google · H1 · đoạn mô tả · 6 ý tick (rút từ nội dung trang) · 1 ảnh nền tĩnh (đã bỏ slide + ảnh thứ 2) · dải ảnh nhân viên + logo khách hàng + 4 số liệu (giữ nguyên staging) + nút Hotline / Zalo. Màu, font, tooltip theo hệ Tây Bắc.
+Hero dựng lại theo bố cục hero trang chủ In Siêu Tốc (18/12): huy hiệu Google · H1 · đoạn mô tả · 4 USP (Đội ngũ chuyên nghiệp · Giám sát 24/7 · Bảo hiểm đến 26 tỷ/vụ · Chuẩn ISO 9001:2015, lấy từ mockup Hóc Môn) · 1 ảnh nền tĩnh; dưới hero là 1 khung: ảnh nhân viên + 3 số liệu (23+ năm · 20+ chi nhánh · 1.000+ nhân viên) + nút Hotline / Zalo. Màu, font, tooltip theo hệ Tây Bắc.
 
 Giữ nguyên lỗi của staging: font Inter nạp từ tên miền site thật bị chặn CORS → trang hiện bằng font dự phòng (staging cũng vậy).
