@@ -1244,7 +1244,7 @@ html body .nds #dich-vu-bao-ve .sec-head { margin-bottom:28px; }
 <style id="ban-sao-svc">
 @media (min-width:561px) {
   html body .nds .sl--svc { --sl-cols:4; --sl-gap:24px; }
-  html body .nds .sl--svc .sl-track.svc-grid { grid-template-columns:none; grid-template-rows:none; grid-auto-flow:column;
+  html body .nds .sl--svc .sl-track.svc-grid { grid-template-columns:none; grid-template-rows:repeat(2,auto); grid-auto-flow:column;
     grid-auto-columns:calc((100% - (var(--sl-cols) - 1) * var(--sl-gap)) / var(--sl-cols)); gap:var(--sl-gap);
     padding:6px 4px 12px; scroll-padding-inline:4px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
   html body .nds .sl--svc .svc-card { scroll-snap-align:start; }
@@ -1261,6 +1261,12 @@ html body .nds #dich-vu-bao-ve .sec-head { margin-bottom:28px; }
   html body .nds .sl--svc .rel-nav[hidden] { display:none; }
 }
 @media (min-width:561px) and (max-width:1099px) { html body .nds .sl--svc { --sl-cols:3; } }
+/* user 18/12 "dịch vụ để 2 hàng": desktop 4 x 2 shows all 8 in reading order -> nothing to slide, controls off */
+@media (min-width:1100px) {
+  html body .nds .sl--svc .sl-track.svc-grid { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:none;
+    grid-auto-flow:row; grid-auto-columns:auto; overflow:visible; scroll-snap-type:none; }
+  html body .nds .sl--svc .sl-prev, html body .nds .sl--svc .sl-next, html body .nds .sl--svc .rel-nav { display:none; }
+}
 @media (min-width:561px) and (max-width:799px) { html body .nds .sl--svc { --sl-cols:2; --sl-gap:16px; } }
 html body .nds #dich-vu-bao-ve .svc-all { display:none; }
 @media (prefers-reduced-motion: reduce) { html body .nds .sl--svc .sl-prev, html body .nds .sl--svc .sl-next { transition:none; } }
