@@ -1,10 +1,11 @@
-# Bản sao tĩnh — Trang chủ Bảo vệ Ngày & Đêm – CN Tây Bắc Sài Gòn
+# Bản sao tĩnh — Trang chủ STAGING Bảo vệ Ngày & Đêm – CN Tây Bắc Sài Gòn
 
-Bản sao y nguyên https://baovengayvademtaybacsg.com/ (tải ngày 18/12/2026) để feedback từng phần. Link trang vẫn trỏ về site thật.
+Bản sao y nguyên https://staging.baovengayvademtaybacsg.com/ (tải ngày 18/12/2026) để feedback từng phần. Bản trước đây (sao trang chủ đang chạy) nằm ở commit `ad6661e`.
 
 Chỉ vá những chỗ không nhìn thấy:
+- Menu / footer / nút: link trang trỏ về https://baovengayvademtaybacsg.com/ (staging có khoá đăng nhập)
 - `noindex, nofollow` — không để Google index bản trùng
 - GTM-MM5MNR6V / GTM-KHBWNQ4W / G-D5B3MLPKQH → mã giả — người xem bản sao không lọt vào số liệu thật
-- admin-ajax + wp-json → `.invalid` — form "Đăng kí nhận báo giá", nút liên hệ nổi, chấm sao không gửi gì về site thật
-- script giải mã email Cloudflare đổi sang đường dẫn tương đối
-- bỏ `guest.vary.php` của LiteSpeed (nếu không trang tự tải lại liên tục)
+- admin-ajax + wp-json → `.invalid` — form "Đăng ký nhận báo giá", nút liên hệ nổi, chấm sao không gửi gì đi
+
+Giữ nguyên lỗi của staging: font Inter nạp từ tên miền site thật bị chặn CORS → trang hiện bằng font dự phòng (staging cũng vậy).

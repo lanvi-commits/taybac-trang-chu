@@ -1,0 +1,42 @@
+/*
+Theme Name: Hello Elementor Child
+Theme URI: https://elementor.com/hello-theme/?utm_source=wp-themes&utm_campaign=theme-uri&utm_medium=wp-dash
+Template: hello-elementor
+Author: Elementor Team
+Author URI: https://elementor.com/?utm_source=wp-themes&utm_campaign=author-uri&utm_medium=wp-dash
+Description: A lightweight and minimalist WordPress theme for Elementor page builder.
+Tags: accessibility-ready,flexible-header,custom-colors,custom-menu,custom-logo,featured-images,rtl-language-support,threaded-comments,translation-ready
+Version: 2.8.2.1749129600
+Updated: 2026-06-05 23:03:08
+
+*/
+
+/* Ẩn nút liên hệ trong danh mục "Danh bạ công an" và các bài viết thuộc danh mục */
+body.hide-contact-danh-ba-cong-an #zalo-vr,
+body.hide-contact-danh-ba-cong-an #gom-all-in-one,
+body.category-danh-ba-cong-an #zalo-vr,
+body.category-danh-ba-cong-an #gom-all-in-one {
+  display: none !important;
+}
+.elementor-element.elementor-element-f2cede3 {
+  padding-bottom: 2rem !important;
+}
+
+/*
+ * Safari iOS tự bọc số ĐT / MST thành <a> màu xanh mặc định.
+ * Trên nền footer xanh (#027BAF) → số bị “biến mất”.
+ * Ép link trong footer kế thừa màu chữ (trắng).
+ */
+.elementor-location-footer a,
+.elementor-location-footer a:link,
+.elementor-location-footer a:visited,
+.elementor-location-footer a:hover,
+.elementor-location-footer a:active,
+.elementor-location-footer .elementor-icon-list-text a,
+.elementor-836 a,
+.elementor-836 a:link,
+.elementor-836 a:visited {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none;
+}
