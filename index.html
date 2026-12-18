@@ -523,13 +523,13 @@ window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16
 <link rel='stylesheet' id='widget-spacer-css' href='wp-content/plugins/elementor/assets/css/widget-spacer.min.css?ver=3.32.5' media='all' />
 <link rel='stylesheet' id='elementor-post-812-css' href='wp-content/uploads/elementor/css/post-812.css?ver=1795426495' media='all' />
 <link rel='stylesheet' id='elementor-post-836-css' href='wp-content/uploads/elementor/css/post-836.css?ver=1795426495' media='all' />
-<link rel='stylesheet' id='bvnd-inter-css' href='wp-content/uploads/elementor/google-fonts/css/inter.css?ver=1755501870' media='all' />
+
 <link rel='stylesheet' id='bvnd-nds-home-css' href='wp-content/themes/hello-elementor-child/assets/css/nds-home.css?ver=1795599677' media='all' />
 <link rel='stylesheet' id='mystickyelements-google-fonts-css' href='https://fonts.googleapis.com/css?family=Poppins%3A400%2C500%2C600%2C700&#038;ver=6.8.13' media='all' />
 <link rel='stylesheet' id='font-awesome-css-css' href='wp-content/plugins/mystickyelements/css/font-awesome.min.css?ver=2.3.2' media='all' />
 <link rel='stylesheet' id='mystickyelements-front-css-css' href='wp-content/plugins/mystickyelements/css/mystickyelements-front.min.css?ver=2.3.2' media='all' />
 <link rel='stylesheet' id='intl-tel-input-css' href='wp-content/plugins/mystickyelements/intl-tel-input-src/build/css/intlTelInput.css?ver=2.3.2' media='all' />
-<link rel='stylesheet' id='elementor-gf-local-inter-css' href='wp-content/uploads/elementor/google-fonts/css/inter.css?ver=1755501870' media='all' />
+
 <link rel='stylesheet' id='elementor-icons-shared-0-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
 <link rel='stylesheet' id='elementor-icons-fa-solid-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
 <link rel='stylesheet' id='elementor-icons-fa-regular-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.3' media='all' />
@@ -1218,6 +1218,26 @@ body .nds .info-panel .info-title + .accent-line { width:56px; height:3px; margi
 /* user 18/12: tên công ty một dòng, khung rộng thêm (cột ảnh hẹp lại) */
 @media (min-width:901px) { body .nds .info-grid { grid-template-columns:minmax(0,2.2fr) minmax(0,1fr); } }
 @media (min-width:1200px) { body .nds .info-tbl td.info-name { white-space:nowrap; } }
+</style>
+<link rel="stylesheet" id="ban-sao-inter" href="ban-sao/inter-hocmon.css" media="all">
+<style id="ban-sao-typo">
+/* Cỡ chữ theo trang Hóc Môn (đo 18/12). !important vì nds-home.css có nhiều rule h2/h3 theo từng mục */
+html body .nds h1 { font-size:36px !important; line-height:1.25 !important; font-weight:700 !important; }
+html body .nds h2 { font-size:26px !important; line-height:1.25 !important; }
+html body .nds h3 { font-size:20px !important; line-height:1.25 !important; font-weight:600 !important; }
+html body .nds p { line-height:1.7; }
+html body .nds p:not([class]) { line-height:1.7 !important; }
+html body .nds td, html body .nds th { font-size:14px; line-height:1.5; }
+html body .nds .btn, html body .nds .tb-btn { font-size:15px; }
+html body .elementor-812 .elementor-element.elementor-element-415ea83 .elementor-nav-menu .elementor-item { font-size:15px; font-weight:700; }
+@media (max-width:767px) {
+  html body .nds h2 { font-size:22px !important; }
+  html body .nds h3 { font-size:18px !important; }
+}
+/* Khoảng cách: khung Thông tin công ty → mục Dịch vụ, và đoạn giới thiệu → hàng thẻ dịch vụ */
+html body .nds #thong-tin-cong-ty { padding-bottom:16px; }
+html body .nds #dich-vu-bao-ve { padding-top:28px; }
+html body .nds #dich-vu-bao-ve .sec-head { margin-bottom:28px; }
 </style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">

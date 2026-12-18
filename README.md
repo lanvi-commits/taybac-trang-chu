@@ -14,4 +14,4 @@ Hero dựng lại theo bố cục hero trang chủ In Siêu Tốc (18/12): huy h
 
 Khối Thông tin công ty (18/12): chữ "Thông tin công ty" nhỏ lại, không còn là heading; tên công ty = "Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày & Đêm".
 
-Giữ nguyên lỗi của staging: font Inter nạp từ tên miền site thật bị chặn CORS → trang hiện bằng font dự phòng (staging cũng vậy).
+Font + cỡ chữ theo trang Hóc Môn (taybac-cong-ty-bao-ve, 18/12): nhúng Inter của trang đó (`ban-sao/inter-hocmon.css`) và bỏ 2 link Inter của Elementor (bị chặn CORS trên staging nên trước đây trang hiện bằng font dự phòng) · H1 36 · H2 26/22 · H3 20/18 · chữ 16/1,7 · menu 15 · bảng 14 · nút 15. Rút khoảng cách Thông tin công ty → Dịch vụ → hàng thẻ.
