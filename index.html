@@ -1140,7 +1140,7 @@ body .nds .tb-hero { position:relative; overflow:hidden; padding:40px 0 34px; te
 body .nds .tb-art { position:absolute; inset:24px 40px 24px; z-index:0; border-radius:28px; overflow:hidden; pointer-events:none; }
 body .nds .tb-art::after { content:""; position:absolute; inset:0;
   background:radial-gradient(ellipse 52% 68% at 50% 52%, rgba(221,236,244,.97) 0%, rgba(221,236,244,.93) 62%, rgba(221,236,244,.82) 100%); }
-body .nds .tb-slide { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; opacity:0; transition:opacity .8s ease; }
+body .nds .tb-slide { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; opacity:0; }
 body .nds .tb-slide.is-on { opacity:1; }
 body .nds .tb-wrap { position:relative; z-index:1; max-width:1220px; margin:0 auto; padding:0 16px; }
 body .nds .tb-rating { display:inline-flex; align-items:center; gap:14px; margin:0 0 16px; font-size:15px; color:var(--brand-text); }
@@ -1154,14 +1154,10 @@ body .nds .tb-stars { color:var(--brand-gold); font-size:18px; line-height:1; le
 body .nds h1.tb-h1 { margin:0 auto 18px; max-width:1100px; font-family:var(--brand-heading); font-size:clamp(28px,3.4vw,44px); line-height:1.15; font-weight:800; color:#111; text-transform:none; letter-spacing:-.01em; }
 body .nds .tb-h1 .tb-hl { color:var(--brand-accent); }
 body .nds .tb-lead { max-width:860px; margin:0 auto 26px; font-size:16px; line-height:1.7; color:var(--brand-text); }
-body .nds .tb-usp { list-style:none; margin:0 auto 28px; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px; }
+body .nds .tb-usp { list-style:none; margin:0 auto 6px; padding:0; max-width:1000px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 24px; }
 body .nds .tb-usp li { display:flex; align-items:center; justify-content:center; gap:8px; margin:0; font-size:16px; font-weight:700; color:#111; }
 body .nds .tb-check { flex:none; width:22px; height:22px; color:#1A9E5C; }
 body .nds .tb-usp .tip, body .nds .tb-stat .tip { margin-left:2px; }
-body .nds .tb-dots { display:inline-flex; gap:10px; align-items:center; padding:10px 16px; border-radius:999px; background:#fff; box-shadow:0 4px 14px rgba(2,52,76,.10); }
-body .nds .tb-dot { width:9px; height:9px; min-height:0; padding:0; border:0; border-radius:999px; background:#4D5966; opacity:.55; cursor:pointer; transition:width .25s ease, opacity .25s ease, background-color .25s ease; }
-body .nds .tb-dot.is-on { width:30px; background:var(--brand-accent); opacity:1; }
-body .nds .tb-dot:focus-visible { outline:2px solid var(--brand-accent); outline-offset:3px; }
 body .nds .tb-proof-wrap { background:var(--brand-bg); padding:18px 16px 26px; }
 body .nds .tb-proof { display:flex; justify-content:center; align-items:stretch; gap:14px; max-width:1220px; margin:0 auto; }
 body .nds .tb-photo { flex:none; width:160px; margin:0; border-radius:14px; overflow:hidden; background:var(--brand-accent-pale); }
@@ -1212,7 +1208,7 @@ body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; backgro
   body .nds .tb-cta { flex-direction:column; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body .nds .tb-slide, body .nds .tb-dot, body .nds .tb-btn { transition:none; }
+  body .nds .tb-btn { transition:none; }
   body .nds .tb-btn:hover { transform:none; }
 }
 </style>
@@ -1347,13 +1343,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				</div>
 		<main id="content" class="nds nds--home">
 <section class="tb-hero" aria-labelledby="tb-h1">
-<div class="tb-art" aria-hidden="true"><img class="tb-slide is-on" src="wp-content/uploads/2024/08/5-1.png" alt="" decoding="async"><img class="tb-slide" src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-tap-hop-doi-hinh-ngoai-troi.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="tb-art" aria-hidden="true"><img class="tb-slide is-on" src="wp-content/uploads/2024/08/5-1.png" alt="" decoding="async"></div>
 <div class="tb-wrap">
 <p class="tb-rating"><span class="tb-g"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đánh giá Google</span></span><span class="tb-score"><span>Điểm <strong>5,0/5</strong> <a class="tb-rating-link" href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="noopener">(5 lượt đánh giá)</a></span><span class="tb-stars" aria-label="5 trên 5 sao">★★★★★</span></span></p>
 <h1 id="tb-h1" class="tb-h1">Công ty <span class="tb-hl">Bảo vệ Ngày &amp; Đêm</span></h1>
 <p class="tb-lead">Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn là chi nhánh của hệ thống Bảo vệ Ngày &amp; Đêm, cung cấp đa dạng các loại hình dịch vụ bảo vệ cho doanh nghiệp, tổ chức và khu dân cư trên toàn TP.HCM cùng các tỉnh lân cận như Tây Ninh, Long An, Bình Dương, Đồng Nai. Từ trụ sở tại xã Xuân Thới Sơn, cửa ngõ Tây Bắc thành phố, chi nhánh điều phối nhân sự đến từng mục tiêu theo hợp đồng.</p>
 <ul class="tb-usp"><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hàng nghìn nhân viên</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-1" aria-label="Giải thích: hàng nghìn nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-1">Sở hữu hàng nghìn nhân viên bảo vệ cùng mạng lưới chi nhánh rộng khắp, đáp ứng nhanh nhu cầu nhân sự trên toàn quốc.</span></span></li><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tuyển chọn, đào tạo bài bản</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-2" aria-label="Giải thích: tuyển chọn, đào tạo bài bản">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-2">Nhân viên được tuyển chọn kỹ lưỡng, đào tạo bài bản và thường xuyên bồi dưỡng nghiệp vụ theo thực tế tại mục tiêu.</span></span></li><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cơ động ứng phó 24/7</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-3" aria-label="Giải thích: cơ động ứng phó 24/7">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-3">Lực lượng cơ động luôn túc trực 24/7, sẵn sàng xử lý tình huống khẩn cấp mà không cần thu thêm phí.</span></span></li><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Quản lý theo ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-4" aria-label="Giải thích: quản lý theo iso 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-4">Áp dụng hệ thống quản lý chất lượng ISO 9001:2015 do WCERT cấp năm 2025 để kiểm soát quy trình nghiệp vụ.</span></span></li><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Khảo sát tận nơi, báo giá cụ thể</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-5" aria-label="Giải thích: khảo sát tận nơi, báo giá cụ thể">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-5">Đến tận nơi đánh giá các yếu tố an ninh, đề xuất phương án tối ưu và báo giá cụ thể.</span></span></li><li><svg class="tb-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bảo hiểm trách nhiệm 25 tỷ/sự vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-6" aria-label="Giải thích: bảo hiểm trách nhiệm 25 tỷ/sự vụ">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-6">Cam kết bằng hợp đồng: mọi sự cố phát sinh trong quá trình bảo vệ được khắc phục kịp thời, không phát sinh thêm chi phí cho khách hàng.</span></span></li></ul>
-<div class="tb-dots" role="group" aria-label="Chọn ảnh nền"><button type="button" class="tb-dot is-on" aria-label="Ảnh nền 1: Bảo vệ Ngày &amp; Đêm – phương án bảo vệ tối ưu, toàn diện" aria-current="true"></button><button type="button" class="tb-dot" aria-label="Ảnh nền 2: Đội bảo vệ Ngày &amp; Đêm tập hợp đội hình ngoài trời"></button></div>
 </div>
 </section>
 <div class="tb-proof-wrap">
@@ -1369,25 +1364,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </div>
-<script>
-(function () {
-  var hero = document.querySelector('.tb-hero');
-  if (!hero) return;
-  var slides = hero.querySelectorAll('.tb-slide'), dots = hero.querySelectorAll('.tb-dot'), cur = 0, timer = null;
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function go(n) {
-    slides[cur].classList.remove('is-on'); dots[cur].classList.remove('is-on'); dots[cur].removeAttribute('aria-current');
-    cur = (n + slides.length) % slides.length;
-    slides[cur].classList.add('is-on'); dots[cur].classList.add('is-on'); dots[cur].setAttribute('aria-current', 'true');
-  }
-  function play() { if (!still && slides.length > 1) timer = setInterval(function () { go(cur + 1); }, 6000); }
-  function stop() { clearInterval(timer); timer = null; }
-  Array.prototype.forEach.call(dots, function (d, n) { d.addEventListener('click', function () { stop(); go(n); play(); }); });
-  hero.addEventListener('mouseenter', stop); hero.addEventListener('mouseleave', function () { if (!timer) play(); });
-  hero.addEventListener('focusin', stop);
-  play();
-})();
-</script>
 <section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
 <div class="wrap info-grid">
 <div class="info-panel">
