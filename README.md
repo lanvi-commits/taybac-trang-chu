@@ -8,4 +8,6 @@ Chỉ vá những chỗ không nhìn thấy:
 - GTM-MM5MNR6V / GTM-KHBWNQ4W / G-D5B3MLPKQH → mã giả — người xem bản sao không lọt vào số liệu thật
 - admin-ajax + wp-json → `.invalid` — form "Đăng ký nhận báo giá", nút liên hệ nổi, chấm sao không gửi gì đi
 
+Chỉnh thêm theo yêu cầu (18/12): header có nút đỏ **HOTLINE TƯ VẤN 0931 638 768** cuối menu (chép từ mockup Hóc Môn) + đường kẻ dưới header; hiện từ 768px, mobile ẩn (đã có nút gọi nổi).
+
 Giữ nguyên lỗi của staging: font Inter nạp từ tên miền site thật bị chặn CORS → trang hiện bằng font dự phòng (staging cũng vậy).

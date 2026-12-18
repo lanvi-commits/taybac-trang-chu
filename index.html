@@ -1102,7 +1102,38 @@ div#ftwp-postcontent img{
 		padding: 10px 0;
 	}
 }		</style>
-		</head>
+		<style id="ban-sao-head-tel">
+/* Nút gọi header — chép từ mockup Hóc Môn (.head-tel), token đã quy ra giá trị */
+.elementor-812 .elementor-element-b696b2b { border-bottom:1px solid #E5E7EB; }
+.elementor-812 .head-tel { position:relative; isolation:isolate; flex:none; display:inline-flex; align-items:center; gap:10px;
+  min-height:48px; padding:5px 18px 5px 5px; border:0; border-radius:25px;
+  background:#D90000; color:#FFFFFF; text-decoration:none; box-shadow:0 6px 18px rgba(255,0,0,.30);
+  transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
+.elementor-812 .head-tel::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  animation:ht-pulse 2.4s ease-out infinite; }
+.elementor-812 .head-tel:hover { background:#B20000; color:#FFFFFF; transform:translateY(-2px); box-shadow:0 10px 24px rgba(255,0,0,.30); }
+.elementor-812 .head-tel:active { transform:translateY(0); }
+.elementor-812 .head-tel:focus-visible { outline:3px solid #D90000; outline-offset:3px; }
+.elementor-812 .ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  background:#FFFFFF; color:#D90000; animation:ht-ring 2.4s ease-in-out infinite; transform-origin:50% 50%; }
+.elementor-812 .ht-txt { display:flex; flex-direction:column; line-height:1.1; white-space:nowrap; }
+.elementor-812 .ht-lab { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.92; }
+.elementor-812 .ht-num { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size:17px; font-weight:800; letter-spacing:.01em; margin-top:2px; }
+@keyframes ht-pulse { 0% { box-shadow:0 0 0 0 rgba(255,0,0,.30); } 70% { box-shadow:0 0 0 12px rgba(255,0,0,0); } 100% { box-shadow:0 0 0 0 rgba(255,0,0,0); } }
+@keyframes ht-ring { 0%, 56%, 100% { transform:rotate(0); } 60% { transform:rotate(-16deg); } 64% { transform:rotate(14deg); }
+  68% { transform:rotate(-12deg); } 72% { transform:rotate(10deg); } 76% { transform:rotate(-5deg); } 80% { transform:rotate(0); } }
+/* tablet: menu is a burger here; keep it at the far right, pill just before it */
+@media (min-width:768px) and (max-width:1024px) {
+  .elementor-812 .head-tel { order:2; margin-left:auto; }
+  .elementor-812 .elementor-element-415ea83 { order:3; flex:0 0 auto; }
+}
+@media (max-width:767px) { .elementor-812 .head-tel { display:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .elementor-812 .head-tel::before, .elementor-812 .ht-ico { animation:none; }
+  .elementor-812 .head-tel, .elementor-812 .head-tel:hover { transition:none; transform:none; }
+}
+</style>
+</head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
 <!-- Google Tag Manager (noscript) -->
@@ -1227,6 +1258,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>			</nav>
 						</div>
 				</div>
+				<a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lab">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></a>
 					</div>
 				</div>
 				</div>
