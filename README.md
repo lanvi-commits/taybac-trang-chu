@@ -12,4 +12,6 @@ Chỉnh thêm theo yêu cầu (18/12): header có nút đỏ **HOTLINE TƯ VẤN
 
 Hero dựng lại theo bố cục hero trang chủ In Siêu Tốc (18/12): huy hiệu Google · H1 · đoạn mô tả · 4 USP (Đội ngũ chuyên nghiệp · Giám sát 24/7 · Bảo hiểm đến 26 tỷ/vụ · Chuẩn ISO 9001:2015, lấy từ mockup Hóc Môn) · 1 ảnh nền tĩnh; dưới hero là 1 khung: ảnh nhân viên + 3 số liệu (23+ năm · 20+ chi nhánh · 1.000+ nhân viên) + nút Hotline / Zalo. Màu, font, tooltip theo hệ Tây Bắc.
 
+Khối Thông tin công ty (18/12): chữ "Thông tin công ty" nhỏ lại, không còn là heading; tên công ty = "Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày & Đêm".
+
 Giữ nguyên lỗi của staging: font Inter nạp từ tên miền site thật bị chặn CORS → trang hiện bằng font dự phòng (staging cũng vậy).
