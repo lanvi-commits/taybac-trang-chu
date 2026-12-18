@@ -1272,23 +1272,23 @@ html body .nds #dich-vu-bao-ve .svc-all { display:none; }
 /* user 18/12 "thiết kế lại cho đẹp, giống kiểu vậy": photo tile — image fills the card, white title on a dark
    bottom gradient, outline "Xem chi tiết" pill revealed on hover (always shown on touch). Description hidden.
    Card photos swapped for real ones (PHOTOS below). */
-html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:1/1; border:0; border-radius:14px; background:#03224B; isolation:isolate;
+html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:1/1; border:0; border-radius:14px; background:#222; isolation:isolate;
   box-shadow:0 8px 22px rgba(2,52,76,.14); }
 html body .nds #dich-vu-bao-ve .svc-card img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto;
   object-fit:cover; object-position:50% 40%; z-index:-2; transition:transform .6s cubic-bezier(.2,0,0,1); }
 html body .nds #dich-vu-bao-ve .svc-card::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(180deg, rgba(3,34,75,0) 30%, rgba(3,34,75,.55) 58%, rgba(3,34,75,.92) 100%);
+  background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.28) 75%, rgba(0,0,0,.6) 100%); /* user 18/12 "hình rõ": no navy tint */
   transition:background-color .3s ease; }
 html body .nds #dich-vu-bao-ve .svc-body { position:absolute; left:0; right:0; bottom:0; padding:0 16px 18px; flex:none;
   align-items:center; text-align:center; }
 html body .nds #dich-vu-bao-ve h3.svc-title { margin:0 !important; font-size:18px !important; font-weight:700 !important; line-height:1.3 !important;
-  text-shadow:0 2px 8px rgba(0,0,0,.45); }
+  text-shadow:0 1px 2px rgba(0,0,0,.55), 0 2px 12px rgba(0,0,0,.45); }
 html body .nds #dich-vu-bao-ve .svc-title a, html body .nds #dich-vu-bao-ve .svc-card:hover .svc-title a { color:#fff; }
 /* user 18/12 "hover vào có mô tả": description slides in on hover / keyboard focus, darker veil behind it */
 html body .nds #dich-vu-bao-ve .svc-desc { margin:0; max-height:0; opacity:0; color:rgba(255,255,255,.92); font-size:14px; line-height:1.55;
   -webkit-line-clamp:3; line-clamp:3; transition:max-height .35s ease, opacity .3s ease, margin .3s ease; }
 html body .nds #dich-vu-bao-ve .svc-card::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:rgba(3,34,75,.55); opacity:0; transition:opacity .3s ease; }
+  background:rgba(0,0,0,.5); opacity:0; transition:opacity .3s ease; }
 html body .nds #dich-vu-bao-ve .svc-card:hover::after, html body .nds #dich-vu-bao-ve .svc-card:focus-within::after { opacity:1; }
 html body .nds #dich-vu-bao-ve .svc-card:hover .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { max-height:4.8em; opacity:1; margin-top:8px; }
 html body .nds #dich-vu-bao-ve .svc-more { margin:0; max-height:0; opacity:0; overflow:hidden; padding:0 18px; gap:6px;
