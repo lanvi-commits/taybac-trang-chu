@@ -1286,11 +1286,11 @@ html body .nds #dich-vu-bao-ve h3.svc-title { margin:0 !important; font-size:18p
 html body .nds #dich-vu-bao-ve .svc-title a, html body .nds #dich-vu-bao-ve .svc-card:hover .svc-title a { color:#fff; }
 /* user 18/12 "hover vào có mô tả": description slides in on hover / keyboard focus, darker veil behind it */
 html body .nds #dich-vu-bao-ve .svc-desc { margin:0; max-height:0; opacity:0; color:rgba(255,255,255,.92); font-size:14px; line-height:1.55;
-  -webkit-line-clamp:3; line-clamp:3; transition:max-height .35s ease, opacity .3s ease, margin .3s ease; }
+  display:block; -webkit-line-clamp:unset; line-clamp:none; overflow:hidden; transition:max-height .35s ease, opacity .3s ease, margin .3s ease; }
 html body .nds #dich-vu-bao-ve .svc-card::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   background:rgba(0,0,0,.5); opacity:0; transition:opacity .3s ease; }
 html body .nds #dich-vu-bao-ve .svc-card:hover::after, html body .nds #dich-vu-bao-ve .svc-card:focus-within::after { opacity:1; }
-html body .nds #dich-vu-bao-ve .svc-card:hover .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { max-height:4.8em; opacity:1; margin-top:8px; }
+html body .nds #dich-vu-bao-ve .svc-card:hover .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { max-height:9em; opacity:1; margin-top:8px; }
 html body .nds #dich-vu-bao-ve .svc-more { margin:0; max-height:0; opacity:0; overflow:hidden; padding:0 18px; gap:6px;
   border:1.5px solid rgba(255,255,255,.85); border-radius:999px; color:#fff; font-size:14px; line-height:1;
   transition:max-height .3s ease, opacity .3s ease, margin .3s ease, padding .3s ease; }
@@ -1298,6 +1298,8 @@ html body .nds #dich-vu-bao-ve .svc-card:hover, html body .nds #dich-vu-bao-ve .
 html body .nds #dich-vu-bao-ve .svc-card:hover img, html body .nds #dich-vu-bao-ve .svc-card:focus-within img { transform:scale(1.06); }
 html body .nds #dich-vu-bao-ve .svc-card:hover .svc-more, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-more,
 html body .nds #dich-vu-bao-ve .svc-card:hover .svc-more { max-height:44px; opacity:1; margin-top:12px; padding:10px 18px; }
+/* 1100-1279px: 4 columns get narrow (~230px) -> taller tile so title + 5-line description + button fit on hover */
+@media (min-width:1100px) and (max-width:1279px) { html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:4/5; } }
 @media (hover:none) { html body .nds #dich-vu-bao-ve .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { display:none; }
   html body .nds #dich-vu-bao-ve .svc-card::after { display:none; }
   html body .nds #dich-vu-bao-ve .svc-more { max-height:44px; opacity:1; margin-top:10px; padding:9px 16px; } }
@@ -1483,42 +1485,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <img src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ khu công nghiệp là dịch vụ cung cấp lực lượng bảo vệ chuyên nghiệp để đảm bảo an toàn về tài sản, con người và duy trì trật tự cho các nhà máy, kho bãi, và xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2023/12/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ kho xưởng là dịch vụ cung cấp nhân viên bảo vệ chuyên nghiệp để đảm bảo an ninh và bảo vệ tài sản, hàng hoá tại các kho hàng, nhà xưởng và cơ sở sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2026/11/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ chung cư là giải pháp nhằm tăng cường an ninh, thực hiện kiểm tra và giám sát 24/7 để đảm bảo an toàn tính mạng, tài sản và trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ tòa nhà là giải pháp an ninh chuyên nghiệp, cung cấp đội ngũ bảo vệ được đào tạo bài bản để đảm bảo an toàn và bảo vệ cho con người và tài sản bên trong các tòa nhà, cao ốc văn phòng, chung cư hay trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2023/12/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ văn phòng công ty là giải pháp an ninh chuyên nghiệp nhằm cung cấp nhân sự bảo vệ để đảm bảo an ninh, trật tự và bảo vệ tài sản, nhân viên làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ bãi giữ xe là loại hình dịch vụ bảo vệ chuyên nghiệp giúp trông giữ, bảo vệ an toàn cho các phương tiện như xe gắn máy, xe điện, xe ô tô trong bãi xe, đồng thời kiểm soát an ninh chung của khu vực để ngăn chặn các hành vi trộm cắp, phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2026/11/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ ngày Tết là giải pháp toàn diện, đảm bảo an toàn tài sản và duy trì an ninh trong giai đoạn nhạy cảm nhất trong năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
+<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
 <img src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></h3>
-<p class="svc-desc">Dịch vụ bảo vệ nhà máy xí nghiệp là hệ thống giải pháp an ninh tích hợp nhằm thiết lập và duy trì vành đai an toàn nghiêm ngặt</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul>
+<p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul>
 <button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
 <div class="rel-nav">
