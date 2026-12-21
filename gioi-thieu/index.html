@@ -734,12 +734,12 @@ body .nds .ab-hero h1 { margin:0 0 14px; font-size:clamp(28px,3vw,36px); line-he
   color:var(--brand-accent); text-transform:none; text-wrap:balance; max-width:none; }
 body .nds .ab-lead { margin:0; font-size:15px; line-height:1.7; color:var(--brand-text); }
 
-body .nds .ab-stats { display:flex; margin:20px 0 0; padding:0; list-style:none; }
-body .nds .ab-stats li { display:flex; flex-direction:column; align-items:center; margin:0; padding:0 26px; text-align:center;
+body .nds .ab-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; margin:20px 0 0; padding:0; list-style:none; }
+body .nds .ab-stats li { display:flex; flex-direction:column; align-items:center; margin:0; padding:0 6px; text-align:center;
   border-left:1px solid var(--brand-accent-line); }
-body .nds .ab-stats li:first-child { padding-left:0; border-left:0; }
-body .nds .ab-stats b { font-size:26px; line-height:1.2; font-weight:800; color:#111; white-space:nowrap; }
-body .nds .ab-stat-lab { display:inline-flex; align-items:center; gap:4px; margin-top:2px; font-size:14px; line-height:1.3; color:var(--brand-muted); }
+body .nds .ab-stats li:first-child { border-left:0; }
+body .nds .ab-stats b { font-size:24px; line-height:1.2; font-weight:800; color:#111; white-space:nowrap; font-variant-numeric:tabular-nums; }
+body .nds .ab-stat-lab { display:inline-flex; align-items:center; gap:4px; margin-top:2px; font-size:14px; line-height:1.3; color:var(--brand-muted); white-space:nowrap; }
 body .nds .ab-stats .tip { margin-left:0; }
 body .nds .ab-stats .tip-btn { color:var(--brand-muted); border-color:var(--brand-accent-line); }
 body .nds .ab-stats .tip-btn:hover, body .nds .ab-stats .tip-btn:focus-visible { color:var(--brand-accent); border-color:var(--brand-accent); }
@@ -770,8 +770,8 @@ body .nds .ab-people img { transform-origin:50% 100%; }
 body .nds .ab-side:hover img { transform:scale(1.06); }
 
 @media (max-width:1199px) {
-  body .nds .ab-stats li { padding:0 16px; }
-  body .nds .ab-stat-lab { display:block; }
+  body .nds .ab-stats li { padding:0 8px; }
+  body .nds .ab-stat-lab { display:block; white-space:normal; }
   body .nds .ab-stats .tip { margin-left:4px; }
 }
 @media (min-width:901px) and (max-width:1365px) {
@@ -790,7 +790,7 @@ body .nds .ab-side:hover img { transform:scale(1.06); }
   body .nds .ab-side-bg { top:auto; left:0; width:100%; height:auto; max-width:none; object-fit:contain; -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 22%); mask-image:linear-gradient(180deg, transparent 0, #000 22%); }
   body .nds .ab-people { height:94%; }
   body .nds .ab-stats, body .nds .ab-cta { order:2; }
-  body .nds .ab-stats { align-self:stretch; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:20px; }
+  body .nds .ab-stats { align-self:stretch; width:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:20px; }
   body .nds .ab-stats li, body .nds .ab-stats li:first-child { padding:0 8px; }
   body .nds .ab-stats li:first-child { border-left:0; }
   body .nds .ab-cta { align-self:stretch; margin-bottom:32px; }
@@ -924,6 +924,49 @@ html body button.ob (0,1,3) beats them, while each button's own class rules (all
 html body button.ob { font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; background-color:transparent; border:0; border-radius:0;
   margin:0; padding:0; cursor:pointer; -webkit-appearance:none; appearance:none; text-align:center; line-height:inherit; user-select:auto; }
 html body button.ob:hover, html body button.ob:focus { background-color:transparent; color:inherit; }
+</style>
+<style id="ban-sao-cert">
+@media (hover:hover) {
+  /* old hover (caption sliding over the photo) off; caption kept for screen readers / lightbox */
+  html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
+}
+html body .nds #chung-chi { position:relative; }
+html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
+  box-shadow:0 12px 34px rgba(3,34,75,.18); text-align:left; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
+html body .nds .cc-tip::after { content:""; position:absolute; left:50%; bottom:-7px; width:14px; height:14px; background:#fff; transform:translateX(-50%) rotate(45deg); box-shadow:3px 3px 6px rgba(3,34,75,.06); }
+html body .nds .cc-tip.is-on { opacity:1; transform:translate(-50%,-100%); }
+html body .nds .cc-tip b { display:block; font:700 16px/1.4 var(--brand-heading); color:var(--brand-text); }
+html body .nds .cc-tip dl { margin:8px 0 0; }
+html body .nds .cc-tip dt { margin:8px 0 2px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-muted); }
+html body .nds .cc-tip dd { margin:0; font-size:15px; line-height:1.45; color:var(--brand-text); }
+@media (hover:none) { html body .nds .cc-tip { display:none; } }
+@media (prefers-reduced-motion: reduce) { html body .nds .cc-tip { transition:none; } }
+</style>
+<style id="ban-sao-polish">
+/* Khoảng trắng giữa các section = nhịp trang chủ (ban-sao-polish của trang chủ) */
+html body main.nds > section[id] { padding-top:32px !important; padding-bottom:24px !important; }
+html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:28px !important; }
+@media (max-width:767px) {
+  html body main.nds > section[id] { padding-top:24px !important; padding-bottom:20px !important; }
+  html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:20px !important; }
+}
+/* Hiện dần khi cuộn tới (JS gắn .rv-u, rồi .is-in; gỡ cả hai khi xong) */
+html body .nds .rv-u { opacity:0; transform:translateY(16px); transition:opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1) !important;
+  transition-delay:var(--rv-d, 0ms) !important; }
+html body .nds .rv-u.is-in { opacity:1; transform:none; }
+/* Zoom ảnh khi rê chuột = trang chủ */
+html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien .dh-media img, html body .nds #tieu-chi-hoat-dong .why-media figure img {
+  transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+html body .nds #ve-tong-cong-ty .vid:hover img { transform:scale(1.04); }
+html body .nds #dinh-huong-phat-trien .dh-media:hover img, html body .nds #tieu-chi-hoat-dong .why-media figure:hover img { transform:scale(1.06); }
+html body .nds #tieu-chi-hoat-dong .why-media figure { overflow:hidden; border-radius:10px; }
+html body .nds #du-an-da-trien-khai .pj-media, html body .nds #chung-chi .cert-frame { overflow:hidden; }
+html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chung-chi .cert-card:focus .cert-frame img { transform:scale(1.05); }
+@media (prefers-reduced-motion: reduce) { html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:none; transform:none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien .dh-media img, html body .nds #tieu-chi-hoat-dong .why-media figure img { transition:none; transform:none !important; }
+}
 </style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
@@ -1064,7 +1107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="ab-score"><p class="ab-line">Điểm <strong>5,0/5</strong> <a href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="nofollow noopener">(5 lượt đánh giá)</a></p><span class="ab-stars" role="img" aria-label="5,0 trên 5 sao">★★★★★</span></div></div>
 <h1 id="h1-page">Giới thiệu về Công ty Bảo vệ Ngày&nbsp;&amp;&nbsp;Đêm - CN Tây Bắc Sài Gòn</h1>
 <p class="ab-lead">Công ty Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn là chi nhánh của Tổng Công ty Bảo vệ Ngày &amp; Đêm, chuyên cung cấp các dịch vụ bảo vệ mục tiêu cố định, mục tiêu di động và bảo vệ cá nhân. Hiện tại, chi nhánh đang phục vụ khách hàng trên toàn TP.HCM và các khu vực lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương, mang đến giải pháp an ninh phù hợp với nhu cầu của từng cá nhân, doanh nghiệp và tổ chức.</p>
-<ul class="ab-stats" aria-label="Năng lực"><li><b>23+ năm</b><span class="ab-stat-lab">Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-1" aria-label="Giải thích: Kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-1">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></span></li><li><b>20+</b><span class="ab-stat-lab">Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-2" aria-label="Giải thích: Chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-2">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></span></li><li><b>1.000+</b><span class="ab-stat-lab">Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-3" aria-label="Giải thích: Nhân viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-3">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></span></li></ul>
+<ul class="ab-stats trust-strip" aria-label="Năng lực"><li><b><span class="cnt" data-to="23">23</span>+ năm</b><span class="ab-stat-lab">Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-1" aria-label="Giải thích: Kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-1">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></span></li><li><b><span class="cnt" data-to="20">20</span>+</b><span class="ab-stat-lab">Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-2" aria-label="Giải thích: Chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-2">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></span></li><li><b><span class="cnt" data-to="1000">1.000</span>+</b><span class="ab-stat-lab">Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-3" aria-label="Giải thích: Nhân viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-3">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></span></li></ul>
 <div class="ab-cta"><a class="ab-btn ab-btn-call" href="tel:0931638768"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg><span>Gọi 0931 638 768</span></a><button class="ab-btn ab-btn-zalo" type="button" onclick="window.open('https://zalo.me/0931638768', '_blank', 'noopener')"><img src="wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="30" height="30"><span>Chat Zalo nhận báo giá</span></button></div>
 </div>
 <div class="ab-side">
@@ -1267,99 +1310,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li>Xử lý nhanh chóng, hiệu quả các tình huống phát sinh, giảm thiểu tối đa thiệt hại về tài sản và con người.</li>
 <li>Chủ động đề xuất các biện pháp cải thiện an ninh, không chờ đợi yêu cầu từ khách hàng.</li>
 <li>Sẵn sàng hỗ trợ khách hàng 24/7, kể cả trong những trường hợp khẩn cấp ngoài phạm vi hợp đồng.</li></ul></div></div></section>
-<section id="chung-chi-chung-nhan" class="cert2" aria-labelledby="h2-chung-chi-2">
-<div class="wrap">
+<section id="chung-chi" class="cert2" aria-labelledby="h2-chung-chi">
+<div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
-<h2 id="h2-chung-chi-2">Chứng chỉ – Chứng nhận – Bằng khen đã đạt được</h2>
+<h2 id="h2-chung-chi">Chứng chỉ – Chứng nhận – Bằng khen đã đạt được</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ, Đoàn Thanh niên.</p></div>
 <div class="sl sl--cert2" data-sl data-autoplay="2500">
 <div class="sl-stage">
-<ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm">
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
+<ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm"><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Chứng nhận Thương hiệu Uy tín Chất lượng&quot;, [[&quot;Năm&quot;, &quot;2009&quot;], [&quot;Dành cho&quot;, &quot;Dịch vụ Bảo vệ Ngày &amp; Đêm&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-tuan-thu-chuong-trinh-danh-gia-nguon-cung-hd.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận tuân thủ Chương trình Đánh giá Nguồn cung ứng có Trách nhiệm của Nestlé do SGS đánh giá</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
+<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”&quot;, [[&quot;Năm&quot;, &quot;2009&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Hệ thống Quản lý Chất lượng ISO 9001:2015</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
+<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-iso-90012008-ve-quan-ly-va-cung-cap-hd.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận ISO 9001:2008 về quản lý và cung cấp dịch vụ bảo vệ do Bureau Veritas cấp</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img src="wp-content/uploads/2026/11/huy-chuong-bao-ve-nguoi-tieu-dung-do-lien-hiep-hd.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Huy chương Bảo vệ Người tiêu dùng do Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam trao tặng</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img src="wp-content/uploads/2026/11/huy-chuong-bao-ve-nguoi-tieu-dung-do-tap-chi-hd.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Huy chương Bảo vệ Người tiêu dùng do Tạp chí Thương hiệu Việt trao tặng</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/bang-khen-cua-ubnd-tp-hcm-ghi-nhan-thanh-tich-xuat.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Bằng khen của UBND TP.HCM ghi nhận thành tích xuất sắc trong hoạt động Hội Chữ thập đỏ năm 2010</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/giay-khen-cua-tong-cuc-thue-ve-thanh-tich-thuc.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Giấy khen của Tổng cục Thuế về thành tích thực hiện tốt chính sách, pháp luật thuế năm 2017</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-doanh-nghiep-viet-nam-uy-tin-chat.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Doanh nghiệp Việt Nam Uy tín - Chất lượng năm 2007</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/giay-chung-nhan-dang-ky-nhan-hieu-bao-ve-ngay.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Giấy chứng nhận đăng ký nhãn hiệu Bảo vệ Ngày &amp; Đêm</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/khen-thuong-thanh-tich-xuat-sac-trong-cong-tac-hoi.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong công tác Hội và phong trào Chữ thập đỏ giai đoạn 2005-2009</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/khen-thuong-thanh-tich-xuat-sac-trong-phong-trao-thi-1.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2009</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/cong-doan-co-so-vung-manh-xuat-sac-nam-2010.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Công đoàn cơ sở Vững mạnh Xuất sắc năm 2010</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/don-vi-to-chuc-chuong-trinh-di-bo-vi-nan.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Đơn vị tổ chức chương trình đi bộ Vì nạn nhân chất độc da cam và người khuyết tật nghèo năm 2011</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/danh-hieu-tap-the-lao-dong-xuat-sac-nam-2019.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Danh hiệu Tập thể Lao động Xuất sắc năm 2019</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/danh-hieu-tap-the-lao-dong-xuat-sac.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Danh hiệu Tập thể Lao động Xuất sắc</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" tabindex="0">
-<div class="cert-frame">
-<img src="wp-content/uploads/2026/11/chung-nhan-hoan-thanh-xuat-sac-cong-tac-doan-va.jpg" alt="" loading="lazy" decoding="async"></div><figcaption>Chứng nhận hoàn thành xuất sắc công tác Đoàn và phong trào thanh niên.</figcaption></figure></li></ul></div>
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem chứng nhận trước đó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem chứng nhận tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1385,7 +1359,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="sec-title" id="t-dang-ky">Đăng ký nhận báo giá</p>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Xin vui lòng để lại thông tin bên dưới, chúng tôi sẽ liên hệ cho quý khách hàng trong thời gian sớm nhất!</p></div>
-<div class="qf-panel"><div class="qf-left"><figure class="qf-media"><img src="wp-content/uploads/2024/08/90.png" width="846" height="633" loading="lazy" decoding="async" alt="Đại diện khách hàng bắt tay và trao thư cảm ơn cho đội bảo vệ Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn"></figure><address class="qf-nap"><p class="qn-name"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg><strong>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</strong></p><ul class="qn-list"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg><span>Hotline <a href="tel:0931638768">0931 638 768</a> (Mr. Nghĩa)</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><span><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></span></li></ul></address><div class="qf-btns"><button type="button" class="qf-zalo ob" onclick="window.open(&#x27;https://zalo.me/0931638768&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><img src="wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="28" height="28"><span>Chat Zalo nhận báo giá</span></button><button type="button" class="qf-map ob" onclick="window.open(&#x27;https://www.google.com/maps?cid=4555281121187319784&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chỉ đường đến văn phòng</span></button></div></div><div class="qf-card"><form class="qf-form" name="Đăng kí nhận báo giá" novalidate><div class="f-full qf-need"><label for="form-field-dich_vu">Chọn dịch vụ</label><select name="form_fields[dich_vu]" id="form-field-dich_vu"><option value="">Dịch vụ bảo vệ bạn cần tư vấn?</option><option value="Dịch vụ bảo vệ nhà máy">Dịch vụ bảo vệ nhà máy</option><option value="Dịch vụ bảo vệ khu công nghiệp">Dịch vụ bảo vệ khu công nghiệp</option><option value="Dịch vụ bảo vệ kho xưởng">Dịch vụ bảo vệ kho xưởng</option><option value="Dịch vụ bảo vệ công trường">Dịch vụ bảo vệ công trường</option><option value="Dịch vụ bảo vệ siêu thị, TTTM">Dịch vụ bảo vệ siêu thị, TTTM</option><option value="Dịch vụ bảo vệ ngân hàng">Dịch vụ bảo vệ ngân hàng</option><option value="Dịch vụ bảo vệ bệnh viện, phòng khám, trung tâm tiêm chủng">Dịch vụ bảo vệ bệnh viện, phòng khám, trung tâm tiêm chủng</option><option value="Dịch vụ bảo vệ công ty, văn phòng">Dịch vụ bảo vệ công ty, văn phòng</option><option value="Dịch vụ bảo vệ trường học">Dịch vụ bảo vệ trường học</option><option value="Dịch vụ bảo vệ tòa nhà">Dịch vụ bảo vệ tòa nhà</option><option value="Dịch vụ bảo vệ sự kiện">Dịch vụ bảo vệ sự kiện</option><option value="Dịch vụ bảo vệ chung cư">Dịch vụ bảo vệ chung cư</option><option value="Dịch vụ bảo vệ nhà hàng">Dịch vụ bảo vệ nhà hàng</option><option value="Dịch vụ bảo vệ yếu nhân – VIP">Dịch vụ bảo vệ yếu nhân – VIP</option><option value="Dịch vụ vệ sĩ">Dịch vụ vệ sĩ</option></select></div><div><label for="form-field-name">Họ và Tên <span class="req" aria-hidden="true">*</span></label><input type="text" name="form_fields[name]" id="form-field-name" autocomplete="name" required aria-required="true" placeholder="Nhập họ và tên"></div><div><label for="form-field-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label><input type="tel" name="form_fields[phone]" id="form-field-phone" inputmode="tel" autocomplete="tel" required aria-required="true" pattern="[0-9()#&amp;+*\-=.]+" title="Chỉ nhập số và ký tự điện thoại" placeholder="Nhập số điện thoại"></div><div><label for="form-field-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" name="form_fields[email]" id="form-field-email" autocomplete="email" required aria-required="true" placeholder="Nhập email"></div><div><label for="form-field-nganh_nghe">Chọn ngành nghề</label><select name="form_fields[nganh_nghe]" id="form-field-nganh_nghe"><option value="">Ngành nghề của công ty bạn là gì?</option><option value="Doanh nghiệp sản xuất">Doanh nghiệp sản xuất</option><option value="Ngành dịch vụ">Ngành dịch vụ</option><option value="Xuất nhập khẩu">Xuất nhập khẩu</option><option value="Xây dựng">Xây dựng</option><option value="Quản lý tòa nhà">Quản lý tòa nhà</option><option value="Bệnh viện">Bệnh viện</option><option value="Trường học">Trường học</option><option value="Cá nhân">Cá nhân</option><option value="Cửa hàng">Cửa hàng</option><option value="Cơ quan/tổ chức">Cơ quan/tổ chức</option><option value="Sự kiện">Sự kiện</option></select></div><div class="f-full"><label for="form-field-message">Mô tả thêm</label><textarea name="form_fields[message]" id="form-field-message" rows="3" placeholder="Địa chỉ mục tiêu, số vị trí cần bảo vệ, ca trực…"></textarea></div><div class="f-full"><button class="qf-submit" type="submit">Gửi <span aria-hidden="true">&#8594;</span></button><p class="qf-note" tabindex="-1" role="status" hidden>Đây là bản xem thử: form chưa gửi dữ liệu đi.</p></div></form></div></div></div></section>
+<div class="qf-panel"><div class="qf-left"><figure class="qf-media"><img src="ban-sao/dai-dien-khach-hang-cam-on.webp" width="846" height="633" loading="lazy" decoding="async" alt="Đại diện khách hàng bắt tay và trao thư cảm ơn cho đội bảo vệ Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn"></figure><address class="qf-nap"><p class="qn-name"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg><strong>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</strong></p><ul class="qn-list"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg><span>Hotline <a href="tel:0931638768">0931 638 768</a> (Mr. Nghĩa)</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><span><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></span></li></ul></address><div class="qf-btns"><button type="button" class="qf-zalo ob" onclick="window.open(&#x27;https://zalo.me/0931638768&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><img src="wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="28" height="28"><span>Chat Zalo nhận báo giá</span></button><button type="button" class="qf-map ob" onclick="window.open(&#x27;https://www.google.com/maps?cid=4555281121187319784&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Chỉ đường đến văn phòng</span></button></div></div><div class="qf-card"><form class="qf-form" name="Đăng kí nhận báo giá" novalidate><div class="f-full qf-need"><label for="form-field-dich_vu">Chọn dịch vụ</label><select name="form_fields[dich_vu]" id="form-field-dich_vu"><option value="">Dịch vụ bảo vệ bạn cần tư vấn?</option><option value="Dịch vụ bảo vệ nhà máy">Dịch vụ bảo vệ nhà máy</option><option value="Dịch vụ bảo vệ khu công nghiệp">Dịch vụ bảo vệ khu công nghiệp</option><option value="Dịch vụ bảo vệ kho xưởng">Dịch vụ bảo vệ kho xưởng</option><option value="Dịch vụ bảo vệ công trường">Dịch vụ bảo vệ công trường</option><option value="Dịch vụ bảo vệ siêu thị, TTTM">Dịch vụ bảo vệ siêu thị, TTTM</option><option value="Dịch vụ bảo vệ ngân hàng">Dịch vụ bảo vệ ngân hàng</option><option value="Dịch vụ bảo vệ bệnh viện, phòng khám, trung tâm tiêm chủng">Dịch vụ bảo vệ bệnh viện, phòng khám, trung tâm tiêm chủng</option><option value="Dịch vụ bảo vệ công ty, văn phòng">Dịch vụ bảo vệ công ty, văn phòng</option><option value="Dịch vụ bảo vệ trường học">Dịch vụ bảo vệ trường học</option><option value="Dịch vụ bảo vệ tòa nhà">Dịch vụ bảo vệ tòa nhà</option><option value="Dịch vụ bảo vệ sự kiện">Dịch vụ bảo vệ sự kiện</option><option value="Dịch vụ bảo vệ chung cư">Dịch vụ bảo vệ chung cư</option><option value="Dịch vụ bảo vệ nhà hàng">Dịch vụ bảo vệ nhà hàng</option><option value="Dịch vụ bảo vệ yếu nhân – VIP">Dịch vụ bảo vệ yếu nhân – VIP</option><option value="Dịch vụ vệ sĩ">Dịch vụ vệ sĩ</option></select></div><div><label for="form-field-name">Họ và Tên <span class="req" aria-hidden="true">*</span></label><input type="text" name="form_fields[name]" id="form-field-name" autocomplete="name" required aria-required="true" placeholder="Nhập họ và tên"></div><div><label for="form-field-phone">Số điện thoại <span class="req" aria-hidden="true">*</span></label><input type="tel" name="form_fields[phone]" id="form-field-phone" inputmode="tel" autocomplete="tel" required aria-required="true" pattern="[0-9()#&amp;+*\-=.]+" title="Chỉ nhập số và ký tự điện thoại" placeholder="Nhập số điện thoại"></div><div><label for="form-field-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" name="form_fields[email]" id="form-field-email" autocomplete="email" required aria-required="true" placeholder="Nhập email"></div><div><label for="form-field-nganh_nghe">Chọn ngành nghề</label><select name="form_fields[nganh_nghe]" id="form-field-nganh_nghe"><option value="">Ngành nghề của công ty bạn là gì?</option><option value="Doanh nghiệp sản xuất">Doanh nghiệp sản xuất</option><option value="Ngành dịch vụ">Ngành dịch vụ</option><option value="Xuất nhập khẩu">Xuất nhập khẩu</option><option value="Xây dựng">Xây dựng</option><option value="Quản lý tòa nhà">Quản lý tòa nhà</option><option value="Bệnh viện">Bệnh viện</option><option value="Trường học">Trường học</option><option value="Cá nhân">Cá nhân</option><option value="Cửa hàng">Cửa hàng</option><option value="Cơ quan/tổ chức">Cơ quan/tổ chức</option><option value="Sự kiện">Sự kiện</option></select></div><div class="f-full"><label for="form-field-message">Mô tả thêm</label><textarea name="form_fields[message]" id="form-field-message" rows="3" placeholder="Địa chỉ mục tiêu, số vị trí cần bảo vệ, ca trực…"></textarea></div><div class="f-full"><button class="qf-submit" type="submit">Gửi <span aria-hidden="true">&#8594;</span></button><p class="qf-note" tabindex="-1" role="status" hidden>Đây là bản xem thử: form chưa gửi dữ liệu đi.</p></div></form></div></div></div></section>
 </main>
 		<div data-elementor-type="footer" data-elementor-id="836" class="elementor elementor-836 elementor-location-footer" data-elementor-post-type="elementor_library">
 			<div class="elementor-element elementor-element-8af86c9 e-flex e-con-boxed e-con e-parent" data-id="8af86c9" data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
@@ -2119,6 +2093,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     e.preventDefault();
     if (!f.reportValidity()) return;
     var n = f.querySelector('.qf-note'); n.hidden = false; n.focus();
+  });
+})();
+</script>
+<script id="ban-sao-cert-js">
+/* Thẻ mô tả chứng chỉ khi rê chuột: một thẻ nổi phía trên ảnh (ngoài khung trượt nên không bị cắt) */
+(function () {
+  var sec = document.getElementById('chung-chi'), tip = sec && sec.querySelector('.cc-tip');
+  if (!tip || !window.matchMedia('(hover:hover)').matches) return;
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  Array.prototype.forEach.call(sec.querySelectorAll('.cert-card[data-cc]'), function (f) {
+    f.addEventListener('mouseenter', function () {
+      var m = JSON.parse(f.getAttribute('data-cc')), r = f.getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
+      tip.innerHTML = '<b>' + esc(m[0]) + '</b>' + (m[1].length ? '<dl>' + m[1].map(function (x) { return '<dt>' + esc(x[0]) + ':</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '');
+      tip.style.left = (r.left + r.width / 2 - s.left) + 'px'; tip.style.top = (r.top - s.top - 12) + 'px';
+      tip.classList.add('is-on');
+    });
+    f.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
+  });
+})();
+</script>
+<script id="ban-sao-reveal">
+/* Section hiện dần khi cuộn tới: tiêu đề rồi từng thẻ / cột, cách nhau 90ms. Section đang trên màn hình lúc tải thì để nguyên. */
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function units(sec) {
+    var wrap = sec.querySelector(':scope > .wrap') || sec, out = [];
+    Array.prototype.forEach.call(wrap.children, function (k) {
+      var cs = getComputedStyle(k);
+      if (cs.display === 'none' || k.classList.contains('cc-tip')) return;
+      var kids = Array.prototype.filter.call(k.children, function (c) { var d = getComputedStyle(c).display; return d !== 'none' && d !== 'contents'; });
+      if (!k.classList.contains('sec-head') && /grid|flex/.test(cs.display) && kids.length >= 2 && kids.length <= 8 && kids.length === k.children.length) out.push.apply(out, kids);
+      else out.push(k);
+    });
+    return out;
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      Array.prototype.forEach.call(e.target.querySelectorAll('.rv-u'), function (u) { u.classList.add('is-in'); });
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('main.nds > section[id]'), function (sec) {
+    if (sec.getBoundingClientRect().top < window.innerHeight) return;
+    units(sec).forEach(function (u, i) {
+      u.classList.add('rv-u'); u.style.setProperty('--rv-d', Math.min(i, 6) * 90 + 'ms');
+      u.addEventListener('transitionend', function done(ev) {
+        if (ev.target !== u || ev.propertyName !== 'opacity') return;
+        u.removeEventListener('transitionend', done);
+        u.classList.remove('rv-u', 'is-in'); u.style.removeProperty('--rv-d');
+      });
+    });
+    io.observe(sec);
   });
 })();
 </script>
