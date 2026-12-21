@@ -1152,6 +1152,11 @@ body .nds .tb-rating-link { color:inherit; text-decoration:underline; text-under
 body .nds .tb-rating-link:hover { color:var(--brand-accent); }
 body .nds .tb-stars { color:var(--brand-gold); font-size:18px; line-height:1; letter-spacing:2px; }
 body .nds h1.tb-h1 { margin:0 auto 18px; max-width:1100px; font-family:var(--brand-heading); font-size:clamp(28px,3.4vw,44px); line-height:1.15; font-weight:800; color:var(--brand-accent); text-transform:none; letter-spacing:-.01em; }
+body .nds .tb-lead:not(.is-open) .tb-lead-more { display:none; }
+body .nds .tb-readmore { margin:0; padding:0; border:0; background:none; font:inherit; font-weight:700; color:var(--brand-accent-hover); cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px; }
+body .nds .tb-readmore:hover { color:var(--brand-accent); background:none; }
+body .nds .tb-readmore:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; border-radius:3px; }
 body .nds .tb-lead { max-width:860px; margin:0 auto 26px; font-size:16px; line-height:1.7; color:var(--brand-text); }
 body .nds .tb-usp { list-style:none; margin:0 auto 6px; padding:0; display:grid; grid-template-columns:repeat(2,max-content); justify-content:center; gap:10px 32px; }
 body .nds .tb-usp li { display:flex; align-items:center; gap:9px; margin:0; font-family:var(--brand-heading); font-size:15px; font-weight:700; line-height:1.3; color:#111; }
@@ -1387,31 +1392,35 @@ html body .nds #tai-sao-chon { padding-top:36px; }
 </style>
 <style id="ban-sao-order">
 /* Khách hàng tiêu biểu: dải logo chạy ngang kiểu In Siêu Tốc */
-html body .nds #khach-hang-tieu-bieu { padding:28px 0 20px; background:var(--brand-bg); }
-html body .nds #khach-hang-tieu-bieu .sec-head { margin-bottom:8px; }
-html body .nds #khach-hang-tieu-bieu h2 { font-size:22px !important; color:var(--brand-text); text-transform:none; letter-spacing:0; }
-html body .nds #khach-hang-tieu-bieu .accent-line { display:none; }
-html body .nds #khach-hang-tieu-bieu .sec-head p { margin-top:6px; color:var(--brand-muted); }
+html body .nds #khach-hang-tieu-bieu { position:relative; padding:20px 0 16px; background:var(--brand-bg); }
 html body .nds .cm { position:relative; overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%); }
 html body .nds .cm-track { display:flex; width:max-content; margin:0; padding:0; list-style:none; animation:cmRun 70s linear infinite; }
 html body .nds .cm:hover .cm-track, html body .nds .cm:focus-within .cm-track { animation-play-state:paused; }
 html body .nds .cm-track > li { flex:none; margin:0; padding:0 26px; }
-html body .nds .cm-item { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0; padding:14px 0 0; }
+html body .nds .cm-item { display:flex; flex-direction:column; align-items:center; margin:0; padding:10px 0; }
 html body .nds .cm-item img { display:block; height:64px; width:auto; max-width:150px; object-fit:contain; filter:grayscale(1); opacity:.6;
   transition:filter .25s ease, opacity .25s ease, transform .25s ease; }
-html body .nds .cm-cap { min-height:20px; max-width:170px; font-size:13px; line-height:1.5; font-weight:600; color:var(--brand-accent-hover); text-align:center;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:0; transform:translateY(-4px); transition:opacity .25s ease, transform .25s ease; }
 html body .nds .cm-item:hover img { filter:none; opacity:1; transform:scale(1.06); }
-html body .nds .cm-item:hover .cm-cap { opacity:1; transform:none; }
+/* name + one-line description live in the figcaption; on hover JS copies them into one floating card (.cm-tip) above
+   the logo, outside the strip so the strip's overflow/mask does not clip it */
+html body .nds .cm-cap { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html body .nds .cm-tip { position:absolute; z-index:5; left:0; top:0; width:max-content; max-width:240px; padding:10px 16px 12px; border-radius:14px; background:#fff;
+  box-shadow:0 10px 30px rgba(3,34,75,.16); text-align:center; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
+html body .nds .cm-tip.is-on { opacity:1; transform:translate(-50%,-100%); }
+html body .nds .cm-tip b { display:block; font:700 16px/1.35 var(--brand-heading); color:var(--brand-text); }
+html body .nds .cm-tip span { display:block; margin-top:2px; font-size:14px; line-height:1.45; color:var(--brand-muted); }
 @keyframes cmRun { to { transform:translateX(-50%); } }
-@media (max-width:767px) { html body .nds #khach-hang-tieu-bieu { padding:22px 0 14px; } html body .nds #khach-hang-tieu-bieu h2 { font-size:19px !important; }
+@media (max-width:767px) { html body .nds #khach-hang-tieu-bieu { padding:16px 0 12px; }
   html body .nds .cm-track > li { padding:0 16px; } html body .nds .cm-item img { height:48px; max-width:110px; } }
-/* touch: no hover → names always shown, colour logos */
-@media (hover:none) { html body .nds .cm-item img { filter:none; opacity:1; } html body .nds .cm-cap { opacity:1; transform:none; } }
+/* touch: no hover → colour logos, name shown under each logo, no card */
+@media (hover:none) { html body .nds .cm-item img { filter:none; opacity:1; } html body .nds .cm-tip { display:none; }
+  html body .nds .cm-cap { position:static; width:auto; height:auto; max-width:150px; margin-top:6px; overflow:hidden; clip:auto; text-overflow:ellipsis;
+    font-size:13px; font-weight:600; color:var(--brand-accent-hover); }
+  html body .nds .cm-cap span { display:none; } }
 @media (prefers-reduced-motion: reduce) { html body .nds .cm { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
   html body .nds .cm-track { animation:none; } html body .nds .cm-track > li[aria-hidden] { display:none; }
-  html body .nds .cm-item img, html body .nds .cm-cap { transition:none; } }
+  html body .nds .cm-item img, html body .nds .cm-tip { transition:none; } }
 </style>
 <style id="ban-sao-review">
 html body .nds #y-kien-khach-hang { background:var(--brand-bg); color:var(--brand-text); }
@@ -1700,7 +1709,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tb-wrap">
 <p class="tb-rating"><span class="tb-g"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đánh giá Google</span></span><span class="tb-score"><span>Điểm <strong>5,0/5</strong> <a class="tb-rating-link" href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="nofollow noopener">(5 lượt đánh giá)</a></span><span class="tb-stars" aria-label="5 trên 5 sao">★★★★★</span></span></p>
 <h1 id="tb-h1" class="tb-h1">Công ty Bảo vệ Ngày &amp; Đêm</h1>
-<p class="tb-lead">Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn là đơn vị cung cấp dịch vụ bảo vệ chuyên nghiệp (khu công nghiệp, nhà máy, kho xưởng, tòa nhà, chung cư, văn phòng, bãi giữ xe, ngày Tết) cho doanh nghiệp tại TP.HCM và các tỉnh lân cận. Quy trình bắt đầu khi khách hàng gửi yêu cầu, được khảo sát mục tiêu tận nơi, nhận phương án kèm báo giá và ký hợp đồng. Chi nhánh tại 52/7 Nguyễn Văn Bứa, xã Xuân Thới Sơn bố trí nhân viên đã qua tuyển chọn, đào tạo nghiệp vụ, triển khai theo hệ thống quản lý chất lượng ISO 9001:2015. Khi nhân viên chưa đạt yêu cầu, khách hàng được thay người; lực lượng cơ động trực 24/7 hỗ trợ khi phát sinh sự cố. Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Doanh nghiệp thuê dịch vụ để giảm tải quản trị nhân sự và tập trung nguồn lực cho hoạt động kinh doanh cốt lõi.</p>
+<p class="tb-lead">Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn là đơn vị cung cấp dịch vụ bảo vệ chuyên nghiệp (khu công nghiệp, nhà máy, kho xưởng, tòa nhà, chung cư, văn phòng, bãi giữ xe, ngày Tết) cho doanh nghiệp tại TP.HCM và các tỉnh lân cận. Quy trình bắt đầu khi khách hàng gửi yêu cầu, được khảo sát mục tiêu tận nơi, nhận phương án kèm báo giá và ký hợp đồng. Chi nhánh tại 52/7 Nguyễn Văn Bứa, xã Xuân Thới Sơn bố trí nhân viên đã qua tuyển chọn, đào tạo nghiệp vụ, triển khai theo hệ thống quản lý chất lượng ISO 9001:2015.<span class="tb-lead-more" id="tb-lead-more"> Khi nhân viên chưa đạt yêu cầu, khách hàng được thay người; lực lượng cơ động trực 24/7 hỗ trợ khi phát sinh sự cố. Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Doanh nghiệp thuê dịch vụ để giảm tải quản trị nhân sự và tập trung nguồn lực cho hoạt động kinh doanh cốt lõi.</span> <button class="tb-readmore" type="button" aria-expanded="false" aria-controls="tb-lead-more">Đọc thêm</button></p>
 <ul class="tb-usp"><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Tiêu chuẩn chất lượng ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-1" aria-label="Giải thích: Tiêu chuẩn chất lượng ISO 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-1">Hệ thống quản lý chất lượng <strong>ISO 9001:2015 do WCERT cấp năm 2025</strong>: chuẩn hóa quy trình từ tổ chức nhân sự, triển khai nghiệp vụ đến kiểm soát và cải tiến chất lượng dịch vụ.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Đội ngũ chuyên nghiệp, được đào tạo bài bản</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-2" aria-label="Giải thích: Đội ngũ chuyên nghiệp, được đào tạo bài bản">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-2">Nhân viên được kiểm tra <strong>lý lịch, sức khỏe, phẩm chất đạo đức</strong> trước khi tuyển, huấn luyện nghiệp vụ chuyên sâu và bồi dưỡng định kỳ kỹ năng kiểm soát an ninh, xử lý tình huống, tác phong theo đặc thù từng mục tiêu.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Bảo hiểm trách nhiệm lên đến 22 tỷ/vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-3" aria-label="Giải thích: Bảo hiểm trách nhiệm lên đến 22 tỷ/vụ">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-3">Bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến <strong>22 tỷ đồng/vụ</strong>, bảo vệ quyền lợi khách hàng trước rủi ro thuộc phạm vi bảo hiểm, theo điều khoản và điều kiện của hợp đồng bảo hiểm.</span></span></li><li><span class="tb-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Ứng dụng công nghệ và trang thiết bị hiện đại</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-4" aria-label="Giải thích: Ứng dụng công nghệ và trang thiết bị hiện đại">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-4"><strong>Công nghệ và thiết bị an ninh hiện đại</strong> được ứng dụng phù hợp với từng mục tiêu, nâng cao hiệu quả giám sát và triển khai bảo vệ. Công cụ hỗ trợ, thiết bị an ninh và văn phòng phẩm nghiệp vụ do công ty trang bị, khách hàng không phải đầu tư thêm.</span></span></li></ul>
 </div>
 </section>
@@ -1716,89 +1725,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </div>
-<section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="h2-khach-hang">
+<section id="khach-hang-tieu-bieu" class="band cust" aria-label="Khách hàng tiêu biểu">
 <div class="wrap">
-<div class="sec-head">
-<h2 id="h2-khach-hang">Khách hàng tiêu biểu</h2>
-<div class="accent-line" aria-hidden="true"></div>
-<p>Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn đã và đang đồng hành cùng hơn 70 doanh nghiệp tiêu biểu, mang đến giải pháp an ninh tối ưu và dịch vụ bảo vệ chất lượng, giúp khách hàng an tâm phát triển bền vững.</p></div>
-<div class="cm" role="region" aria-label="Logo khách hàng tiêu biểu"><ul class="cm-track">
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo1.png" alt="Protrade International Tech Park" loading="lazy" decoding="async"><figcaption class="cm-cap">Protrade International Tech Park</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo2.png" alt="Cadivi" loading="lazy" decoding="async"><figcaption class="cm-cap">Cadivi</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo3.png" alt="Vietcombank" loading="lazy" decoding="async"><figcaption class="cm-cap">Vietcombank</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo4.png" alt="Uniben" loading="lazy" decoding="async"><figcaption class="cm-cap">Uniben</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo5.png" alt="Suntory Pepsico" loading="lazy" decoding="async"><figcaption class="cm-cap">Suntory Pepsico</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo6.png" alt="Simone" loading="lazy" decoding="async"><figcaption class="cm-cap">Simone</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo7.png" alt="LHC" loading="lazy" decoding="async"><figcaption class="cm-cap">LHC</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo8.png" alt="Ajinomoto" loading="lazy" decoding="async"><figcaption class="cm-cap">Ajinomoto</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo9.png" alt="Yokohama" loading="lazy" decoding="async"><figcaption class="cm-cap">Yokohama</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo10.png" alt="Khu công nghiệp Vĩnh Lộc 2" loading="lazy" decoding="async"><figcaption class="cm-cap">Khu công nghiệp Vĩnh Lộc 2</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo11.png" alt="Boxme" loading="lazy" decoding="async"><figcaption class="cm-cap">Boxme</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo12.png" alt="VNVC" loading="lazy" decoding="async"><figcaption class="cm-cap">VNVC</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo13.png" alt="Rolex" loading="lazy" decoding="async"><figcaption class="cm-cap">Rolex</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo14.png" alt="ON Semiconductor" loading="lazy" decoding="async"><figcaption class="cm-cap">ON Semiconductor</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo15.png" alt="Nam A Bank" loading="lazy" decoding="async"><figcaption class="cm-cap">Nam A Bank</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo16.png" alt="Mercedes-Benz" loading="lazy" decoding="async"><figcaption class="cm-cap">Mercedes-Benz</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo17.png" alt="Jabil" loading="lazy" decoding="async"><figcaption class="cm-cap">Jabil</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo18.png" alt="Insee" loading="lazy" decoding="async"><figcaption class="cm-cap">Insee</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo19.png" alt="Nha khoa Lan Anh" loading="lazy" decoding="async"><figcaption class="cm-cap">Nha khoa Lan Anh</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo20.png" alt="Nippon Express" loading="lazy" decoding="async"><figcaption class="cm-cap">Nippon Express</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo21.png" alt="TOA" loading="lazy" decoding="async"><figcaption class="cm-cap">TOA</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo22.png" alt="Cảng Cửa Lò" loading="lazy" decoding="async"><figcaption class="cm-cap">Cảng Cửa Lò</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo23.png" alt="Gemadept" loading="lazy" decoding="async"><figcaption class="cm-cap">Gemadept</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo24.png" alt="Wipro" loading="lazy" decoding="async"><figcaption class="cm-cap">Wipro</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo25.png" alt="GO!" loading="lazy" decoding="async"><figcaption class="cm-cap">GO!</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo26.png" alt="Bông Bạch Tuyết" loading="lazy" decoding="async"><figcaption class="cm-cap">Bông Bạch Tuyết</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo27.png" alt="Bệnh viện Tâm Anh" loading="lazy" decoding="async"><figcaption class="cm-cap">Bệnh viện Tâm Anh</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo28.png" alt="IPC" loading="lazy" decoding="async"><figcaption class="cm-cap">IPC</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo29.png" alt="Lotte Mart" loading="lazy" decoding="async"><figcaption class="cm-cap">Lotte Mart</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo30.png" alt="Abbott" loading="lazy" decoding="async"><figcaption class="cm-cap">Abbott</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo31.png" alt="VACS" loading="lazy" decoding="async"><figcaption class="cm-cap">VACS</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo32.png" alt="BIDV" loading="lazy" decoding="async"><figcaption class="cm-cap">BIDV</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo33.png" alt="Phạm Nguyên" loading="lazy" decoding="async"><figcaption class="cm-cap">Phạm Nguyên</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo34.png" alt="EVN" loading="lazy" decoding="async"><figcaption class="cm-cap">EVN</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo35.png" alt="Siêu thị điện máy – nội thất Chợ Lớn" loading="lazy" decoding="async"><figcaption class="cm-cap">Siêu thị điện máy – nội thất Chợ Lớn</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo36.png" alt="Nestlé" loading="lazy" decoding="async"><figcaption class="cm-cap">Nestlé</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo37.png" alt="LaVie" loading="lazy" decoding="async"><figcaption class="cm-cap">LaVie</figcaption></figure></li>
-<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo38.png" alt="Bia Sài Gòn" loading="lazy" decoding="async"><figcaption class="cm-cap">Bia Sài Gòn</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo1.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Protrade International Tech Park</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo2.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Cadivi</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo3.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Vietcombank</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo4.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Uniben</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo5.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Suntory Pepsico</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo6.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Simone</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo7.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">LHC</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo8.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Ajinomoto</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo9.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Yokohama</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo10.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Khu công nghiệp Vĩnh Lộc 2</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo11.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Boxme</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo12.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">VNVC</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo13.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Rolex</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo14.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">ON Semiconductor</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo15.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Nam A Bank</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo16.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Mercedes-Benz</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo17.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Jabil</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo18.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Insee</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo19.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Nha khoa Lan Anh</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo20.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Nippon Express</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo21.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">TOA</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo22.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Cảng Cửa Lò</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo23.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Gemadept</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo24.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Wipro</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo25.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">GO!</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo26.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Bông Bạch Tuyết</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo27.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Bệnh viện Tâm Anh</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo28.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">IPC</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo29.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Lotte Mart</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo30.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Abbott</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo31.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">VACS</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo32.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">BIDV</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo33.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Phạm Nguyên</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo34.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">EVN</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo35.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Siêu thị điện máy – nội thất Chợ Lớn</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo36.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Nestlé</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo37.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">LaVie</figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap">Bia Sài Gòn</figcaption></figure></li></ul></div></div></section>
+<div class="cm"><ul class="cm-track">
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo1.png" alt="Protrade International Tech Park" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Protrade International Tech Park</b><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo2.png" alt="Cadivi" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Cadivi</b><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo3.png" alt="Vietcombank" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Vietcombank</b><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo4.png" alt="Uniben" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Uniben</b><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo5.png" alt="Suntory Pepsico" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Suntory Pepsico</b><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo6.png" alt="Simone" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Simone</b><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo7.png" alt="LHC" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>LHC</b><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo8.png" alt="Ajinomoto" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Ajinomoto</b><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo9.png" alt="Yokohama" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Yokohama</b><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo10.png" alt="Khu công nghiệp Vĩnh Lộc 2" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Khu công nghiệp Vĩnh Lộc 2</b><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo11.png" alt="Boxme" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Boxme</b><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo12.png" alt="VNVC" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>VNVC</b><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo13.png" alt="Rolex" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Rolex</b><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo14.png" alt="ON Semiconductor" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>ON Semiconductor</b><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo15.png" alt="Nam A Bank" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nam A Bank</b><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo16.png" alt="Mercedes-Benz" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Mercedes-Benz</b><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo17.png" alt="Jabil" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Jabil</b><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo18.png" alt="Insee" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Insee</b><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo19.png" alt="Nha khoa Lan Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nha khoa Lan Anh</b><span>Phòng khám nha khoa</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo20.png" alt="Nippon Express" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nippon Express</b><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo21.png" alt="TOA" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>TOA</b><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo22.png" alt="Cảng Cửa Lò" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Cảng Cửa Lò</b><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo23.png" alt="Gemadept" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Gemadept</b><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo24.png" alt="Wipro" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Wipro</b><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo25.png" alt="GO!" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>GO!</b><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo26.png" alt="Bông Bạch Tuyết" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bông Bạch Tuyết</b><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo27.png" alt="Bệnh viện Tâm Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bệnh viện Tâm Anh</b><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo28.png" alt="IPC" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>IPC</b></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo29.png" alt="Lotte Mart" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Lotte Mart</b><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo30.png" alt="Abbott" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Abbott</b><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo31.png" alt="VACS" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>VACS</b><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo32.png" alt="BIDV" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>BIDV</b><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo33.png" alt="Phạm Nguyên" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Phạm Nguyên</b><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo34.png" alt="EVN" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>EVN</b><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo35.png" alt="Siêu thị điện máy – nội thất Chợ Lớn" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Siêu thị điện máy – nội thất Chợ Lớn</b><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo36.png" alt="Nestlé" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nestlé</b><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo37.png" alt="LaVie" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>LaVie</b><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
+<li><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo38.png" alt="Bia Sài Gòn" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bia Sài Gòn</b><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo1.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Protrade International Tech Park</b><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo2.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Cadivi</b><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo3.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Vietcombank</b><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo4.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Uniben</b><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo5.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Suntory Pepsico</b><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo6.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Simone</b><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo7.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>LHC</b><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo8.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Ajinomoto</b><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo9.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Yokohama</b><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo10.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Khu công nghiệp Vĩnh Lộc 2</b><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo11.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Boxme</b><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo12.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>VNVC</b><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo13.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Rolex</b><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo14.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>ON Semiconductor</b><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo15.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nam A Bank</b><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo16.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Mercedes-Benz</b><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo17.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Jabil</b><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo18.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Insee</b><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo19.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nha khoa Lan Anh</b><span>Phòng khám nha khoa</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo20.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nippon Express</b><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo21.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>TOA</b><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo22.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Cảng Cửa Lò</b><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo23.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Gemadept</b><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo24.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Wipro</b><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo25.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>GO!</b><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo26.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bông Bạch Tuyết</b><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo27.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bệnh viện Tâm Anh</b><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo28.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>IPC</b></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo29.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Lotte Mart</b><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo30.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Abbott</b><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo31.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>VACS</b><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo32.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>BIDV</b><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo33.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Phạm Nguyên</b><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo34.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>EVN</b><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo35.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Siêu thị điện máy – nội thất Chợ Lớn</b><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo36.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Nestlé</b><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo37.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>LaVie</b><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bia Sài Gòn</b><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
 <section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
 <div class="wrap info-grid">
 <div class="info-panel">
@@ -3048,6 +3053,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 </style>
 
+<script id="ban-sao-readmore">
+(function () {
+  var b = document.querySelector('.tb-readmore');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var p = b.closest('.tb-lead'), open = !p.classList.contains('is-open');
+    p.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? 'Thu gọn' : 'Đọc thêm';
+  });
+})();
+</script>
 <script id="ban-sao-svc-count">
 (function () {
   var root = document.querySelector('.sl--svc');
@@ -3088,6 +3103,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   (mq.addEventListener ? mq.addEventListener('change', function () { show(cur); }) : mq.addListener(function () { show(cur); }));
   show(cur);
+})();
+</script>
+<script id="ban-sao-cm-tip">
+/* Thẻ mô tả khách hàng khi rê chuột: một thẻ nổi, đặt phía trên logo */
+(function () {
+  var sec = document.getElementById('khach-hang-tieu-bieu'), tip = sec && sec.querySelector('.cm-tip');
+  if (!tip || !window.matchMedia('(hover:hover)').matches) return;
+  Array.prototype.forEach.call(sec.querySelectorAll('.cm-item'), function (f) {
+    f.addEventListener('mouseenter', function () {
+      var cap = f.querySelector('.cm-cap'), r = f.querySelector('img').getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
+      tip.innerHTML = cap.innerHTML;
+      tip.style.left = (r.left + r.width / 2 - s.left) + 'px'; tip.style.top = (r.top - s.top - 8) + 'px';
+      tip.classList.add('is-on');
+    });
+    f.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
+  });
 })();
 </script>
 <script id="ban-sao-review-js">
