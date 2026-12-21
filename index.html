@@ -1583,8 +1583,8 @@ html body .nds #du-an-da-trien-khai .svc-card:hover .pj-media img { transform:sc
 html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chung-chi .cert-card:focus .cert-frame img { transform:scale(1.05); }
 @media (prefers-reduced-motion: reduce) { html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:none; transform:none !important; } }
 /* Nền xen kẽ trắng / xám */
-html body .nds section#khach-hang-tieu-bieu { background:var(--brand-bg) !important; }
-html body .nds section#thong-tin-cong-ty { background:var(--brand-bg-band) !important; }
+html body .nds section#thong-tin-cong-ty { background:var(--brand-bg) !important; }
+html body .nds section#khach-hang-tieu-bieu { background:var(--brand-bg-band) !important; }
 html body .nds section#dich-vu-bao-ve { background:var(--brand-bg) !important; }
 html body .nds section#quy-trinh { background:var(--brand-bg-band) !important; }
 html body .nds section#tai-sao-chon { background:var(--brand-bg) !important; }
@@ -1642,8 +1642,9 @@ html body .nds .info-proof .tb-stat:first-child { padding-left:0; border-left:0;
 html body .nds .info-proof .tb-stat b { color:#fff; font-size:24px; }
 html body .nds .info-proof .tb-stat small { color:rgba(255,255,255,.88); font-size:14px; }
 html body .nds .info-proof .tip-btn { color:#fff; border-color:rgba(255,255,255,.6); }
-html body .nds .info-proof { justify-content:center; }
-html body .nds .info-proof .tb-stat { padding:0 40px; }
+html body .nds .info-proof .tb-cta { flex:none; display:flex; flex-direction:row; gap:12px; }
+html body .nds .info-proof .tb-btn-zalo { background:#fff; color:var(--brand-accent-hover); }
+html body .nds .info-proof .tb-btn-zalo:hover { background:#eef6fb; color:var(--brand-accent-hover); }
 /* CTA row in the hero, under the USP list */
 html body .nds .tb-hero .tb-cta { position:relative; z-index:1; display:flex; flex-direction:row; justify-content:center; gap:12px; margin:22px auto 0; }
 html body .nds .tb-hero .tb-cta .tb-btn { flex:none; min-width:250px; }
@@ -1658,6 +1659,7 @@ html body .nds .tb-hero .tb-cta .tb-btn { flex:none; min-width:250px; }
   html body .nds .info-proof .tb-stat:first-child { padding-left:6px; }
   html body .nds .info-proof .tb-stat b { font-size:20px; }
   html body .nds .info-proof .tb-stat small { white-space:normal; justify-content:center; font-size:13px; }
+  html body .nds .info-proof .tb-cta { flex:1 1 100%; flex-direction:column; }
 }
 </style>
 <style id="ban-sao-onclick">
@@ -1812,6 +1814,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 </section>
+<section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
+<div class="wrap info-grid">
+<div class="info-panel">
+<p id="h2-thong-tin" class="info-title">Thông tin công ty</p>
+<div class="accent-line" aria-hidden="true"></div>
+<table class="info-tbl" aria-labelledby="h2-thong-tin"><tbody>
+<tr><th scope="row">Tên công ty</th><td class="info-name">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr>
+<tr><th scope="row">Địa chỉ</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr>
+<tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
+<tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
+<tr><th scope="row">MST</th><td>0303023616-031</td></tr></tbody></table></div>
+<figure class="info-media">
+<img src="wp-content/uploads/2026/11/anhthu-cat-that-lung3.png" width="1903" height="1920" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm mặc đồng phục, cầm hồ sơ năng lực công ty"></figure>
+<div class="info-proof"><div class="tb-stats trust-strip"><p class="tb-stat"><b><span class="cnt" data-to="23">23</span>+ năm</b><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><b><span class="cnt" data-to="20">20</span>+</b><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><b><span class="cnt" data-to="1000">1.000</span>+</b><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div>
+<div class="tb-cta">
+<button type="button" class="tb-btn tb-btn-call ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg><span>Gọi hotline 0931 638 768</span></button>
+<button type="button" class="tb-btn tb-btn-zalo ob" onclick="window.open(&#x27;https://zalo.me/0931638768&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><img src="wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="30" height="30"><span>Chat Zalo nhận báo giá</span></button>
+</div></div></div></section>
 <section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="t-khach-hang">
 <div class="wrap">
 <p class="cm-title" id="t-khach-hang">Khách hàng tiêu biểu</p><div class="cm"><ul class="cm-track">
@@ -1895,20 +1915,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li aria-hidden="true"><figure class="cm-item"><img src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Bia Sài Gòn</b><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img src="ban-sao/logo-toyota.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>Toyota</b><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img src="ban-sao/logo-v-box.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><b>V-Box</b><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
-<section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
-<div class="wrap info-grid">
-<div class="info-panel">
-<p id="h2-thong-tin" class="info-title">Thông tin công ty</p>
-<div class="accent-line" aria-hidden="true"></div>
-<table class="info-tbl" aria-labelledby="h2-thong-tin"><tbody>
-<tr><th scope="row">Tên công ty</th><td class="info-name">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr>
-<tr><th scope="row">Địa chỉ</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr>
-<tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
-<tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
-<tr><th scope="row">MST</th><td>0303023616-031</td></tr></tbody></table></div>
-<figure class="info-media">
-<img src="wp-content/uploads/2026/11/anhthu-cat-that-lung3.png" width="1903" height="1920" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm mặc đồng phục, cầm hồ sơ năng lực công ty"></figure>
-<div class="info-proof"><div class="tb-stats trust-strip"><p class="tb-stat"><b><span class="cnt" data-to="23">23</span>+ năm</b><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><b><span class="cnt" data-to="20">20</span>+</b><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><b><span class="cnt" data-to="1000">1.000</span>+</b><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div></div></div></section>
 <section id="dich-vu-bao-ve" class="band svc" aria-labelledby="h2-dich-vu">
 <div class="wrap">
 <div class="sec-head">
