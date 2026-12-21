@@ -1176,8 +1176,9 @@ body .nds .tb-cta { flex:none; display:flex; flex-direction:column; gap:8px; }
 body .nds .tb-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 20px; border-radius:12px; color:#fff; font:700 16px/1.2 var(--brand-heading); text-decoration:none; white-space:nowrap; transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
 body .nds .tb-btn:hover { color:#fff; transform:translateY(-2px); }
 body .nds .tb-btn:focus-visible { outline:3px solid var(--brand-accent); outline-offset:3px; }
-body .nds .tb-btn-call { background:var(--brand-cta); box-shadow:var(--brand-shadow-btn); }
-body .nds .tb-btn-call:hover { background:var(--brand-cta-hover); }
+/* user 21/12 "nút CTA màu đỏ hơi sáng": one step darker, same reds as the header hotline pill (#D90000 / hover #B20000) */
+body .nds .tb-btn-call { background:var(--brand-cta-hover); box-shadow:0 4px 12px rgba(217,0,0,.25); }
+body .nds .tb-btn-call:hover { background:var(--brand-cta-active); }
 body .nds .tb-btn-zalo { background:var(--brand-accent); padding-left:8px; }
 body .nds .tb-btn-zalo:hover { background:var(--brand-accent-hover); }
 body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; background:#fff; padding:2px; }
