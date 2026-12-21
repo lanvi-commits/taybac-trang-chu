@@ -866,17 +866,16 @@ html body .nds #quy-trinh { padding-top:36px; }
     grid-auto-columns:calc((100% - (var(--sl-cols) - 1) * var(--sl-gap)) / var(--sl-cols)); gap:var(--sl-gap);
     padding:6px 4px 12px; scroll-padding-inline:4px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
   html body .nds .sl--svc .svc-card { scroll-snap-align:start; }
-  html body .nds .sl--svc .sl-prev, html body .nds .sl--svc .sl-next { display:inline-flex; position:absolute; top:34%; z-index:3;
-    width:44px; height:44px; padding:0; align-items:center; justify-content:center; cursor:pointer; border-radius:50%;
-    background:var(--brand-bg); color:var(--brand-accent); border:1px solid var(--brand-accent-line); box-shadow:var(--brand-shadow-card);
-    transition:background-color .2s ease, color .2s ease; }
-  html body .nds .sl--svc .sl-prev { left:-18px; }
-  html body .nds .sl--svc .sl-next { right:-18px; }
-  html body .nds .sl--svc .sl-prev:hover:not(:disabled), html body .nds .sl--svc .sl-next:hover:not(:disabled) { background:var(--brand-accent); color:var(--brand-on-accent); }
-  html body .nds .sl--svc .sl-prev:disabled, html body .nds .sl--svc .sl-next:disabled { visibility:hidden; }
-  html body .nds .sl--svc .sl-prev svg, html body .nds .sl--svc .sl-next svg { width:20px; height:20px; }
-  html body .nds .sl--svc .rel-nav { display:flex; margin:8px 0 0; }
+}
+/* user 21/12 "ở mobile, biểu tượng slide chưa đúng": same nav as the other sliders (theme .rel-nav buttons): 2 round
+   buttons left of the progress bar; no floating arrows over the photos, no "1–2 / 8" counter */
+@media (max-width:1099px) {
+  html body .nds .sl--svc .rel-nav { display:flex; align-items:center; gap:12px; margin:12px 0 0; }
   html body .nds .sl--svc .rel-nav[hidden] { display:none; }
+  html body .nds .sl--svc .rel-nav .sl-prev, html body .nds .sl--svc .rel-nav .sl-next { display:inline-flex; position:static; flex:none;
+    inset:auto; transform:none; margin:0; padding:0; box-shadow:none; }
+  html body .nds .sl--svc .rel-nav .sl-prev:disabled, html body .nds .sl--svc .rel-nav .sl-next:disabled { visibility:visible; } /* theme hides them; others dim */
+  html body .nds .sl--svc .sl-count { display:none; }
 }
 @media (min-width:561px) and (max-width:1099px) { html body .nds .sl--svc { --sl-cols:3; } }
 /* user 18/12 "dịch vụ để 2 hàng": desktop 4 x 2 shows all 8 in reading order -> nothing to slide, controls off */
@@ -924,7 +923,6 @@ html body .nds #dich-vu-bao-ve .svc-card:hover .svc-more { max-height:44px; opac
 @media (max-width:560px) { html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:4/3; } html body .nds #dich-vu-bao-ve .sl--svc .svc-card img { aspect-ratio:auto; } html body .nds #dich-vu-bao-ve .sl--svc .svc-body { padding:0 14px 16px; } }
 @media (prefers-reduced-motion: reduce) { html body .nds #dich-vu-bao-ve .svc-card img, html body .nds #dich-vu-bao-ve .svc-more, html body .nds #dich-vu-bao-ve .svc-desc, html body .nds #dich-vu-bao-ve .svc-card::after { transition:none; }
   html body .nds #dich-vu-bao-ve .svc-card:hover img { transform:none; } }
-@media (prefers-reduced-motion: reduce) { html body .nds .sl--svc .sl-prev, html body .nds .sl--svc .sl-next { transition:none; } }
 </style>
 <style id="ban-sao-why">
 /* Quy trình: thẻ đánh số 4 + 3 (theo trang Hóc Môn) */
@@ -1325,6 +1323,12 @@ body .nds .faq-a a { color:var(--brand-accent-hover); font-weight:600; }
 }
 @media (prefers-reduced-motion: reduce) { body .nds .faq-chev { transition:none; } }
 </style>
+<style id="ban-sao-heading">
+/* heading sizes as on the Hóc Môn page; :is() carries the id + class weight of the block rules it overrides */
+html body .nds h1#tb-h1.tb-h1 { font-size:clamp(20px, 5.8vw, 36px) !important; }
+html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:20px !important; }
+@media (max-width:767px) { html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:18px !important; } }
+</style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
@@ -1612,10 +1616,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <img src="ban-sao/svc/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
-<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul>
-<button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul></div>
 <div class="rel-nav">
+<button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div><span class="sl-count" aria-live="polite"></span></div></div>
 <div class="svc-all"><button type="button" class="btn btn-cta ob" onclick="location.href=&#x27;https://baovengayvademtaybacsg.com/dich-vu/&#x27;">Xem thêm <span aria-hidden="true">→</span></button></div></div></section>
 <section id="tai-sao-chon" aria-labelledby="h2-tai-sao-chon">
