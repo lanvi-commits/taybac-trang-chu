@@ -939,6 +939,8 @@ html body .nds #quy-trinh .tb-steps strong { display:block; margin-bottom:6px; f
 @media (max-width:1024px) { html body .nds #quy-trinh .tb-steps > li { flex-basis:calc((100% - 18px) / 2); } }
 @media (max-width:767px) { html body .nds #quy-trinh .tb-steps { gap:12px; } html body .nds #quy-trinh .tb-steps > li { flex-basis:calc((100% - 12px) / 2); padding:14px 14px 16px; font-size:14px; }
   html body .nds #quy-trinh .tb-steps strong { font-size:15px; } }
+/* user 21/12 rewrite: longer step text -> one card per row on phones */
+@media (max-width:560px) { html body .nds #quy-trinh .tb-steps > li { flex-basis:100%; } }
 @media (prefers-reduced-motion: reduce) { html body .nds #quy-trinh .tb-steps > li { transition:none; } html body .nds #quy-trinh .tb-steps > li:hover { transform:none; } }
 
 /* Tại sao chọn: 8 lý do dạng tab dọc trái + khung mô tả & ảnh phải (theo trang Hóc Môn) */
@@ -985,6 +987,9 @@ html body .nds .ly-pics.is-doc:hover img { transform:none; }
 /* Nút hotline dưới Tại sao chọn: đỏ như nút gọi ở hero (user 21/12), bỏ dòng chữ dưới */
 html body .nds #tai-sao-chon .hotline-cta { margin-top:28px; }
 html body .nds #tai-sao-chon .hotline-pill { background:var(--brand-cta-hover); color:var(--brand-on-cta); box-shadow:0 6px 18px rgba(217,0,0,.25); }
+/* user 21/12 "chiều cao lên tí, nhìn cứ hẹp": 7px -> 13px top/bottom (11px on mobile) */
+html body .nds #tai-sao-chon .hotline-pill { padding-block:13px; }
+@media (max-width:767px) { html body .nds #tai-sao-chon .hotline-pill { padding-block:11px; } }
 html body .nds #tai-sao-chon .hotline-pill:hover, html body .nds #tai-sao-chon .hotline-pill:focus-visible { background:var(--brand-cta-active); box-shadow:0 10px 24px rgba(217,0,0,.28); }
 html body .nds #tai-sao-chon .hotline-pill:active { background:var(--brand-cta-active); }
 html body .nds #tai-sao-chon .hotline-pill .hl-label, html body .nds #tai-sao-chon .hotline-pill .hl-num { color:var(--brand-on-cta); }
@@ -1566,42 +1571,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="sl-stage">
 <ul class="sl-track svc-grid" tabindex="0" aria-label="Dịch vụ bảo vệ — vuốt ngang để xem thêm">
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></h3>
 <p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2023/12/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></h3>
 <p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></h3>
 <p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></h3>
 <p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></h3>
 <p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2023/12/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></h3>
 <p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></h3>
 <p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
 <li class="svc-card sl-item">
-<img src="wp-content/uploads/2026/11/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
 <p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul>
@@ -1615,14 +1620,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="sec-head">
 <h2 id="h2-quy-trinh">Quy trình triển khai dịch vụ bảo vệ</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>7 bước từ lúc nhận yêu cầu tới khi đội bảo vệ vào ca và được giám sát chất lượng.</p></div><ol class="tb-steps">
-<li><strong>Bước 1: Nhận yêu cầu</strong>Tiếp nhận nhu cầu bảo vệ của khách hàng</li>
-<li><strong>Bước 2: Khảo sát mục tiêu</strong>Đến tận nơi đánh giá các yếu tố an ninh</li>
-<li><strong>Bước 3: Phương án &amp; báo giá</strong>Đề xuất phương án tối ưu, báo giá cụ thể</li>
-<li><strong>Bước 4: Ký hợp đồng</strong>Thống nhất phương án, điều chỉnh nếu cần</li>
-<li><strong>Bước 5: Tổ chức thực hiện</strong>Chuẩn bị nhân sự và trang thiết bị</li>
-<li><strong>Bước 6: Triển khai</strong>Bắt đầu bảo vệ theo đúng cam kết</li>
-<li><strong>Bước 7: Giám sát &amp; bảo hành</strong>Kiểm tra, đánh giá, điều chỉnh kịp thời</li></ol></div></section>
+<p>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn triển khai dịch vụ qua 7 bước, từ khảo sát tận nơi, báo giá theo thực tế mục tiêu đến giám sát chất lượng theo ISO 9001:2015.</p></div><ol class="tb-steps">
+<li><strong>Bước 1: Nhận yêu cầu</strong>Khách hàng gửi yêu cầu qua hotline 0931 638 768, Zalo hoặc form đăng ký. Chi nhánh ghi nhận loại mục tiêu, địa điểm, khung giờ cần trực rồi hẹn lịch khảo sát.</li>
+<li><strong>Bước 2: Khảo sát mục tiêu</strong>Nhân viên chi nhánh đến tận nơi xem mặt bằng, lối ra vào, khu vực để tài sản và các điểm dễ phát sinh rủi ro. Báo giá chính thức chỉ đưa ra sau bước này.</li>
+<li><strong>Bước 3: Phương án &amp; báo giá</strong>Phương án nêu rõ số vị trí, quân số, ca trực và nhiệm vụ từng chốt. Giá tính theo quy mô mục tiêu, số lượng nhân sự, thời gian trực, yêu cầu nghiệp vụ, có mức từ phổ thông đến cao cấp.</li>
+<li><strong>Bước 4: Ký hợp đồng</strong>Hai bên thống nhất phương án, chỉnh các điểm chưa phù hợp rồi ký hợp đồng ghi rõ phạm vi dịch vụ và trách nhiệm mỗi bên. Quyền lợi khách hàng có thêm bảo hiểm trách nhiệm nghề nghiệp lên đến 22 tỷ đồng/vụ.</li>
+<li><strong>Bước 5: Tổ chức thực hiện</strong>Chi nhánh chọn nhân viên đã qua kiểm tra lý lịch, sức khỏe và huấn luyện nghiệp vụ hợp với đặc thù mục tiêu. Đội bảo vệ nhận đồng phục, công cụ hỗ trợ và nắm phương án trước khi vào ca.</li>
+<li><strong>Bước 6: Triển khai</strong>Đội bảo vệ vào ca đúng quân số đã ký: kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro. Khi có sự cố, lực lượng cơ động trực 24/7 hỗ trợ tăng cường.</li>
+<li><strong>Bước 7: Giám sát &amp; bảo hành</strong>Bộ phận kiểm tra chất lượng giám sát nhân viên qua các đợt kiểm tra định kỳ và đột xuất. Nhân viên chưa đạt yêu cầu được thay người, phản ánh của khách hàng được xử lý theo hệ thống ISO 9001:2015.</li></ol></div></section>
 <section id="tai-sao-chon" aria-labelledby="h2-tai-sao-chon">
 <div class="wrap">
 <div class="sec-head">
@@ -1647,91 +1652,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ, Đoàn Thanh niên.</p></div>
 <div class="sl sl--cert2" data-sl data-autoplay="2500">
 <div class="sl-stage">
-<ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm">
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Chứng nhận tuân thủ Chương trình Đánh giá Nguồn cung ứng có Trách nhiệm của Nestlé&quot;, [[&quot;Đơn vị đánh giá&quot;, &quot;SGS&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="236" height="306" src="wp-content/uploads/2026/11/chung-nhan-tuan-thu-chuong-trinh-danh-gia-nguon-cung-hd.jpg" alt="Chứng nhận tuân thủ Chương trình Đánh giá Nguồn cung ứng có Trách nhiệm của Nestlé" loading="lazy" decoding="async"></div><figcaption>Chứng nhận tuân thủ Chương trình Đánh giá Nguồn cung ứng có Trách nhiệm của Nestlé do SGS đánh giá</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Chứng nhận Hệ thống Quản lý Chất lượng ISO 9001:2015&quot;, []]" tabindex="0">
-<div class="cert-frame">
-<img width="900" height="1239" src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" alt="Chứng nhận Hệ thống Quản lý Chất lượng ISO 9001:2015" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Hệ thống Quản lý Chất lượng ISO 9001:2015</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Chứng nhận ISO 9001:2008 về quản lý và cung cấp dịch vụ bảo vệ&quot;, [[&quot;Đơn vị cấp&quot;, &quot;Bureau Veritas&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="215" height="306" src="wp-content/uploads/2026/11/chung-nhan-iso-90012008-ve-quan-ly-va-cung-cap-hd.jpg" alt="Chứng nhận ISO 9001:2008 về quản lý và cung cấp dịch vụ bảo vệ" loading="lazy" decoding="async"></div><figcaption>Chứng nhận ISO 9001:2008 về quản lý và cung cấp dịch vụ bảo vệ do Bureau Veritas cấp</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Huy chương Bảo vệ Người tiêu dùng&quot;, [[&quot;Đơn vị trao tặng&quot;, &quot;Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="242" height="306" src="wp-content/uploads/2026/11/huy-chuong-bao-ve-nguoi-tieu-dung-do-lien-hiep-hd.jpg" alt="Huy chương Bảo vệ Người tiêu dùng" loading="lazy" decoding="async"></div><figcaption>Huy chương Bảo vệ Người tiêu dùng do Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam trao tặng</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Huy chương Bảo vệ Người tiêu dùng&quot;, [[&quot;Đơn vị trao tặng&quot;, &quot;Tạp chí Thương hiệu Việt&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="236" height="306" src="wp-content/uploads/2026/11/huy-chuong-bao-ve-nguoi-tieu-dung-do-tap-chi-hd.jpg" alt="Huy chương Bảo vệ Người tiêu dùng" loading="lazy" decoding="async"></div><figcaption>Huy chương Bảo vệ Người tiêu dùng do Tạp chí Thương hiệu Việt trao tặng</figcaption></figure></li>
-<li class="sl-item">
+<ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm"><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Chứng nhận Thương hiệu Uy tín Chất lượng&quot;, [[&quot;Năm&quot;, &quot;2009&quot;], [&quot;Dành cho&quot;, &quot;Dịch vụ Bảo vệ Ngày &amp; Đêm&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li>
-<li class="sl-item">
+<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”&quot;, [[&quot;Năm&quot;, &quot;2009&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Bằng khen ghi nhận thành tích xuất sắc trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Đơn vị trao tặng&quot;, &quot;UBND TP.HCM&quot;], [&quot;Năm&quot;, &quot;2010&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="306" height="238" src="wp-content/uploads/2026/11/bang-khen-cua-ubnd-tp-hcm-ghi-nhan-thanh-tich-xuat.jpg" alt="Bằng khen ghi nhận thành tích xuất sắc trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Bằng khen của UBND TP.HCM ghi nhận thành tích xuất sắc trong hoạt động Hội Chữ thập đỏ năm 2010</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Giấy khen về thành tích thực hiện tốt chính sách, pháp luật thuế&quot;, [[&quot;Đơn vị trao tặng&quot;, &quot;Tổng cục Thuế&quot;], [&quot;Năm&quot;, &quot;2017&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="527" height="398" src="wp-content/uploads/2026/11/giay-khen-cua-tong-cuc-thue-ve-thanh-tich-thuc.jpg" alt="Giấy khen về thành tích thực hiện tốt chính sách, pháp luật thuế" loading="lazy" decoding="async"></div><figcaption>Giấy khen của Tổng cục Thuế về thành tích thực hiện tốt chính sách, pháp luật thuế năm 2017</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Chứng nhận Doanh nghiệp Việt Nam Uy tín - Chất lượng&quot;, [[&quot;Năm&quot;, &quot;2007&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="306" height="428" src="wp-content/uploads/2026/11/chung-nhan-doanh-nghiep-viet-nam-uy-tin-chat.jpg" alt="Chứng nhận Doanh nghiệp Việt Nam Uy tín - Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Doanh nghiệp Việt Nam Uy tín - Chất lượng năm 2007</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Giấy chứng nhận đăng ký nhãn hiệu Bảo vệ Ngày &amp; Đêm&quot;, []]" tabindex="0">
-<div class="cert-frame">
-<img width="280" height="428" src="wp-content/uploads/2026/11/giay-chung-nhan-dang-ky-nhan-hieu-bao-ve-ngay.jpg" alt="Giấy chứng nhận đăng ký nhãn hiệu Bảo vệ Ngày &amp; Đêm" loading="lazy" decoding="async"></div><figcaption>Giấy chứng nhận đăng ký nhãn hiệu Bảo vệ Ngày &amp; Đêm</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong công tác Hội và phong trào Chữ thập đỏ&quot;, [[&quot;Giai đoạn&quot;, &quot;2005-2009&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="231" height="169" src="wp-content/uploads/2026/11/khen-thuong-thanh-tich-xuat-sac-trong-cong-tac-hoi.jpg" alt="Khen thưởng thành tích xuất sắc trong công tác Hội và phong trào Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong công tác Hội và phong trào Chữ thập đỏ giai đoạn 2005-2009</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li>
-<li class="sl-item">
+<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li>
-<li class="sl-item">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn&quot;, [[&quot;Năm&quot;, &quot;2009&quot;]]]" tabindex="0">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li><li class="sl-item">
+<figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="341" height="256" src="wp-content/uploads/2026/11/khen-thuong-thanh-tich-xuat-sac-trong-phong-trao-thi-1.jpg" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2009</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Công đoàn cơ sở Vững mạnh Xuất sắc&quot;, [[&quot;Năm&quot;, &quot;2010&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="317" height="256" src="wp-content/uploads/2026/11/cong-doan-co-so-vung-manh-xuat-sac-nam-2010.jpg" alt="Công đoàn cơ sở Vững mạnh Xuất sắc" loading="lazy" decoding="async"></div><figcaption>Công đoàn cơ sở Vững mạnh Xuất sắc năm 2010</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Đơn vị tổ chức chương trình đi bộ Vì nạn nhân chất độc da cam và người khuyết tật nghèo&quot;, [[&quot;Năm&quot;, &quot;2011&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="342" height="256" src="wp-content/uploads/2026/11/don-vi-to-chuc-chuong-trinh-di-bo-vi-nan.jpg" alt="Đơn vị tổ chức chương trình đi bộ Vì nạn nhân chất độc da cam và người khuyết tật nghèo" loading="lazy" decoding="async"></div><figcaption>Đơn vị tổ chức chương trình đi bộ Vì nạn nhân chất độc da cam và người khuyết tật nghèo năm 2011</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Danh hiệu Tập thể Lao động Xuất sắc&quot;, [[&quot;Năm&quot;, &quot;2019&quot;]]]" tabindex="0">
-<div class="cert-frame">
-<img width="336" height="248" src="wp-content/uploads/2026/11/danh-hieu-tap-the-lao-dong-xuat-sac-nam-2019.jpg" alt="Danh hiệu Tập thể Lao động Xuất sắc" loading="lazy" decoding="async"></div><figcaption>Danh hiệu Tập thể Lao động Xuất sắc năm 2019</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Danh hiệu Tập thể Lao động Xuất sắc&quot;, []]" tabindex="0">
-<div class="cert-frame">
-<img width="331" height="248" src="wp-content/uploads/2026/11/danh-hieu-tap-the-lao-dong-xuat-sac.jpg" alt="Danh hiệu Tập thể Lao động Xuất sắc" loading="lazy" decoding="async"></div><figcaption>Danh hiệu Tập thể Lao động Xuất sắc</figcaption></figure></li>
-<li class="sl-item">
-<figure class="cert-card" data-cc="[&quot;Chứng nhận hoàn thành xuất sắc công tác Đoàn và phong trào thanh niên&quot;, []]" tabindex="0">
-<div class="cert-frame">
-<img width="328" height="248" src="wp-content/uploads/2026/11/chung-nhan-hoan-thanh-xuat-sac-cong-tac-doan-va.jpg" alt="Chứng nhận hoàn thành xuất sắc công tác Đoàn và phong trào thanh niên" loading="lazy" decoding="async"></div><figcaption>Chứng nhận hoàn thành xuất sắc công tác Đoàn và phong trào thanh niên.</figcaption></figure></li></ul></div>
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem chứng nhận trước đó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem chứng nhận tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
