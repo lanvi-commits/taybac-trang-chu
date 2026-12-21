@@ -1025,11 +1025,11 @@ html body .nds .cm-tip span { display:block; margin-top:2px; font-size:14px; lin
 @keyframes cmRun { to { transform:translateX(-50%); } }
 @media (max-width:767px) { html body .nds #khach-hang-tieu-bieu { padding:16px 0 12px; }
   html body .nds .cm-track > li { padding:0 16px; } html body .nds .cm-item img { height:48px; max-width:110px; } }
-/* touch: no hover → colour logos, name shown under each logo, no card */
-@media (hover:none) { html body .nds .cm-item img { filter:none; opacity:1; } html body .nds .cm-tip { display:none; }
-  html body .nds .cm-cap { position:static; width:auto; height:auto; max-width:150px; margin-top:6px; overflow:hidden; clip:auto; text-overflow:ellipsis;
-    font-size:13px; font-weight:600; color:var(--brand-accent-hover); }
-  html body .nds .cm-cap span { display:none; } }
+/* touch (user 21/12 "ở mobile ... không phải hover vào mới rõ"): same grey logos as desktop; a tap colours the logo,
+   pauses the strip and shows the same card, a second tap / a tap elsewhere closes it */
+html body .nds .cm-item.is-on img { filter:none; opacity:1; transform:scale(1.06); }
+html body .nds .cm.is-paused .cm-track { animation-play-state:paused; }
+@media (hover:none) { html body .nds .cm-item { cursor:pointer; -webkit-tap-highlight-color:transparent; } }
 @media (prefers-reduced-motion: reduce) { html body .nds .cm { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
   html body .nds .cm-track { animation:none; } html body .nds .cm-track > li[aria-hidden] { display:none; }
   html body .nds .cm-item img, html body .nds .cm-tip { transition:none; } }
@@ -2754,19 +2754,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script id="ban-sao-cm-tip">
-/* Thẻ mô tả khách hàng khi rê chuột: một thẻ nổi, đặt phía trên logo */
+/* Thẻ mô tả khách hàng: rê chuột (desktop) hoặc chạm (điện thoại) -> một thẻ nổi phía trên logo */
 (function () {
-  var sec = document.getElementById('khach-hang-tieu-bieu'), tip = sec && sec.querySelector('.cm-tip');
-  if (!tip || !window.matchMedia('(hover:hover)').matches) return;
+  var sec = document.getElementById('khach-hang-tieu-bieu'), tip = sec && sec.querySelector('.cm-tip'), strip = sec && sec.querySelector('.cm');
+  if (!tip) return;
+  var cur = null;
+  function show(f) {
+    var cap = f.querySelector('.cm-cap'), r = f.querySelector('img').getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
+    if (cur) cur.classList.remove('is-on');
+    cur = f; f.classList.add('is-on');
+    tip.innerHTML = cap.innerHTML;
+    var half = tip.offsetWidth / 2, x = r.left + r.width / 2 - s.left;
+    x = Math.max(half + 8, Math.min(s.width - half - 8, x));  /* keep the card inside narrow screens */
+    tip.style.left = x + 'px'; tip.style.top = (r.top - s.top - 8) + 'px';
+    tip.classList.add('is-on');
+  }
+  function hide() { if (cur) cur.classList.remove('is-on'); cur = null; tip.classList.remove('is-on'); strip.classList.remove('is-paused'); }
+  var hover = window.matchMedia('(hover:hover)').matches;
   Array.prototype.forEach.call(sec.querySelectorAll('.cm-item'), function (f) {
-    f.addEventListener('mouseenter', function () {
-      var cap = f.querySelector('.cm-cap'), r = f.querySelector('img').getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
-      tip.innerHTML = cap.innerHTML;
-      tip.style.left = (r.left + r.width / 2 - s.left) + 'px'; tip.style.top = (r.top - s.top - 8) + 'px';
-      tip.classList.add('is-on');
-    });
-    f.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
+    if (hover) {
+      f.addEventListener('mouseenter', function () { show(f); });
+      f.addEventListener('mouseleave', hide);
+    } else {
+      f.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (cur === f) { hide(); return; }
+        strip.classList.add('is-paused'); show(f);
+      });
+    }
   });
+  if (!hover) document.addEventListener('click', function () { if (cur) hide(); });
 })();
 </script>
 <script id="ban-sao-review-js">
