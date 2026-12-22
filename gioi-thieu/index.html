@@ -794,7 +794,9 @@ body .nds .ab-side:hover img { transform:scale(1.06); }
   body .nds .ab-stats-label, body .nds .ab-stats, body .nds .ab-cta { order:2; }
   body .nds .ab-stats-label { align-self:stretch; width:auto; }
   body .nds .ab-stats { align-self:stretch; width:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:0; }
-  body .nds .ab-stats li, body .nds .ab-stats li:first-child { padding:0 8px; }
+  /* sides only: the theme gives every .trust-strip li 12px top / 16px bottom; "padding:0 8px" on :first-child (stronger)
+     dropped it on the 1st stat only -> "23+ năm" sat 12px higher (user 22/12 "ở mobile chưa đều hàng") */
+  body .nds .ab-stats li, body .nds .ab-stats li:first-child { padding-left:8px; padding-right:8px; }
   body .nds .ab-stats li:first-child { border-left:0; }
   body .nds .ab-cta { align-self:stretch; margin-bottom:32px; }
 }
@@ -966,6 +968,9 @@ html body button.ob:hover, html body button.ob:focus { background-color:transpar
 /* H2 Chi nhánh Tây Bắc Sài Gòn (branch_fix.py): bảng thông tin + bản đồ trụ sở */
 /* user 22/12 "đừng cho rớt chữ": no lone word on the last line (balanced lines; "Ngày & Đêm", "Sài Gòn" kept together) */
 html body .nds #h2-chi-nhanh { text-wrap:balance; }
+/* phones: 2 full-width lines (user 22/12 "dàn trải ra 2 bên, để 2 hàng thôi"): the heading needs ~18.6 px of width per px
+   of font size, so the size follows the screen (360px -> 17px, 390px -> 19px, 414px -> 20px), never above the 22px of H2s */
+@media (max-width:599px) { html body .nds #h2-chi-nhanh { font-size:min(22px, calc((100vw - 40px) / 18.8)) !important; } }
 html body .nds .cn-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:stretch; }
 html body .nds .cn-h3 { margin:0 0 12px; color:var(--brand-text); }
 html body .nds .cn-tbl { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
