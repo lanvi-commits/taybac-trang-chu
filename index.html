@@ -895,7 +895,8 @@ html body .nds #quy-trinh { padding-top:36px; }
   html body .nds .sl--svc .sl-prev, html body .nds .sl--svc .sl-next, html body .nds .sl--svc .rel-nav { display:none; }
 }
 @media (min-width:561px) and (max-width:799px) { html body .nds .sl--svc { --sl-cols:2; --sl-gap:16px; } }
-html body .nds #dich-vu-bao-ve .svc-all { display:none; }
+/* user 22/12 "bổ sung button Xem tất cả dịch vụ": the section's own link to /dich-vu/ (hidden until now) is shown again */
+html body .nds #dich-vu-bao-ve .svc-all { display:flex; justify-content:center; margin-top:20px; }
 /* user 18/12 "thiết kế lại cho đẹp, giống kiểu vậy": photo tile — image fills the card, white title on a dark
    bottom gradient, outline "Xem chi tiết" pill revealed on hover (always shown on touch). Description hidden.
    Card photos swapped for real ones (PHOTOS below). */
@@ -1188,7 +1189,7 @@ html body .nds .bn-ex { margin:0; font-size:15px; line-height:1.6; color:var(--b
   html body .nds .bn-block { padding:16px; }
   html body .nds .bn { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px; }
   html body .nds .bn-card { flex-direction:row; align-items:center; gap:16px; padding:10px; }
-  html body .nds .bn-pic { flex:0 0 190px; border-radius:10px; }
+  html body .nds .bn-pic { flex:0 0 220px; border-radius:10px; }  /* user 22/12 "cho to ra xíu nữa": 190 -> 220px */
   html body .nds .bn-body { flex:1; min-width:0; padding:0 8px 0 0; }
   html body .nds .bn-title { margin-bottom:4px !important; }
   html body .nds .bn-date { margin-bottom:4px; font-size:13px; }
@@ -1369,6 +1370,12 @@ html body .nds section#cau-hoi-thuong-gap .sec-head { margin-bottom:28px; }
 </style>
 <style id="ban-sao-footer">
 html body .elementor-element-41df665 .elementor-heading-title { text-transform:uppercase; }
+/* Elementor widget rules (.elementor-N .elementor-element.elementor-element-ID …) outrank these -> !important.
+   user 22/12 "chữ nhỏ lại": company name 24 -> 18px (phones 21 -> 16px); column titles 24 -> 20px (phones stay 16px) */
+html body .elementor-element-41df665 .elementor-heading-title { font-size:18px !important; line-height:1.35 !important; }
+html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor-element-e9fed74) .elementor-heading-title { font-size:20px !important; }
+@media (max-width:767px) { html body .elementor-element-41df665 .elementor-heading-title { font-size:16px !important; }
+  html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor-element-e9fed74) .elementor-heading-title { font-size:16px !important; } }
 </style>
 <style id="ban-sao-mslide">
 html body .nds .m-nav { margin:14px 0 0; }
@@ -1390,15 +1397,31 @@ html body .nds .m-nav { margin:14px 0 0; }
 </style>
 <style id="ban-sao-fab">
 @media (max-width:767px) {
-  /* user 22/12 "làm thanh này nổi bật lên": the row sits on a white full-width bar with a shadow on top */
-  html body .button-contact-vr { left:0; right:0; bottom:0; display:flex; justify-content:center; padding:8px 64px calc(8px + env(safe-area-inset-bottom)) 12px;
-    background:var(--brand-bg); box-shadow:0 -6px 18px rgba(3,34,75,.14); border-top:1px solid var(--brand-border); }
-  html body .button-contact-vr #gom-all-in-one { display:flex; align-items:center; gap:12px; }
+  /* user 22/12 "làm thanh này nổi bật lên" -> "CTA cho nền màu trắng nổi lên như này": a white floating capsule (12px off
+     the edges, strong shadow) holding [Zalo] [Hotline] [sticky tab] [↑] */
+  html body .button-contact-vr { left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); display:flex; justify-content:flex-start;
+    padding:6px 104px 6px 10px; border-radius:999px; background:#fff; /* outside .nds: the --brand-* tokens are not defined here */
+    box-shadow:0 10px 28px rgba(3,34,75,.24), 0 2px 6px rgba(3,34,75,.10); }
+  html body .button-contact-vr #gom-all-in-one { display:flex; align-items:center; gap:10px; }
   html body .button-contact-vr #phone-vr { margin-left:140px; }
-  html body .back-to-top { z-index:100000; right:12px !important; bottom:calc(13px + env(safe-area-inset-bottom)) !important; }
-  html body { padding-bottom:calc(67px + env(safe-area-inset-bottom)); }  /* footer not hidden under the bar */
-  /* user 22/12 "nút này đưa xuống phía dưới luôn": myStickyElements tab (screen-centre, translateY(-50%)) -> just above the bar */
-  html body .mystickyelements-fixed { top:auto !important; bottom:calc(76px + env(safe-area-inset-bottom)) !important; transform:none !important; }
+  html body .back-to-top { z-index:100000; right:20px !important; bottom:calc(26px + env(safe-area-inset-bottom)) !important; }
+  html body { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }  /* footer not hidden under the capsule */
+  /* user 22/12 "nút này đưa xuống phía dưới luôn", then "đưa xuống hàng ngang với nút gọi và zalo": the myStickyElements
+     tab (screen-centre, translateY(-50%)) sits in the capsule between Hotline and back-to-top as a round 45px button; its
+     minimise arrow is dropped there (nothing to collapse in a row) */
+  html body .mystickyelements-fixed { z-index:100000; top:auto !important; right:68px !important; bottom:calc(23px + env(safe-area-inset-bottom)) !important;
+    transform:none !important; }
+  html body .mystickyelements-fixed .mystickyelements-minimize { display:none !important; }
+  html body .mystickyelements-fixed .mystickyelements-social-icon { border-radius:50% !important; overflow:hidden; }
+}
+/* <=374px phones: slimmer Hotline pill so the 4 buttons fit (the plugin sizes the pill 190px wide) */
+@media (max-width:374px) {
+  html body .button-contact-vr { padding-left:8px; }
+  html body .button-contact-vr #gom-all-in-one { gap:8px; }
+  html body .button-contact-vr #phone-vr { margin-left:112px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone { width:auto !important; padding:5px 58px 5px 12px; right:58px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-name { font-size:15px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-hotline { font-size:11px; }
 }
 </style>
 </head>
@@ -1693,7 +1716,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div><span class="sl-count" aria-live="polite"></span></div></div>
-<div class="svc-all"><button type="button" class="btn btn-cta ob" onclick="location.href=&#x27;https://baovengayvademtaybacsg.com/dich-vu/&#x27;">Xem thêm <span aria-hidden="true">→</span></button></div></div></section>
+<div class="svc-all"><button type="button" class="btn btn-cta ob" onclick="location.href=&#x27;https://baovengayvademtaybacsg.com/dich-vu/&#x27;">Xem tất cả dịch vụ <span aria-hidden="true">→</span></button></div></div></section>
 <section id="tai-sao-chon" aria-labelledby="h2-tai-sao-chon">
 <div class="wrap">
 <div class="sec-head">
