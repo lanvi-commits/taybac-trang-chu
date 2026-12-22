@@ -815,7 +815,8 @@ body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; backgro
   body .nds .tb-cta { flex-direction:column; }
 }
 /* long label ("Ứng dụng công nghệ và trang thiết bị hiện đại") no longer fits 2 columns on tablet */
-@media (max-width:899px) { body .nds .tb-usp { grid-template-columns:minmax(0,max-content); gap:8px; } body .nds .tb-usp li > span:nth-child(2) { min-width:0; text-wrap:balance; } }
+@media (max-width:899px) { body .nds .tb-usp { grid-template-columns:minmax(0,max-content); gap:8px; } body .nds .tb-usp li > span:nth-child(2) { min-width:0; text-wrap:balance; }
+  body .nds .tb-usp li { text-align:left; } /* user 22/12 "ở mobile chỗ này căn trái" */ }
 @media (max-width:479px) { body .nds .tb-usp li { font-size:14px; } }
 @media (prefers-reduced-motion: reduce) {
   body .nds .tb-btn { transition:none; }
@@ -2954,6 +2955,41 @@ document.addEventListener('click', function (e) {
 document.querySelectorAll('#cau-hoi-thuong-gap details.faq-item').forEach(function (d, i, all) {
   d.addEventListener('toggle', function () {
     if (d.open) all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  });
+});
+</script>
+<script id="ban-sao-loop">
+/* Slider: hết slide cuối thì về slide đầu (và ngược lại) cho mọi slider có nút */
+(function () {
+  var BTN = '.sl-prev, .sl-next, .tv-prev, .tv-next';
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function track(b) {
+    var root = b.closest('[data-sl], [role="tabpanel"], section');
+    return root && root.querySelector('.sl-track, .tv-list');
+  }
+  function keep(b) {
+    if (b.disabled) b.disabled = false;
+    new MutationObserver(function () { if (b.disabled) b.disabled = false; }).observe(b, { attributes: true, attributeFilter: ['disabled'] });
+  }
+  document.querySelectorAll(BTN).forEach(keep);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest(BTN), t = b && track(b);
+    if (!t) return;
+    var max = t.scrollWidth - t.clientWidth, next = b.matches('.sl-next, .tv-next'), x0 = t.scrollLeft;
+    if (max <= 4) return;
+    function go() { t.scrollTo({ left: next ? 0 : max, behavior: smooth ? 'smooth' : 'auto' }); }
+    if (next ? x0 >= max - 4 : x0 <= 4) { e.preventDefault(); e.stopImmediatePropagation(); go(); return; }
+    /* snapped tracks stop a few px short of the end: if the slider's own step moved nothing, wrap */
+    setTimeout(function () { if (Math.abs(t.scrollLeft - x0) < 2) go(); }, 450);
+  }, true);
+})();
+</script>
+<script id="ban-sao-tip">
+/* Tooltip ⓘ: mở cái mới thì đóng cái cũ; chạm ra ngoài thì đóng hết */
+document.addEventListener('click', function (e) {
+  var cur = e.target.closest && e.target.closest('.tip');
+  document.querySelectorAll('.tip.is-open').forEach(function (t) {
+    if (t !== cur) { t.classList.remove('is-open'); t.classList.add('is-dismissed'); }
   });
 });
 </script>
