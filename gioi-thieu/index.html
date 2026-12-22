@@ -978,6 +978,33 @@ html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chun
   html body .nds #gia-tri-cot-loi .core-card p, html body .nds #ban-sac-van-hoa .core-card p { font-size:15px; line-height:1.55; }
 }
 html body .nds #gia-tri-cot-loi .core-ico svg, html body .nds #ban-sac-van-hoa .core-ico svg { width:24px; height:24px; }
+/* Triết lý kinh doanh: dải khẩu hiệu + 5 thẻ chữ lớn */
+html body .nds .tl-quote { position:relative; overflow:hidden; isolation:isolate; margin:0 0 18px; padding:22px clamp(20px,3vw,40px); border-radius:var(--brand-radius-lg);
+  background:linear-gradient(135deg,var(--brand-accent) 0%,var(--brand-accent-active) 100%); box-shadow:var(--brand-shadow-card); text-align:center; }
+html body .nds .tl-quote { text-wrap:balance; }
+html body .nds .tl-quote span { position:relative; font-family:var(--brand-heading); font-size:clamp(19px,2vw,24px); font-weight:700; line-height:1.35; color:var(--brand-on-accent); }
+html body .nds .tl-quote span::before, html body .nds .tl-quote span::after { color:var(--brand-gold); font-size:1.4em; line-height:0; vertical-align:-.28em; }
+html body .nds .tl-quote span::before { content:"\201C"; margin-right:.2em; }
+html body .nds .tl-quote span::after { content:"\201D"; margin-left:.2em; }
+html body .nds .tl-quote svg { position:absolute; z-index:-1; right:-10px; bottom:-30px; width:130px; height:130px; opacity:.1; }
+html body .nds .tl-pillars { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
+html body .nds .tl-pillar { margin:0; padding:22px 18px 24px; text-align:center; background:linear-gradient(180deg,#E6F2F8 0%,var(--brand-bg) 70%);
+  border:1px solid var(--brand-accent-line); border-radius:var(--brand-radius-lg); transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease-out; }
+html body .nds .tl-pillar:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(3,34,75,.12); }
+html body .nds .tl-word { display:block; font-family:var(--brand-heading); font-size:28px; font-weight:800; line-height:1.1; letter-spacing:.04em; color:var(--brand-accent); }
+html body .nds .tl-word::after { content:""; display:block; width:32px; height:3px; margin:10px auto 12px; border-radius:2px; background:var(--brand-gold); }
+html body .nds .tl-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html body .nds .tl-desc { display:block; font-size:15px; line-height:1.55; color:var(--brand-text); }
+@media (max-width:899px) {
+  html body .nds .tl-pillars { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  html body .nds .tl-pillar { flex:0 0 calc((100% - 24px) / 3); }
+}
+@media (max-width:599px) {
+  html body .nds .tl-pillar { flex-basis:calc((100% - 12px) / 2); padding:18px 14px 20px; }
+  html body .nds .tl-word { font-size:24px; }
+  html body .nds .tl-desc { font-size:14px; }
+}
+@media (prefers-reduced-motion: reduce) { html body .nds .tl-pillar { transition:none; } html body .nds .tl-pillar:hover { transform:none; } }
 /* Hiệu ứng nhún (user 22/12): thẻ Tầm nhìn / Sứ mệnh, Giá trị cốt lõi, Bản sắc văn hóa nảy lên vượt đà rồi lắng, icon nhún 1 nhịp */
 html body .nds .vm-card, html body .nds .core-card { transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease-out; }
 html body .nds .vm-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(3,34,75,.22); }
@@ -1173,13 +1200,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="h2-triet-ly">Triết lý kinh doanh</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Công ty Bảo vệ Ngày &amp; Đêm lấy chất lượng dịch vụ bảo vệ làm động lực phát triển, với quan điểm <strong>“Dịch vụ bảo vệ chuyên nghiệp xuất phát từ con người chuyên nghiệp”</strong>. Nhân viên bảo vệ tại công ty chúng tôi phải đáp ứng 5 tiêu chuẩn vàng “NHÂN – NGHĨA – TRÍ – TÍN – DŨNG”, thể hiện qua khẩu hiệu <strong>“Rèn đức, luyện tài xứng danh vệ sĩ”</strong>. Trong đó:</p></div>
-<div class="tl-card"><svg class="tl-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.9 7 9.5 4.1-1.6 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-<ul class="tl-list">
-<li><strong>NHÂN</strong>: Đề cao tính nhân văn, đối xử công bằng và tôn trọng khách hàng.</li>
-<li><strong>NGHĨA</strong>: Luôn hành động theo đạo đức nghề nghiệp, đảm bảo sự minh bạch và công bằng.</li>
-<li><strong>TRÍ</strong>: Không ngừng học hỏi, cập nhật kiến thức và kỹ năng bảo vệ.</li>
-<li><strong>TÍN</strong>: Giữ chữ tín, đáng tin cậy trong mọi tình huống.</li>
-<li><strong>DŨNG</strong>: Bản lĩnh, sẵn sàng ứng phó với mọi tình huống rủi ro an ninh.</li></ul></div></div></section>
+<p class="tl-quote" aria-hidden="true"><svg class="tl-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.9 7 9.5 4.1-1.6 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span>Rèn đức, luyện tài xứng danh vệ sĩ</span></p>
+<ul class="tl-pillars">
+<li class="tl-pillar"><strong class="tl-word">NHÂN</strong><span class="tl-colon">:</span> <span class="tl-desc">Đề cao tính nhân văn, đối xử công bằng và tôn trọng khách hàng.</span></li>
+<li class="tl-pillar"><strong class="tl-word">NGHĨA</strong><span class="tl-colon">:</span> <span class="tl-desc">Luôn hành động theo đạo đức nghề nghiệp, đảm bảo sự minh bạch và công bằng.</span></li>
+<li class="tl-pillar"><strong class="tl-word">TRÍ</strong><span class="tl-colon">:</span> <span class="tl-desc">Không ngừng học hỏi, cập nhật kiến thức và kỹ năng bảo vệ.</span></li>
+<li class="tl-pillar"><strong class="tl-word">TÍN</strong><span class="tl-colon">:</span> <span class="tl-desc">Giữ chữ tín, đáng tin cậy trong mọi tình huống.</span></li>
+<li class="tl-pillar"><strong class="tl-word">DŨNG</strong><span class="tl-colon">:</span> <span class="tl-desc">Bản lĩnh, sẵn sàng ứng phó với mọi tình huống rủi ro an ninh.</span></li></ul></div></section>
 <section id="gia-tri-cot-loi" class="band core" aria-labelledby="h2-gia-tri-cot-loi">
 <div class="wrap">
 <div class="sec-head">
