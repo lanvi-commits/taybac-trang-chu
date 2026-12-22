@@ -1106,6 +1106,95 @@ html body .nds .tv-g:hover .tv-pic img { transform:scale(1.06); }
 html body .nds section#bao-chi { background:var(--brand-bg-band) !important; }
 html body .nds section#y-kien-khach-hang { background:var(--brand-bg) !important; }
 </style>
+<style id="ban-sao-svc">
+/* Dịch vụ bảo vệ (svc_fix.py): theme rules from nds-home.css */
+body .nds .svc-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0}
+body .nds .svc-card {position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--brand-bg);border:1px solid var(--brand-border);border-radius:var(--brand-radius-lg);transition:box-shadow var(--brand-dur-base) var(--brand-ease),border-color var(--brand-dur-base) var(--brand-ease),transform var(--brand-dur-base) var(--brand-ease)}
+body .nds .svc-card:hover {transform:translateY(-3px);border-color:var(--brand-accent-line);box-shadow:var(--brand-shadow-card)}
+body .nds .svc-card img {display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+body .nds .svc-body {display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+body .nds .svc-title {margin:0 0 8px;font-size:var(--brand-fs-lg);font-weight:700;line-height:1.3}
+body .nds .svc-title a {color:var(--brand-text);text-decoration:none;transition:color var(--brand-dur-base) var(--brand-ease)}
+body .nds .svc-title a::after {content:"";position:absolute;inset:0;border-radius:inherit}
+body .nds .svc-card:hover .svc-title a,body .nds .svc-title a:focus-visible {color:var(--brand-accent-hover)}
+body .nds .svc-title a:focus-visible {outline:none}
+body .nds .svc-title a:focus-visible::after {outline:2px solid var(--brand-accent);outline-offset:-4px}
+body .nds .svc-desc {margin:0 0 14px;font-size:var(--brand-fs-sm);line-height:1.6;color:var(--brand-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+body .nds .svc-more {margin-top:auto;display:inline-flex;align-items:center;gap:.2em;font-weight:700;color:var(--brand-accent-hover)}
+body .nds .svc-more svg {width:1.1em;height:1.1em;transition:transform var(--brand-dur-base) var(--brand-ease)}
+body .nds .svc-card:hover .svc-more svg {transform:translateX(3px)}
+body .nds .svc-all {display:flex;justify-content:center;margin-top:clamp(24px,3vw,36px)}
+@media (max-width:1099px) { body .nds .svc-grid {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px) { body .nds .svc-grid {grid-template-columns:1fr} }
+body .nds .sl--svc .sl-track.svc-grid {grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,24px);padding:0;overflow:visible;scroll-snap-type:none}
+@media (max-width:1099px) { body .nds .sl--svc .sl-track.svc-grid {grid-template-columns:repeat(2,minmax(0,1fr))} }
+body .nds .sl--svc .rel-nav,body .nds .sl--svc .sl-prev,body .nds .sl--svc .sl-next {display:none}
+body .nds .sl--svc .sl-count {margin-left:auto;flex:none;font-size:var(--brand-fs-sm);font-weight:700;color:var(--brand-accent-hover);font-variant-numeric:tabular-nums}
+@media (max-width:560px) { body .nds .sl--svc {display:flex;flex-direction:column;--sl-gap:12px} body .nds .sl--svc .sl-stage {position:relative} body .nds .sl--svc .sl-prev,body .nds .sl--svc .sl-next {display:inline-flex;position:absolute;top:50%;z-index:3;width:38px;height:38px;margin-top:-23px;align-items:center;justify-content:center;padding:0;cursor:pointer;border-radius:50%;background:var(--brand-accent);color:var(--brand-on-accent);border:2px solid var(--brand-on-accent);box-shadow:var(--brand-shadow-hotline)} body .nds .sl--svc .sl-prev {left:-8px} body .nds .sl--svc .sl-next {right:-6px} body .nds .sl--svc .sl-prev:disabled,body .nds .sl--svc .sl-next:disabled {visibility:hidden} body .nds .sl--svc .sl-prev svg,body .nds .sl--svc .sl-next svg {width:18px;height:18px} body .nds .sl--svc .rel-nav {display:flex;margin:2px 0 0} body .nds .sl--svc .sl-track.svc-grid {grid-template-columns:none;grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:90%;gap:var(--sl-gap);padding:2px 4px 8px;scroll-padding-inline:4px;overflow-x:auto;scroll-snap-type:x mandatory} body .nds .sl--svc .svc-card {scroll-snap-align:start} body .nds .sl--svc .svc-card:hover {transform:none} body .nds .sl--svc .svc-card img {aspect-ratio:2 / 1} body .nds .sl--svc .svc-body {padding:12px 16px 14px 22px} body .nds .sl--svc .svc-title {font-size:16px;margin:0 0 6px} body .nds .sl--svc .svc-desc {display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;font-size:13.5px;line-height:1.5;margin:0 0 10px} body .nds .sl--svc .svc-more {margin-top:auto} body .nds .svc .svc-all {display:none} }
+
+@media (min-width:561px) {
+  html body .nds .sl--svc { --sl-cols:4; --sl-gap:24px; }
+  html body .nds .sl--svc .sl-track.svc-grid { grid-template-columns:none; grid-template-rows:auto; grid-auto-flow:column;
+    grid-auto-columns:calc((100% - (var(--sl-cols) - 1) * var(--sl-gap)) / var(--sl-cols)); gap:var(--sl-gap);
+    padding:6px 4px 12px; scroll-padding-inline:4px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  html body .nds .sl--svc .svc-card { scroll-snap-align:start; }
+}
+@media all {
+  html body .nds .sl--svc .rel-nav { display:flex; align-items:center; gap:12px; margin:12px 0 0; }
+  html body .nds .sl--svc .rel-nav[hidden] { display:none; }
+  html body .nds .sl--svc .rel-nav .sl-prev, html body .nds .sl--svc .rel-nav .sl-next { display:inline-flex; position:static; flex:none;
+    inset:auto; transform:none; margin:0; padding:0; box-shadow:none;
+    width:44px; height:44px; border-radius:50%; background:var(--brand-bg); color:var(--brand-accent); border:1px solid var(--brand-accent-line); }
+  html body .nds .sl--svc .rel-nav .sl-prev:hover:not(:disabled), html body .nds .sl--svc .rel-nav .sl-next:hover:not(:disabled) {
+    background:var(--brand-accent); color:var(--brand-on-accent); border-color:var(--brand-accent); }
+  html body .nds .sl--svc .rel-nav .sl-prev:disabled, html body .nds .sl--svc .rel-nav .sl-next:disabled { visibility:visible; } 
+  html body .nds .sl--svc .sl-count { display:none; }
+}
+@media (min-width:561px) and (max-width:1099px) { html body .nds .sl--svc { --sl-cols:3; } }
+@media (min-width:561px) and (max-width:799px) { html body .nds .sl--svc { --sl-cols:2; --sl-gap:16px; } }
+html body .nds #dich-vu-bao-ve .svc-all { display:flex; justify-content:center; margin-top:20px; }
+html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:1/1; border:0; border-radius:14px; background:#222; isolation:isolate;
+  box-shadow:0 8px 22px rgba(2,52,76,.14); }
+html body .nds #dich-vu-bao-ve .svc-card img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto;
+  object-fit:cover; object-position:50% 40%; z-index:-2; transition:transform .6s cubic-bezier(.2,0,0,1); }
+html body .nds #dich-vu-bao-ve .svc-card::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.28) 75%, rgba(0,0,0,.6) 100%); 
+  transition:background-color .3s ease; }
+html body .nds #dich-vu-bao-ve .svc-body { position:absolute; left:0; right:0; bottom:0; padding:0 16px 18px; flex:none;
+  align-items:center; text-align:center; }
+html body .nds #dich-vu-bao-ve h3.svc-title { margin:0 !important; font-size:18px !important; font-weight:700 !important; line-height:1.3 !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55), 0 2px 12px rgba(0,0,0,.45); }
+html body .nds #dich-vu-bao-ve .svc-title a, html body .nds #dich-vu-bao-ve .svc-card:hover .svc-title a { color:#fff; }
+html body .nds #dich-vu-bao-ve .svc-desc { margin:0; max-height:0; opacity:0; color:rgba(255,255,255,.92); font-size:14px; line-height:1.55;
+  display:block; -webkit-line-clamp:unset; line-clamp:none; overflow:hidden; transition:max-height .35s ease, opacity .3s ease, margin .3s ease; }
+html body .nds #dich-vu-bao-ve .svc-card::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:rgba(0,0,0,.5); opacity:0; transition:opacity .3s ease; }
+html body .nds #dich-vu-bao-ve .svc-card:hover::after, html body .nds #dich-vu-bao-ve .svc-card:focus-within::after { opacity:1; }
+html body .nds #dich-vu-bao-ve .svc-card:hover .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { max-height:9em; opacity:1; margin-top:8px; }
+html body .nds #dich-vu-bao-ve .svc-more { margin:0; max-height:0; opacity:0; overflow:hidden; padding:0 18px; gap:6px;
+  border:1.5px solid rgba(255,255,255,.85); border-radius:999px; color:#fff; font-size:14px; line-height:1;
+  transition:max-height .3s ease, opacity .3s ease, margin .3s ease, padding .3s ease; }
+html body .nds #dich-vu-bao-ve .svc-card:hover, html body .nds #dich-vu-bao-ve .svc-card:focus-within { transform:none; box-shadow:0 14px 30px rgba(2,52,76,.24); }
+html body .nds #dich-vu-bao-ve .svc-card:hover img, html body .nds #dich-vu-bao-ve .svc-card:focus-within img { transform:scale(1.06); }
+html body .nds #dich-vu-bao-ve .svc-card:hover .svc-more, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-more,
+html body .nds #dich-vu-bao-ve .svc-card:hover .svc-more { max-height:44px; opacity:1; margin-top:12px; padding:10px 18px; }
+@media (min-width:1100px) and (max-width:1279px) { html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:4/5; } }
+@media (hover:none) { html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc { max-height:0; opacity:0; margin-top:0; }
+  html body .nds #dich-vu-bao-ve .svc-card:focus-within::after { opacity:0; }
+  html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-more { max-height:0; opacity:0; margin-top:0; padding:0 18px; }
+  html body .nds #dich-vu-bao-ve .svc-card.is-open::after { opacity:1; }
+  html body .nds #dich-vu-bao-ve .svc-card.is-open .svc-desc { max-height:9em; opacity:1; margin-top:8px; }
+  html body .nds #dich-vu-bao-ve .svc-card.is-open .svc-more { max-height:44px; opacity:1; margin-top:10px; padding:9px 16px; }
+  html body .nds #dich-vu-bao-ve .svc-card.is-open img { transform:scale(1.06); } }
+@media (hover:none) { html body .nds #dich-vu-bao-ve .svc-card .svc-desc { font-size:14px !important; line-height:1.5 !important; } } 
+@media (max-width:560px) { html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:4/3; } html body .nds #dich-vu-bao-ve .sl--svc .svc-card img { aspect-ratio:auto; } html body .nds #dich-vu-bao-ve .sl--svc .svc-body { padding:0 14px 16px; } }
+@media (prefers-reduced-motion: reduce) { html body .nds #dich-vu-bao-ve .svc-card img, html body .nds #dich-vu-bao-ve .svc-more, html body .nds #dich-vu-bao-ve .svc-desc, html body .nds #dich-vu-bao-ve .svc-card::after { transition:none; }
+  html body .nds #dich-vu-bao-ve .svc-card:hover img { transform:none; } }
+html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:20px !important; }
+@media (max-width:767px) { html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:18px !important; } }
+html body .nds .svc-art { display:contents; }
+html body .nds section#dich-vu-bao-ve { background:var(--brand-bg) !important; }
+</style>
 <style id="ban-sao-cert">
 html body .nds #chung-chi { position:relative; }
 html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
@@ -1575,6 +1664,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="sl-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div></div></div></section>
+<section id="dich-vu-bao-ve" class="svc" aria-labelledby="h2-dich-vu">
+<div class="wrap">
+<div class="sec-head">
+<h2 id="h2-dich-vu">Dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
+<div class="accent-line" aria-hidden="true"></div>
+<p>Chi nhánh cung cấp các dịch vụ bảo vệ toàn diện, hoạt động 24/7 với phương châm “An toàn – Chuyên nghiệp – Uy tín”, cam kết đồng hành cùng khách hàng trong mọi tình huống. Các dịch vụ chính bao gồm:</p></div>
+<div class="sl sl--svc" data-sl>
+<div class="sl-stage">
+<ul class="sl-track svc-grid" tabindex="0" aria-label="Dịch vụ bảo vệ — vuốt ngang để xem thêm">
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="Tổ trưởng giao ban đội bảo vệ Ngày &amp; Đêm trước nhà máy Yokohama" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></h3>
+<p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="Nhân viên bảo vệ dùng máy dò kim loại kiểm tra công nhân tại cổng kho bãi" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></h3>
+<p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="Đội bảo vệ Ngày &amp; Đêm trước cổng nhà máy Fabtek" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></h3>
+<p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="Nhân viên bảo vệ che dù hỗ trợ khách mang con nhỏ" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></h3>
+<p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="Đội bảo vệ Ngày &amp; Đêm xếp hàng trước tòa nhà văn phòng" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></h3>
+<p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="Nhân viên bảo vệ bấm thang máy tại đại sảnh văn phòng" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></h3>
+<p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="Nhân viên bảo vệ che dù đón khách xuống xe" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></h3>
+<p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="Đội bảo vệ Ngày &amp; Đêm tại sự kiện khai trương Nam A Bank Bình Thuận" loading="lazy" decoding="async" width="800" height="500">
+<div class="svc-body">
+<h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
+<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li></ul></div>
+<div class="rel-nav">
+<button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div></div>
+<div class="svc-all"><button type="button" class="btn btn-cta ob" onclick="location.href=&#x27;https://baovengayvademtaybacsg.com/dich-vu/&#x27;">Xem tất cả dịch vụ <span aria-hidden="true">→</span></button></div></div></section>
 <section id="tieu-chi-hoat-dong" class="tchd" aria-labelledby="h2-tieu-chi">
 <div class="wrap">
 <div class="sec-head">
@@ -2520,6 +2663,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   window.addEventListener('resize', sync);
   sync();
+})();
+</script>
+<script id="ban-sao-svc-tap">
+(function () {
+  if (!window.matchMedia('(hover:none)').matches) return;
+  var cards = document.querySelectorAll('#dich-vu-bao-ve .svc-card');
+  Array.prototype.forEach.call(cards, function (c) {
+    c.addEventListener('click', function (e) {
+      if (c.classList.contains('is-open')) return;
+      e.preventDefault();
+      Array.prototype.forEach.call(cards, function (o) { o.classList.remove('is-open'); });
+      c.classList.add('is-open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#dich-vu-bao-ve .svc-card'))
+      Array.prototype.forEach.call(cards, function (o) { o.classList.remove('is-open'); });
+  });
 })();
 </script>
 <script id="ban-sao-cert-js">
