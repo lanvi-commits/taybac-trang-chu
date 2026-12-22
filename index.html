@@ -1245,10 +1245,8 @@ html body .nds .bm-svg.is-zoom .hq-ring, html body .nds .bm-svg.is-zoom .hq-lab 
 @media (prefers-reduced-motion: reduce) { html body .nds .bm-svg .hq-ring { animation:none; opacity:.5; transform:scale(2); } }
 </style>
 <style id="ban-sao-cert">
-@media (hover:hover) {
-  /* old hover (caption sliding over the photo) off; caption kept for screen readers / lightbox */
-  html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
-}
+/* old hover / tap caption (sliding over the photo) off everywhere; caption kept for screen readers / lightbox */
+html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
 html body .nds #chung-chi { position:relative; }
 html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
   box-shadow:0 12px 34px rgba(3,34,75,.18); text-align:left; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
@@ -1258,7 +1256,7 @@ html body .nds .cc-tip b { display:block; font:700 16px/1.4 var(--brand-heading)
 html body .nds .cc-tip dl { margin:8px 0 0; }
 html body .nds .cc-tip dt { margin:8px 0 2px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-muted); }
 html body .nds .cc-tip dd { margin:0; font-size:15px; line-height:1.45; color:var(--brand-text); }
-@media (hover:none) { html body .nds .cc-tip { display:none; } }
+@media (max-width:767px) { html body .nds .cc-tip { max-width:calc(100vw - 32px); padding:12px 16px 14px; } html body .nds .cc-tip dd { font-size:14px; } }
 @media (prefers-reduced-motion: reduce) { html body .nds .cc-tip { transition:none; } }
 </style>
 <style id="ban-sao-merge">
@@ -1371,9 +1369,9 @@ html body .nds section#cau-hoi-thuong-gap .sec-head { margin-bottom:28px; }
 <style id="ban-sao-footer">
 html body .elementor-element-41df665 .elementor-heading-title { text-transform:uppercase; }
 /* Elementor widget rules (.elementor-N .elementor-element.elementor-element-ID …) outrank these -> !important.
-   user 22/12 "chữ nhỏ lại": company name 24 -> 18px (phones 21 -> 16px); column titles 24 -> 20px (phones stay 16px) */
+   user 22/12 "chữ nhỏ lại": company name 24 -> 18px (phones 21 -> 16px); column titles 24 -> 20 -> 18px ("chữ nhỏ lại xíu"; phones stay 16px) */
 html body .elementor-element-41df665 .elementor-heading-title { font-size:18px !important; line-height:1.35 !important; }
-html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor-element-e9fed74) .elementor-heading-title { font-size:20px !important; }
+html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor-element-e9fed74) .elementor-heading-title { font-size:18px !important; }
 @media (max-width:767px) { html body .elementor-element-41df665 .elementor-heading-title { font-size:16px !important; }
   html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor-element-e9fed74) .elementor-heading-title { font-size:16px !important; } }
 </style>
@@ -1381,10 +1379,10 @@ html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor
 html body .nds .m-nav { margin:14px 0 0; }
 @media (min-width:768px) { html body .nds .m-nav { display:none !important; } }
 @media (max-width:767px) {
-  /* Tại sao chọn: one card per screen */
-  html body .nds .ly-tabs { align-items:flex-start; }
+  /* Tại sao chọn: one card per screen, all cards the same height (user 22/12 "các thẻ bằng nhau và nằm trên 1 màn hình") */
+  html body .nds .ly-tabs { align-items:stretch; }
   html body .nds .ly-item { flex:0 0 92%; }
-  html body .nds .ly-pics { aspect-ratio:2/1; }
+  html body .nds .ly-pics { aspect-ratio:2.4/1; }
   html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab { padding:12px 16px 0; }
   html body .nds .ly-panel p { margin:8px 16px 14px; font-size:14px !important; line-height:1.55 !important; } /* Elementor kit forces p 16px !important */
   /* Quy trình: swipe row */
@@ -1393,6 +1391,18 @@ html body .nds .m-nav { margin:14px 0 0; }
   html body .nds #quy-trinh .tb-steps::-webkit-scrollbar { display:none; }
   html body .nds #quy-trinh .tb-steps > li { flex:0 0 82%; scroll-snap-align:start; }
   html body .nds #quy-trinh .tb-steps > li:hover { transform:none; }
+  /* Dự án: cards the same height, "Xem dự án" at the bottom (user 22/12 "cho độ dài các section này bằng nhau") */
+  html body .nds #du-an-da-trien-khai .sl-track > li > .svc-card { height:100%; display:flex; flex-direction:column; }
+  html body .nds #du-an-da-trien-khai .svc-card .svc-body { flex:1; display:flex; flex-direction:column; }
+  html body .nds #du-an-da-trien-khai .svc-card .svc-more { margin-top:auto; }
+  /* Ý kiến khách hàng: a review card + its nav fit one phone screen (user 22/12 "section này nằm trên 1 màn hình") */
+  html body .nds #y-kien-khach-hang .tv-card { padding:16px 16px 16px; }
+  html body .nds #y-kien-khach-hang .tv-q p { font-size:14px !important; line-height:1.55 !important; }
+  html body .nds #y-kien-khach-hang .tv-pic { margin-top:12px; aspect-ratio:2/1; }
+  html body .nds #y-kien-khach-hang .tv-bar { gap:6px 10px; margin-bottom:12px; padding:10px 12px; }
+  html body .nds #y-kien-khach-hang .tv-count { font-size:13px; }
+  html body .nds #y-kien-khach-hang .tv-gbtn { min-height:40px; font-size:14px; }
+  html body .nds #y-kien-khach-hang .tv-gbtn-g { width:30px; height:30px; }
 }
 </style>
 <style id="ban-sao-fab">
@@ -3012,20 +3022,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script id="ban-sao-cert-js">
-/* Thẻ mô tả chứng chỉ khi rê chuột: một thẻ nổi phía trên ảnh (ngoài khung trượt nên không bị cắt) */
+/* Thẻ mô tả chứng chỉ: rê chuột (máy tính) hoặc chạm lần 1 (điện thoại) -> thẻ nổi phía trên ảnh; chạm lần 2 -> ảnh phóng to */
 (function () {
   var sec = document.getElementById('chung-chi'), tip = sec && sec.querySelector('.cc-tip');
-  if (!tip || !window.matchMedia('(hover:hover)').matches) return;
+  if (!tip) return;
+  var cur = null, hover = window.matchMedia('(hover:hover)').matches;
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  Array.prototype.forEach.call(sec.querySelectorAll('.cert-card[data-cc]'), function (f) {
-    f.addEventListener('mouseenter', function () {
-      var m = JSON.parse(f.getAttribute('data-cc')), r = f.getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
-      tip.innerHTML = '<b>' + esc(m[0]) + '</b>' + (m[1].length ? '<dl>' + m[1].map(function (x) { return '<dt>' + esc(x[0]) + ':</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '');
-      tip.style.left = (r.left + r.width / 2 - s.left) + 'px'; tip.style.top = (r.top - s.top - 12) + 'px';
-      tip.classList.add('is-on');
+  function show(f) {
+    var m = JSON.parse(f.getAttribute('data-cc')), r = f.getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
+    tip.innerHTML = '<b>' + esc(m[0]) + '</b>' + (m[1].length ? '<dl>' + m[1].map(function (x) { return '<dt>' + esc(x[0]) + ':</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '');
+    var half = tip.offsetWidth / 2, x = r.left + r.width / 2 - s.left;
+    x = Math.max(half + 8 - s.left, Math.min(window.innerWidth - half - 8 - s.left, x));  /* keep the card on screen */
+    tip.style.left = x + 'px'; tip.style.top = (r.top - s.top - 12) + 'px';
+    tip.classList.add('is-on'); cur = f;
+    /* focus pauses both autoplays (theme + polish_fix), so the certificate stays under the card while it is read */
+    if (!hover) f.focus({ preventScroll: true });
+  }
+  function hide() { tip.classList.remove('is-on'); if (cur && !hover && document.activeElement === cur) cur.blur(); cur = null; }
+  if (hover) {
+    Array.prototype.forEach.call(sec.querySelectorAll('.cert-card[data-cc]'), function (f) {
+      f.addEventListener('mouseenter', function () { show(f); });
+      f.addEventListener('mouseleave', hide);
     });
-    f.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
-  });
+    return;
+  }
+  /* touch (user 22/12 "ở mobile, chạm vào là thấy được mô tả"): runs before the theme's lightbox click (document, bubble) */
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest && e.target.closest('#chung-chi .cert-card[data-cc]');
+    if (!f) { if (cur) hide(); return; }
+    if (f === cur) { hide(); return; }          /* second tap: let the lightbox open */
+    e.preventDefault(); e.stopImmediatePropagation(); show(f);
+  }, true);
+  var tr = sec.querySelector('.sl-track');
+  if (tr) tr.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
 })();
 </script>
 <script id="ban-sao-yt">
