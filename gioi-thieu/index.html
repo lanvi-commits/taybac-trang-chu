@@ -122,13 +122,11 @@ window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16
 <style id='fixedtoc-style-inline-css'>
 .ftwp-in-post#ftwp-container-outer { height: auto; } .ftwp-in-post#ftwp-container-outer.ftwp-float-center { width: auto; } #ftwp-container.ftwp-wrap #ftwp-contents { width: 348px; height: auto; } .ftwp-in-post#ftwp-container-outer #ftwp-contents { height: auto; } .ftwp-in-post#ftwp-container-outer.ftwp-float-center #ftwp-contents { width: auto; } #ftwp-container.ftwp-wrap #ftwp-trigger { width: 50px; height: 50px; font-size: 30px; } #ftwp-container #ftwp-trigger.ftwp-border-medium { font-size: 29px; } #ftwp-container.ftwp-wrap #ftwp-header { font-size: 22px; font-family: inherit; } #ftwp-container.ftwp-wrap #ftwp-header-title { font-weight: bold; } #ftwp-container.ftwp-wrap #ftwp-list { font-size: 14px; font-family: inherit; } #ftwp-container.ftwp-wrap #ftwp-list .ftwp-anchor::before { font-size: 5.6px; } #ftwp-container #ftwp-list.ftwp-strong-first>.ftwp-item>.ftwp-anchor .ftwp-text { font-size: 15.4px; } #ftwp-container.ftwp-wrap #ftwp-list.ftwp-strong-first>.ftwp-item>.ftwp-anchor::before { font-size: 7px; } #ftwp-container.ftwp-wrap #ftwp-trigger { color: #333; background: rgba(243,243,243,0.95); } #ftwp-container.ftwp-wrap #ftwp-trigger { border-color: rgba(51,51,51,0.95); } #ftwp-container.ftwp-wrap #ftwp-contents { border-color: rgba(51,51,51,0.95); } #ftwp-container.ftwp-wrap #ftwp-header { color: #333; background: rgba(243,243,243,0.95); } #ftwp-container.ftwp-wrap #ftwp-contents:hover #ftwp-header { background: #f3f3f3; } #ftwp-container.ftwp-wrap #ftwp-list { color: #333; background: rgba(243,243,243,0.95); } #ftwp-container.ftwp-wrap #ftwp-contents:hover #ftwp-list { background: #f3f3f3; } #ftwp-container.ftwp-wrap #ftwp-list .ftwp-anchor:hover { color: #00A368; } #ftwp-container.ftwp-wrap #ftwp-list .ftwp-anchor:focus, #ftwp-container.ftwp-wrap #ftwp-list .ftwp-active, #ftwp-container.ftwp-wrap #ftwp-list .ftwp-active:hover { color: #fff; } #ftwp-container.ftwp-wrap #ftwp-list .ftwp-text::before { background: rgba(221,51,51,0.95); } .ftwp-heading-target::before { background: rgba(221,51,51,0.95); }
 </style>
-<link rel='stylesheet' id='bvnd-inter-css' href='wp-content/uploads/elementor/google-fonts/css/inter.css?ver=1755501870' media='all' />
 <link rel='stylesheet' id='bvnd-nds-about-css' href='wp-content/themes/hello-elementor-child/assets/css/nds-about.css?ver=1795599677' media='all' />
 <link rel='stylesheet' id='mystickyelements-google-fonts-css' href='https://fonts.googleapis.com/css?family=Poppins%3A400%2C500%2C600%2C700&#038;ver=6.8.13' media='all' />
 <link rel='stylesheet' id='font-awesome-css-css' href='wp-content/plugins/mystickyelements/css/font-awesome.min.css?ver=2.3.2' media='all' />
 <link rel='stylesheet' id='mystickyelements-front-css-css' href='wp-content/plugins/mystickyelements/css/mystickyelements-front.min.css?ver=2.3.2' media='all' />
 <link rel='stylesheet' id='intl-tel-input-css' href='wp-content/plugins/mystickyelements/intl-tel-input-src/build/css/intlTelInput.css?ver=2.3.2' media='all' />
-<link rel='stylesheet' id='elementor-gf-local-inter-css' href='wp-content/uploads/elementor/google-fonts/css/inter.css?ver=1755501870' media='all' />
 <link rel='stylesheet' id='elementor-icons-shared-0-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
 <link rel='stylesheet' id='elementor-icons-fa-solid-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
 <link rel='stylesheet' id='elementor-icons-fa-regular-css' href='wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.3' media='all' />
@@ -1102,7 +1100,21 @@ html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor
 </style>
 <style id="ban-sao-footer-addr">
 html body .elementor-element-4b14fea address { font-style:normal; }
-html body .elementor-location-footer :is(.elementor-heading-title, .elementor-icon-list-text) { font-family:'Inter Ban Sao', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+</style>
+<link rel="stylesheet" id="ban-sao-inter" href="ban-sao/inter-hocmon.css" media="all">
+<style id="ban-sao-typo">
+html body .nds .sec-head p:not([class]) { font-size:15px !important; line-height:1.7 !important; }
+html body .nds .ab-lead { line-height:1.6 !important; }
+@media (max-width:767px) { html body .nds .sec-head p:not([class]) { font-size:14px !important; } }
+@media (max-width:576px) {
+  html body .nds p:not([class]) { line-height:1.7 !important; }
+  html body .nds li:not([class]):not(.hero-crumb li, .ab-stats li) { line-height:1.7 !important; }
+  html body .nds .ly-tabs .ly-panel p { line-height:1.55 !important; }
+  html body .nds :is(#gia-tri-cot-loi, #ban-sac-van-hoa) .core-card p { font-size:15px !important; line-height:1.55 !important; }
+  html body .nds p.ab-stats-label { font-size:13px !important; line-height:1.3 !important; }
+  html body .nds p.ab-line { line-height:1.3 !important; }
+  html body .nds ul.qn-list li:not([class]), html body .nds p.qn-name { font-size:15px !important; line-height:1.55 !important; }
+}
 </style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
