@@ -818,6 +818,11 @@ body .nds .tb-btn-zalo img { width:30px; height:30px; border-radius:8px; backgro
 @media (max-width:899px) { body .nds .tb-usp { grid-template-columns:minmax(0,max-content); gap:8px; } body .nds .tb-usp li > span:nth-child(2) { min-width:0; text-wrap:balance; }
   body .nds .tb-usp li { text-align:left; } /* user 22/12 "ở mobile chỗ này căn trái" */ }
 @media (max-width:479px) { body .nds .tb-usp li { font-size:14px; } }
+/* user 22/12 "ở mobile hiển thị giống" the Hóc Môn page (.hm-badges <=479px): one full-width column, labels wrap
+   naturally (no balance), left-aligned, body text colour */
+@media (max-width:479px) { body .nds .tb-usp { grid-template-columns:1fr; justify-content:stretch; gap:8px; }
+  body .nds .tb-usp li { text-align:left; color:var(--brand-text); }
+  body .nds .tb-usp li > span:nth-child(2) { text-wrap:wrap; } }
 @media (prefers-reduced-motion: reduce) {
   body .nds .tb-btn { transition:none; }
   body .nds .tb-btn:hover { transform:none; }
