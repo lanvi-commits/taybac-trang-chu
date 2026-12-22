@@ -801,16 +801,18 @@ html body .nds .ly-pics.is-doc img { object-fit:contain; padding:10px; }
 html body .nds .ly-pics.is-doc:hover img { transform:none; }
 @keyframes lyHien { from { opacity:0; } to { opacity:1; } }
 @media (max-width:767px) {
-  html body .nds .ly-tabs { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:6px; align-items:stretch; }
-  html body .nds .ly-tabs::-webkit-scrollbar { display:none; }
-  html body .nds .ly-item { display:flex; flex-direction:column; flex:0 0 88%; scroll-snap-align:start; overflow:hidden; border:1px solid var(--brand-border); border-radius:18px;
-    background:var(--brand-bg); box-shadow:0 2px 10px rgba(3,34,75,.06); }
-  html body .nds .ly-q { display:block; order:1; }
-  html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab { padding:14px 16px 0; border:0; border-radius:0; background:none; color:var(--brand-accent-hover); cursor:default; }
-  html body .nds .ly-num, html body .nds .ly-item.is-on .ly-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--brand-accent); color:var(--brand-on-accent); }
-  html body .nds .ly-panel, html body .nds .ly-panel[hidden] { display:contents; animation:none; }
-  html body .nds .ly-pics { order:0; flex:none; min-height:0; aspect-ratio:16/9; border-radius:0; }
-  html body .nds .ly-panel p { order:2; margin:10px 16px 16px; font-size:15px; }
+  html body .nds .ly-tabs { display:flex; flex-direction:column; gap:8px; }
+  html body .nds .ly-item { display:block; overflow:hidden; border:1px solid var(--brand-border); border-radius:14px; background:var(--brand-bg); }
+  html body .nds .ly-item.is-on { border-color:var(--brand-accent); box-shadow:0 6px 18px rgba(3,34,75,.08); }
+  html body .nds .ly-q { display:block; }
+  html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab, html body .nds .ly-item:last-child .ly-tab { gap:10px; padding:10px 12px; border:0; border-radius:0; background:none; font-size:15px; line-height:1.35; cursor:pointer; }
+  html body .nds .ly-tab::after { content:""; flex:none; width:8px; height:8px; margin:0 4px 4px auto; border-right:2px solid currentColor; border-bottom:2px solid currentColor;
+    transform:rotate(45deg); transition:transform .2s ease-out; }
+  html body .nds .ly-item.is-on .ly-tab::after { margin-bottom:-4px; transform:rotate(-135deg); }
+  html body .nds .ly-num { width:28px; height:28px; font-size:14px; }
+  html body .nds .ly-panel { display:block; padding:0 12px 12px; border:0; border-radius:0; box-shadow:none; animation:none; }
+  html body .nds .ly-panel p { margin:0 0 12px; font-size:14px !important; line-height:1.55 !important; }
+  html body .nds .ly-pics { flex:none; min-height:0; aspect-ratio:2.4/1; border-radius:10px; }
 }
 @media (prefers-reduced-motion: reduce) { html body .nds .ly-tab, html body .nds .ly-pics img { transition:none; } html body .nds .ly-panel { animation:none; } html body .nds .ly-pics:hover img { transform:none; } }
 html body .nds #tai-sao-chon .hotline-cta { margin-top:28px; }
@@ -1179,11 +1181,6 @@ html body :is(.elementor-element-ffaaf00, .elementor-element-3231b51, .elementor
 html body .nds .m-nav { margin:14px 0 0; }
 @media (min-width:768px) { html body .nds .m-nav { display:none !important; } }
 @media (max-width:767px) {
-  html body .nds .ly-tabs { align-items:stretch; }
-  html body .nds .ly-item { flex:0 0 92%; }
-  html body .nds .ly-pics { aspect-ratio:2.4/1; }
-  html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab { padding:12px 16px 0; }
-  html body .nds .ly-panel p { margin:8px 16px 14px; font-size:14px !important; line-height:1.55 !important; } 
   html body .nds #quy-trinh .tb-steps { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory;
     overscroll-behavior-x:contain; scrollbar-width:none; padding:4px 2px 8px; }
   html body .nds #quy-trinh .tb-steps::-webkit-scrollbar { display:none; }
@@ -1546,7 +1543,6 @@ html body .elementor-element-4b14fea address { font-style:normal; }
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num">6</span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></h3><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Chi nhánh chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></li>
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num">7</span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></h3><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></li>
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></h3><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></li></ul>
-<div class="rel-nav m-nav" data-for="ly-track" role="group" aria-label="Điều hướng lý do" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div>
 <div class="hotline-cta"><button type="button" class="hotline-pill ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><span class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="hl-vach" aria-hidden="true"></span><span class="hl-label">Hot<br>line</span><span class="hl-vach" aria-hidden="true"></span><span class="hl-num">0931 638 768</span></button></div></div></section>
 <section id="quy-trinh" class="qt" aria-labelledby="h2-quy-trinh">
 <div class="wrap">
@@ -2481,19 +2477,27 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/form-tat-tren-ban-sao.inv
 (function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('#ly-track .ly-item'));
   if (!items.length) return;
-  var mq = window.matchMedia('(max-width: 767px)'), cur = items[0];
+  var mq = window.matchMedia('(max-width: 767px)'), cur = null;
   function show(on) {
+    cur = on;
     items.forEach(function (it) {
-      var b = it.querySelector('.ly-tab'), pn = it.querySelector('.ly-panel'), open = mq.matches || it === on;
-      it.classList.toggle('is-on', !mq.matches && it === on);
-      b.setAttribute('aria-expanded', open ? 'true' : 'false'); pn.hidden = !open;
+      var open = it === on;
+      it.classList.toggle('is-on', open);
+      it.querySelector('.ly-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
+      it.querySelector('.ly-panel').hidden = !open;
     });
   }
   items.forEach(function (it) {
-    it.querySelector('.ly-tab').addEventListener('click', function () { if (mq.matches || it === cur) return; cur = it; show(it); });
+    var b = it.querySelector('.ly-tab');
+    b.addEventListener('click', function () {
+      if (it === cur) { if (mq.matches) show(null); return; }
+      show(it);
+      if (mq.matches && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start' });
+    });
   });
-  (mq.addEventListener ? mq.addEventListener('change', function () { show(cur); }) : mq.addListener(function () { show(cur); }));
-  show(cur);
+  function fix() { if (!mq.matches && !cur) show(items[0]); }
+  (mq.addEventListener ? mq.addEventListener('change', fix) : mq.addListener(fix));
+  show(items[0]);
 })();
 </script>
 <script id="ban-sao-cm-tip">
@@ -2584,7 +2588,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/form-tat-tren-ban-sao.inv
 <script id="ban-sao-autoplay">
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SEL = '.sl[data-sl] .sl-track, #ly-track, #qt-track, .tv-list, .bn, .bn-more';  
+  var SEL = '.sl[data-sl] .sl-track, #qt-track, .tv-list, .bn, .bn-more';  
   var tracks = Array.prototype.slice.call(document.querySelectorAll(SEL));
   tracks.forEach(function (tr) {
     var hover = false, focus = false, seen = false, until = 0;
