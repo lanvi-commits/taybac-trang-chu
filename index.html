@@ -1165,6 +1165,18 @@ html body .nds .bn-title a:focus-visible { outline:none; }
 html body .nds .bn-card:focus-within { outline:2px solid var(--brand-accent); outline-offset:2px; }
 html body .nds .bn-date { display:block; margin-bottom:6px; font-size:14px; font-weight:700; color:var(--brand-accent); }
 html body .nds .bn-ex { margin:0; font-size:15px; line-height:1.6; color:var(--brand-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+/* user 22/12 "hiển thị trên 1 màn hình": the 6 posts fit one laptop screen -> 2 columns x 3 rows of horizontal cards
+   (whole 16:10 photo left; title, date, excerpt right). Nothing cut; <=1024px unchanged. */
+@media (min-width:1025px) {
+  html body .nds .bn-block { padding:16px; }
+  html body .nds .bn { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px; }
+  html body .nds .bn-card { flex-direction:row; align-items:center; gap:16px; padding:10px; }
+  html body .nds .bn-pic { flex:0 0 190px; border-radius:10px; }
+  html body .nds .bn-body { flex:1; min-width:0; padding:0 8px 0 0; }
+  html body .nds .bn-title { margin-bottom:4px !important; }
+  html body .nds .bn-date { margin-bottom:4px; font-size:13px; }
+  html body .nds .bn-ex { font-size:14px; line-height:1.5; }
+}
 @media (max-width:1024px) { html body .nds .bn { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:767px) {
   html body .nds .bn-block { padding:12px; border-radius:18px; }
@@ -1331,6 +1343,15 @@ html body .nds #chung-chi .cert-frame img { object-fit:contain; object-position:
 html body .nds h1#tb-h1.tb-h1 { font-size:clamp(20px, 5.8vw, 36px) !important; }
 html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:20px !important; }
 @media (max-width:767px) { html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title) { font-size:18px !important; } }
+</style>
+<style id="ban-sao-faq">
+html body .nds section#cau-hoi-thuong-gap { padding-top:32px !important; padding-bottom:24px !important; }
+html body .nds section#cau-hoi-thuong-gap .sec-head { margin-bottom:28px; }
+@media (max-width:767px) { html body .nds section#cau-hoi-thuong-gap { padding-top:24px !important; padding-bottom:20px !important; }
+  html body .nds section#cau-hoi-thuong-gap .sec-head { margin-bottom:20px; } }
+</style>
+<style id="ban-sao-footer">
+html body .elementor-element-41df665 .elementor-heading-title { text-transform:uppercase; }
 </style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
@@ -2002,13 +2023,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="h2-faq">Câu hỏi thường gặp về dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
 <div class="accent-line" aria-hidden="true"></div></div>
 <div class="faq-list">
-<details class="faq-item" open><summary><h3>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp những dịch vụ bảo vệ nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh cung cấp dịch vụ bảo vệ khu công nghiệp, kho xưởng, nhà máy xí nghiệp, chung cư, tòa nhà, văn phòng công ty, bãi giữ xe và bảo vệ ngày Tết cho doanh nghiệp tại TP.HCM và các tỉnh lân cận.</p></div></details>
-<details class="faq-item"><summary><h3>Quy trình thuê dịch vụ bảo vệ gồm những bước nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Quy trình gồm 7 bước: nhận yêu cầu, khảo sát mục tiêu tận nơi, lập phương án và báo giá, ký hợp đồng, tổ chức thực hiện, triển khai, giám sát và bảo hành. Báo giá được đưa ra sau khi khảo sát thực tế tại mục tiêu.</p></div></details>
-<details class="faq-item"><summary><h3>Chi phí thuê bảo vệ phụ thuộc vào những yếu tố nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Xem <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a> để tham khảo trước khi khảo sát.</p></div></details>
-<details class="faq-item"><summary><h3>Nhân viên bảo vệ được tuyển chọn và đào tạo như thế nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Nhân viên được kiểm tra lý lịch, sức khỏe, phẩm chất đạo đức và năng lực trước khi tuyển. Trước khi nhận mục tiêu, nhân sự được huấn luyện kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro, xử lý tình huống, sau đó được bồi dưỡng định kỳ về tác phong, kỷ luật và trách nhiệm nghề nghiệp.</p></div></details>
-<details class="faq-item"><summary><h3>Nếu nhân viên chưa đạt yêu cầu hoặc xảy ra sự cố thì xử lý ra sao?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Khách hàng được thay người khi nhân viên chưa đạt yêu cầu. Bộ phận kiểm tra chất lượng giám sát định kỳ và đột xuất, lực lượng cơ động trực 24/7 hỗ trợ tăng cường nhân sự và phối hợp xử lý sự cố, không phát sinh chi phí ngoài thỏa thuận.</p></div></details>
-<details class="faq-item"><summary><h3>Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp không?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Có. Công ty có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ, áp dụng cho sự kiện thuộc phạm vi bảo hiểm theo điều khoản tương ứng. Hệ thống quản lý chất lượng áp dụng tiêu chuẩn ISO 9001:2015 do WCERT cấp năm 2025.</p></div></details>
-<details class="faq-item"><summary><h3>Văn phòng chi nhánh Tây Bắc Sài Gòn ở đâu?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh đặt tại 52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh, hotline <a href="tel:0931638768">0931 638 768</a>. Ngoài chi nhánh này, hệ thống Bảo vệ Ngày &amp; Đêm có hơn 20 chi nhánh và đơn vị thành viên.</p></div></details>
+<details class="faq-item" name="faq" open><summary><h3>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp những dịch vụ bảo vệ nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh cung cấp dịch vụ bảo vệ khu công nghiệp, kho xưởng, nhà máy xí nghiệp, chung cư, tòa nhà, văn phòng công ty, bãi giữ xe và bảo vệ ngày Tết cho doanh nghiệp tại TP.HCM và các tỉnh lân cận.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Quy trình thuê dịch vụ bảo vệ gồm những bước nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Quy trình gồm 7 bước: nhận yêu cầu, khảo sát mục tiêu tận nơi, lập phương án và báo giá, ký hợp đồng, tổ chức thực hiện, triển khai, giám sát và bảo hành. Báo giá được đưa ra sau khi khảo sát thực tế tại mục tiêu.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Chi phí thuê bảo vệ phụ thuộc vào những yếu tố nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Xem <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a> để tham khảo trước khi khảo sát.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Nhân viên bảo vệ được tuyển chọn và đào tạo như thế nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Nhân viên được kiểm tra lý lịch, sức khỏe, phẩm chất đạo đức và năng lực trước khi tuyển. Trước khi nhận mục tiêu, nhân sự được huấn luyện kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro, xử lý tình huống, sau đó được bồi dưỡng định kỳ về tác phong, kỷ luật và trách nhiệm nghề nghiệp.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Nếu nhân viên chưa đạt yêu cầu hoặc xảy ra sự cố thì xử lý ra sao?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Khách hàng được thay người khi nhân viên chưa đạt yêu cầu. Bộ phận kiểm tra chất lượng giám sát định kỳ và đột xuất, lực lượng cơ động trực 24/7 hỗ trợ tăng cường nhân sự và phối hợp xử lý sự cố, không phát sinh chi phí ngoài thỏa thuận.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp không?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Có. Công ty có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ, áp dụng cho sự kiện thuộc phạm vi bảo hiểm theo điều khoản tương ứng. Hệ thống quản lý chất lượng áp dụng tiêu chuẩn ISO 9001:2015 do WCERT cấp năm 2025.</p></div></details>
+<details class="faq-item" name="faq"><summary><h3>Văn phòng chi nhánh Tây Bắc Sài Gòn ở đâu?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh đặt tại 52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh, hotline <a href="tel:0931638768">0931 638 768</a>. Ngoài chi nhánh này, hệ thống Bảo vệ Ngày &amp; Đêm có hơn 20 chi nhánh và đơn vị thành viên.</p></div></details>
 </div>
 </div>
 </section>
@@ -2025,11 +2046,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 				</div>
 				<div class="elementor-element elementor-element-41df665 elementor-widget elementor-widget-heading" data-id="41df665" data-element_type="widget" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-					<div class="elementor-heading-title elementor-size-default">CÔNG TY CỔ PHẦN THƯƠNG MẠI DỊCH VỤ BẢO VỆ NGÀY &amp; ĐÊM</div>				</div>
-				</div>
-				<div class="elementor-element elementor-element-64c7b6e elementor-widget elementor-widget-heading" data-id="64c7b6e" data-element_type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<div class="elementor-heading-title elementor-size-default">CHI NHÁNH TÂY BẮC SÀI GÒN</div>				</div>
+					<div class="elementor-heading-title elementor-size-default">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-4b14fea elementor-widget__width-initial elementor-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="4b14fea" data-element_type="widget" data-widget_type="icon-list.default">
 				<div class="elementor-widget-container">
@@ -2930,6 +2947,14 @@ document.addEventListener('click', function (e) {
   f.allowFullscreen = true;
   b.replaceWith(f);
   f.focus();
+});
+</script>
+<script id="ban-sao-faq">
+/* Câu hỏi thường gặp: mở câu này thì đóng các câu còn lại (trình duyệt cũ chưa hỗ trợ details[name]) */
+document.querySelectorAll('#cau-hoi-thuong-gap details.faq-item').forEach(function (d, i, all) {
+  d.addEventListener('toggle', function () {
+    if (d.open) all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  });
 });
 </script>
 </body>
