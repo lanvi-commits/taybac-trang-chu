@@ -734,7 +734,11 @@ body .nds .ab-hero h1 { margin:0 0 14px; font-size:clamp(28px,3vw,36px); line-he
   color:var(--brand-accent); text-transform:none; text-wrap:balance; max-width:none; }
 body .nds .ab-lead { margin:0; font-size:15px; line-height:1.7; color:var(--brand-text); }
 
-body .nds .ab-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; margin:20px 0 0; padding:0; list-style:none; }
+/* user 22/12 "thêm hệ thống bảo vệ ngày & đêm": label over the 3 figures (= homepage .info-proof-label: 13px, 700, caps,
+   .06em; the figures belong to the whole company, not the branch). Muted dark here, the hero is light. */
+body .nds .ab-stats-label { width:100%; margin:20px 0 10px; text-align:center; font-size:13px; font-weight:700; line-height:1.3;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--brand-muted); }
+body .nds .ab-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; margin:0; padding:0; list-style:none; }
 body .nds .ab-stats li { display:flex; flex-direction:column; align-items:center; margin:0; padding:0 6px; text-align:center;
   border-left:1px solid var(--brand-accent-line); }
 body .nds .ab-stats li:first-child { border-left:0; }
@@ -789,8 +793,9 @@ body .nds .ab-side:hover img { transform:scale(1.06); }
   body .nds .ab-side { overflow:hidden; }
   body .nds .ab-side-bg { top:auto; left:0; width:100%; height:auto; max-width:none; object-fit:contain; -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 22%); mask-image:linear-gradient(180deg, transparent 0, #000 22%); }
   body .nds .ab-people { height:94%; }
-  body .nds .ab-stats, body .nds .ab-cta { order:2; }
-  body .nds .ab-stats { align-self:stretch; width:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:20px; }
+  body .nds .ab-stats-label, body .nds .ab-stats, body .nds .ab-cta { order:2; }
+  body .nds .ab-stats-label { align-self:stretch; width:auto; }
+  body .nds .ab-stats { align-self:stretch; width:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:0; }
   body .nds .ab-stats li, body .nds .ab-stats li:first-child { padding:0 8px; }
   body .nds .ab-stats li:first-child { border-left:0; }
   body .nds .ab-cta { align-self:stretch; margin-bottom:32px; }
@@ -828,7 +833,6 @@ body .nds main h3, body main.nds h3 { font-size:20px !important; line-height:1.2
 </style>
 <style id="ban-sao-video">body .nds .abt-video .vid img { top:0; height:100%; object-fit:cover; }</style>
 <style id="ban-sao-why">
-/* Tại sao chọn: 8 lý do dạng tab dọc trái + khung mô tả & ảnh phải (theo trang Hóc Môn) */
 html body .nds .ly-tabs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); grid-template-rows:repeat(8,auto) 1fr; column-gap:clamp(20px,3vw,40px); align-items:start; }
 html body .nds .ly-item { display:contents; }
 html body .nds .ly-q { display:contents; margin:0; }
@@ -837,7 +841,6 @@ html body .nds .ly-tab { grid-column:1; display:flex; align-items:center; gap:12
   transition:background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
 html body .nds .ly-tab:hover { background:none; color:var(--brand-accent-hover); }
 html body .nds .ly-tab:focus-visible { outline:2px solid var(--brand-accent); outline-offset:-2px; border-radius:6px; }
-/* user 21/12 "thêm dấu chấm tròn vào số, khoanh lại": number in a circle (filled for the open reason) */
 html body .nds .ly-num { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--brand-accent-soft);
   color:var(--brand-accent); font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; transition:background-color .2s ease-out, color .2s ease-out; }
 html body .nds .ly-item.is-on .ly-tab { border-color:var(--brand-accent); border-radius:10px; background:var(--brand-accent-soft); color:var(--brand-accent-hover); cursor:default; }
@@ -867,11 +870,13 @@ html body .nds .ly-pics.is-doc:hover img { transform:none; }
   html body .nds .ly-pics { order:0; flex:none; min-height:0; aspect-ratio:16/9; border-radius:0; }
   html body .nds .ly-panel p { order:2; margin:10px 16px 16px; font-size:15px; }
 }
-@media (prefers-reduced-motion: reduce) { html body .nds .ly-tab, html body .nds .ly-pics img { transition:none; } html body .nds .ly-panel { animation:none; } html body .nds .ly-pics:hover img { transform:none; } }
-
+@media (prefers-reduced-motion: reduce) {
+  html body .nds .ly-tab, html body .nds .ly-pics img { transition:none; }
+  html body .nds .ly-panel { animation:none; }
+  html body .nds .ly-pics:hover img { transform:none; }
+}
 </style>
 <style id="ban-sao-form">
-/* !important: typo_fix sets every .sec-head p to 15px !important (description size) */
 html body .nds #dang-ky .sec-head .sec-title { margin:0; font:700 26px/1.25 var(--brand-heading) !important; color:var(--brand-accent); text-transform:uppercase; text-wrap:balance; }
 @media (max-width:767px) { html body .nds #dang-ky .sec-head .sec-title { font-size:22px !important; } }
 html body .nds #dang-ky .qf-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px; align-items:stretch; padding:16px 20px; background:var(--brand-accent); border-radius:28px; }
@@ -920,16 +925,12 @@ html body .nds #dang-ky .qf-note[hidden] { display:none; }
 html body .nds section#dang-ky { padding-top:32px; padding-bottom:24px; background:var(--brand-bg) !important; }
 html body .nds section#dang-ky .sec-head { margin-bottom:28px; }
 @media (max-width:767px) { html body .nds section#dang-ky { padding-top:24px; padding-bottom:20px; } html body .nds section#dang-ky .sec-head { margin-bottom:20px; } }
-html body button.ob (0,1,3) beats them, while each button's own class rules (all 0,2,0 or stronger) still win. */
 html body button.ob { font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; background-color:transparent; border:0; border-radius:0;
   margin:0; padding:0; cursor:pointer; -webkit-appearance:none; appearance:none; text-align:center; line-height:inherit; user-select:auto; }
 html body button.ob:hover, html body button.ob:focus { background-color:transparent; color:inherit; }
 </style>
 <style id="ban-sao-cert">
-@media (hover:hover) {
-  /* old hover (caption sliding over the photo) off; caption kept for screen readers / lightbox */
-  html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
-}
+html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
 html body .nds #chung-chi { position:relative; }
 html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
   box-shadow:0 12px 34px rgba(3,34,75,.18); text-align:left; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
@@ -939,7 +940,7 @@ html body .nds .cc-tip b { display:block; font:700 16px/1.4 var(--brand-heading)
 html body .nds .cc-tip dl { margin:8px 0 0; }
 html body .nds .cc-tip dt { margin:8px 0 2px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-muted); }
 html body .nds .cc-tip dd { margin:0; font-size:15px; line-height:1.45; color:var(--brand-text); }
-@media (hover:none) { html body .nds .cc-tip { display:none; } }
+@media (max-width:767px) { html body .nds .cc-tip { max-width:calc(100vw - 32px); padding:12px 16px 14px; } html body .nds .cc-tip dd { font-size:14px; } }
 @media (prefers-reduced-motion: reduce) { html body .nds .cc-tip { transition:none; } }
 </style>
 <style id="ban-sao-polish">
@@ -964,7 +965,31 @@ html body .nds #du-an-da-trien-khai .pj-media, html body .nds #chung-chi .cert-f
 html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
 html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chung-chi .cert-card:focus .cert-frame img { transform:scale(1.05); }
 @media (prefers-reduced-motion: reduce) { html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:none; transform:none !important; } }
+/* Giá trị cốt lõi + Bản sắc văn hóa gọn lại (user 22/12 "hơi to, còn nhiều khoảng trống" / "điều chỉnh lại cho đẹp"): ≥1100px 5 thẻ 1 hàng, căn trái; 600–1099 3+2 bớt đệm; ≤599 slider của theme giữ nguyên */
+@media (min-width:1100px) {
+  html body .nds #gia-tri-cot-loi .core-grid, html body .nds #ban-sac-van-hoa .core-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+  html body .nds #gia-tri-cot-loi .core-card, html body .nds #ban-sac-van-hoa .core-card { flex:none; text-align:left; padding:20px 18px 22px; }
+  html body .nds #gia-tri-cot-loi .core-ico, html body .nds #ban-sac-van-hoa .core-ico { width:44px; height:44px; margin:0 0 12px; }
+  html body .nds #gia-tri-cot-loi .core-card p, html body .nds #ban-sac-van-hoa .core-card p { font-size:14px; line-height:1.55; }
+}
+@media (min-width:600px) and (max-width:1099px) {
+  html body .nds #gia-tri-cot-loi .core-card, html body .nds #ban-sac-van-hoa .core-card { padding:18px 16px 20px; }
+  html body .nds #gia-tri-cot-loi .core-ico, html body .nds #ban-sac-van-hoa .core-ico { width:44px; height:44px; margin-bottom:10px; }
+  html body .nds #gia-tri-cot-loi .core-card p, html body .nds #ban-sac-van-hoa .core-card p { font-size:15px; line-height:1.55; }
+}
+html body .nds #gia-tri-cot-loi .core-ico svg, html body .nds #ban-sac-van-hoa .core-ico svg { width:24px; height:24px; }
+/* Hiệu ứng nhún (user 22/12): thẻ Tầm nhìn / Sứ mệnh, Giá trị cốt lõi, Bản sắc văn hóa nảy lên vượt đà rồi lắng, icon nhún 1 nhịp */
+html body .nds .vm-card, html body .nds .core-card { transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease-out; }
+html body .nds .vm-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(3,34,75,.22); }
+html body .nds .core-card:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(3,34,75,.12); }
+html body .nds .vm-card:hover .vm-ico, html body .nds .core-card:hover .core-ico { animation:vmNhun .6s cubic-bezier(.34,1.56,.64,1); }
+html body .nds .vm-wm { transition:transform .6s cubic-bezier(.34,1.56,.64,1); }
+html body .nds .vm-card:hover .vm-wm { transform:rotate(-8deg) scale(1.08); }
+@keyframes vmNhun { 0% { transform:scale(1); } 35% { transform:translateY(-3px) scale(1.14); } 65% { transform:scale(.96); } 100% { transform:scale(1); } }
 @media (prefers-reduced-motion: reduce) {
+  html body .nds .vm-card, html body .nds .vm-wm, html body .nds .core-card { transition:none; }
+  html body .nds .vm-card:hover, html body .nds .vm-card:hover .vm-wm, html body .nds .core-card:hover { transform:none; }
+  html body .nds .vm-card:hover .vm-ico, html body .nds .core-card:hover .core-ico { animation:none; }
   html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien .dh-media img, html body .nds #tieu-chi-hoat-dong .why-media figure img { transition:none; transform:none !important; }
 }
 </style>
@@ -1107,7 +1132,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="ab-score"><p class="ab-line">Điểm <strong>5,0/5</strong> <a href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="nofollow noopener">(5 lượt đánh giá)</a></p><span class="ab-stars" role="img" aria-label="5,0 trên 5 sao">★★★★★</span></div></div>
 <h1 id="h1-page">Giới thiệu về Công ty Bảo vệ Ngày&nbsp;&amp;&nbsp;Đêm - CN Tây Bắc Sài Gòn</h1>
 <p class="ab-lead">Công ty Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn là chi nhánh của Tổng Công ty Bảo vệ Ngày &amp; Đêm, chuyên cung cấp các dịch vụ bảo vệ mục tiêu cố định, mục tiêu di động và bảo vệ cá nhân. Hiện tại, chi nhánh đang phục vụ khách hàng trên toàn TP.HCM và các khu vực lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương, mang đến giải pháp an ninh phù hợp với nhu cầu của từng cá nhân, doanh nghiệp và tổ chức.</p>
-<ul class="ab-stats trust-strip" aria-label="Năng lực"><li><b><span class="cnt" data-to="23">23</span>+ năm</b><span class="ab-stat-lab">Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-1" aria-label="Giải thích: Kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-1">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></span></li><li><b><span class="cnt" data-to="20">20</span>+</b><span class="ab-stat-lab">Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-2" aria-label="Giải thích: Chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-2">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></span></li><li><b><span class="cnt" data-to="1000">1.000</span>+</b><span class="ab-stat-lab">Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-3" aria-label="Giải thích: Nhân viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-3">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></span></li></ul>
+<p class="ab-stats-label" id="ab-stats-label">Hệ thống Bảo vệ Ngày &amp; Đêm</p>
+<ul class="ab-stats trust-strip" aria-labelledby="ab-stats-label"><li><b><span class="cnt" data-to="23">23</span>+ năm</b><span class="ab-stat-lab">Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-1" aria-label="Giải thích: Kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-1">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></span></li><li><b><span class="cnt" data-to="20">20</span>+</b><span class="ab-stat-lab">Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-2" aria-label="Giải thích: Chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-2">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></span></li><li><b><span class="cnt" data-to="1000">1.000</span>+</b><span class="ab-stat-lab">Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="ab-tip-3" aria-label="Giải thích: Nhân viên">i</button><span class="tip-bubble" role="tooltip" id="ab-tip-3">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></span></li></ul>
 <div class="ab-cta"><a class="ab-btn ab-btn-call" href="tel:0931638768"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg><span>Gọi 0931 638 768</span></a><button class="ab-btn ab-btn-zalo" type="button" onclick="window.open('https://zalo.me/0931638768', '_blank', 'noopener')"><img src="wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="30" height="30"><span>Chat Zalo nhận báo giá</span></button></div>
 </div>
 <div class="ab-side">
@@ -2097,20 +2123,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script id="ban-sao-cert-js">
-/* Thẻ mô tả chứng chỉ khi rê chuột: một thẻ nổi phía trên ảnh (ngoài khung trượt nên không bị cắt) */
 (function () {
   var sec = document.getElementById('chung-chi'), tip = sec && sec.querySelector('.cc-tip');
-  if (!tip || !window.matchMedia('(hover:hover)').matches) return;
+  if (!tip) return;
+  var cur = null, hover = window.matchMedia('(hover:hover)').matches;
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-  Array.prototype.forEach.call(sec.querySelectorAll('.cert-card[data-cc]'), function (f) {
-    f.addEventListener('mouseenter', function () {
-      var m = JSON.parse(f.getAttribute('data-cc')), r = f.getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
-      tip.innerHTML = '<b>' + esc(m[0]) + '</b>' + (m[1].length ? '<dl>' + m[1].map(function (x) { return '<dt>' + esc(x[0]) + ':</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '');
-      tip.style.left = (r.left + r.width / 2 - s.left) + 'px'; tip.style.top = (r.top - s.top - 12) + 'px';
-      tip.classList.add('is-on');
+  function show(f) {
+    var m = JSON.parse(f.getAttribute('data-cc')), r = f.getBoundingClientRect(), s = (tip.offsetParent || sec).getBoundingClientRect();
+    tip.innerHTML = '<b>' + esc(m[0]) + '</b>' + (m[1].length ? '<dl>' + m[1].map(function (x) { return '<dt>' + esc(x[0]) + ':</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '');
+    var half = tip.offsetWidth / 2, x = r.left + r.width / 2 - s.left;
+    x = Math.max(half + 8 - s.left, Math.min(window.innerWidth - half - 8 - s.left, x));  
+    tip.style.left = x + 'px'; tip.style.top = (r.top - s.top - 12) + 'px';
+    tip.classList.add('is-on'); cur = f;
+    if (!hover) f.focus({ preventScroll: true });
+  }
+  function hide() { tip.classList.remove('is-on'); if (cur && !hover && document.activeElement === cur) cur.blur(); cur = null; }
+  if (hover) {
+    Array.prototype.forEach.call(sec.querySelectorAll('.cert-card[data-cc]'), function (f) {
+      f.addEventListener('mouseenter', function () { show(f); });
+      f.addEventListener('mouseleave', hide);
     });
-    f.addEventListener('mouseleave', function () { tip.classList.remove('is-on'); });
-  });
+    return;
+  }
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest && e.target.closest('#chung-chi .cert-card[data-cc]');
+    if (!f) { if (cur) hide(); return; }
+    if (f === cur) { hide(); return; }          
+    e.preventDefault(); e.stopImmediatePropagation(); show(f);
+  }, true);
+  var tr = sec.querySelector('.sl-track');
+  if (tr) tr.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
 })();
 </script>
 <script id="ban-sao-reveal">
