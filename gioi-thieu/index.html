@@ -972,6 +972,8 @@ html body .nds #tieu-chi-hoat-dong .why-media figure { overflow:hidden; border-r
    Safari sizes that grid item 0px tall -> the img itself is in flow and carries the 3:2 box */
 @media (max-width:899px) {
   html body .nds #dinh-huong-phat-trien .dh-media img { position:relative; inset:auto; height:auto; aspect-ratio:3 / 2; }
+  /* one column here: photo under the text (user 22/12 "ở mobile hình ở dưới text") */
+  html body .nds #dinh-huong-phat-trien .dh-media { order:2; }
 }
 /* Chứng chỉ không bị cắt (user 22/12 "bằng khen bị cắt"): khung 500:397, ảnh ngang hơn (590×384, 527×367) mất 2 mép
    với cover -> contain, chừa 8px; ảnh đúng tỉ lệ khung vẫn như cũ */
