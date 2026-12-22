@@ -975,6 +975,17 @@ html body .nds #tieu-chi-hoat-dong .why-media figure { overflow:hidden; border-r
   /* one column here: photo under the text (user 22/12 "ở mobile hình ở dưới text") */
   html body .nds #dinh-huong-phat-trien .dh-media { order:2; }
 }
+/* Tiêu chí hoạt động ≤900 (user 22/12 "khi bấm vào từng ý, hình như nó hơi bị giật giật"): the theme centres the photo
+   column with margin-inline:auto in a grid cell = shrink-to-fit, so it is as wide as its photo; the newly shown photo is
+   lazy and not loaded yet -> 0px wide and tall for a frame, the page jumped ~350px. Full width (max 420) + its own 1:1 box */
+@media (max-width:900px) {
+  html body .nds #tieu-chi-hoat-dong .why-media { width:100%; aspect-ratio:1 / 1; }
+  html body .nds #tieu-chi-hoat-dong .why-media figure, html body .nds #tieu-chi-hoat-dong .why-media img { height:100%; }
+}
+/* Chứng chỉ (user 22/12 "ở mobile, chạm vào thì hiển mô tả"): the card opens above the certificate; near the top of the
+   screen it went under the sticky header -> opened below instead (ban-sao-cert-flip) */
+html body .nds .cc-tip.is-below.is-on { transform:translate(-50%,0); }
+html body .nds .cc-tip.is-below::after { bottom:auto; top:-7px; box-shadow:-3px -3px 6px rgba(3,34,75,.06); }
 /* Chứng chỉ không bị cắt (user 22/12 "bằng khen bị cắt"): khung 500:397, ảnh ngang hơn (590×384, 527×367) mất 2 mép
    với cover -> contain, chừa 8px; ảnh đúng tỉ lệ khung vẫn như cũ */
 html body .nds #chung-chi .cert-frame img { object-fit:contain; object-position:50% 50%; padding:8px; background:var(--brand-bg); }
@@ -2263,6 +2274,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }, true);
   var tr = sec.querySelector('.sl-track');
   if (tr) tr.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
+})();
+</script>
+<script id="ban-sao-cert-flip">
+/* Chứng chỉ: thẻ mô tả không đủ chỗ phía trên (bị header dính che) thì mở xuống dưới chứng chỉ */
+(function () {
+  var sec = document.getElementById('chung-chi'), tip = sec && sec.querySelector('.cc-tip');
+  if (!tip) return;
+  function headerBottom() {
+    /* the sticky header on phones is a fixed Elementor container, not inside <header>: first fixed/sticky ancestor at the top */
+    for (var e = document.elementFromPoint(window.innerWidth / 2, 2); e && e !== document.body; e = e.parentElement) {
+      var p = getComputedStyle(e).position;
+      if (p === 'fixed' || p === 'sticky') return Math.max(0, e.getBoundingClientRect().bottom);
+    }
+    return 0;
+  }
+  function place() {
+    if (!tip.classList.contains('is-on')) { if (tip.classList.contains('is-below')) tip.classList.remove('is-below'); return; }
+    var a = document.activeElement, card = (a && a.closest && a.closest('#chung-chi .cert-card')) || sec.querySelector('.cert-card:hover');
+    if (!card) return;
+    var r = card.getBoundingClientRect(), base = (tip.offsetParent || sec).getBoundingClientRect();
+    var below = r.top - 12 - tip.offsetHeight < headerBottom() + 8;
+    if (below !== tip.classList.contains('is-below')) tip.classList.toggle('is-below', below);
+    var top = Math.round((below ? r.bottom + 12 : r.top - 12) - base.top) + 'px';
+    if (tip.style.top !== top) tip.style.top = top;
+  }
+  new MutationObserver(place).observe(tip, { attributes: true, attributeFilter: ['class', 'style'] });
+})();
+</script>
+<script id="ban-sao-acc-keep">
+/* Tiêu chí hoạt động: mở 1 ý thì ý đang mở phía trên đóng lại -> giữ nguyên vị trí dòng vừa chạm trên màn hình */
+(function () {
+  var sec = document.getElementById('tieu-chi-hoat-dong'), btn = null, y0 = 0;
+  if (!sec) return;
+  document.addEventListener('click', function (e) {
+    btn = e.target.closest && e.target.closest('#tieu-chi-hoat-dong .acc-btn');
+    if (btn) y0 = btn.getBoundingClientRect().top;
+  }, true);
+  document.addEventListener('click', function () {
+    if (!btn) return;
+    var d = btn.getBoundingClientRect().top - y0; btn = null;
+    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+  });
 })();
 </script>
 <script id="ban-sao-reveal">
