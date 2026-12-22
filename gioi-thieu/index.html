@@ -961,6 +961,9 @@ html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien 
 html body .nds #ve-tong-cong-ty .vid:hover img { transform:scale(1.04); }
 html body .nds #dinh-huong-phat-trien .dh-media:hover img, html body .nds #tieu-chi-hoat-dong .why-media figure:hover img { transform:scale(1.06); }
 html body .nds #tieu-chi-hoat-dong .why-media figure { overflow:hidden; border-radius:10px; }
+/* Chứng chỉ không bị cắt (user 22/12 "bằng khen bị cắt"): khung 500:397, ảnh ngang hơn (590×384, 527×367) mất 2 mép
+   với cover -> contain, chừa 8px; ảnh đúng tỉ lệ khung vẫn như cũ */
+html body .nds #chung-chi .cert-frame img { object-fit:contain; object-position:50% 50%; padding:8px; background:var(--brand-bg); }
 html body .nds #du-an-da-trien-khai .pj-media, html body .nds #chung-chi .cert-frame { overflow:hidden; }
 html body .nds #du-an-da-trien-khai .pj-media img, html body .nds #chung-chi .cert-frame img { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
 html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chung-chi .cert-card:focus .cert-frame img { transform:scale(1.05); }
