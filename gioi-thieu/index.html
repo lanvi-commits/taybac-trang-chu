@@ -946,13 +946,13 @@ html body .nds .cc-tip dd { margin:0; font-size:15px; line-height:1.45; color:va
 <style id="ban-sao-polish">
 /* Khoảng trắng giữa các section = nhịp trang chủ (ban-sao-polish của trang chủ) */
 html body main.nds > section[id] { padding-top:32px !important; padding-bottom:24px !important; }
-html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:28px !important; }
+html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:20px !important; }  /* 28 -> 20, user 22/12 */
 @media (max-width:767px) {
   html body main.nds > section[id] { padding-top:24px !important; padding-bottom:20px !important; }
-  html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:20px !important; }
+  html body main.nds > section[id] > .wrap > .sec-head { margin-bottom:16px !important; }
 }
 /* Hiện dần khi cuộn tới (JS gắn .rv-u, rồi .is-in; gỡ cả hai khi xong) */
-html body .nds .rv-u { opacity:0; transform:translateY(16px); transition:opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1) !important;
+html body .nds .rv-u { opacity:0; transform:translateY(10px); transition:opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1) !important;
   transition-delay:var(--rv-d, 0ms) !important; }
 html body .nds .rv-u.is-in { opacity:1; transform:none; }
 /* Zoom ảnh khi rê chuột = trang chủ */
@@ -979,19 +979,19 @@ html body .nds #chung-chi .cert-card:hover .cert-frame img, html body .nds #chun
 }
 html body .nds #gia-tri-cot-loi .core-ico svg, html body .nds #ban-sac-van-hoa .core-ico svg { width:24px; height:24px; }
 /* Triết lý kinh doanh: dải khẩu hiệu + 5 thẻ chữ lớn */
-html body .nds .tl-quote { position:relative; overflow:hidden; isolation:isolate; margin:0 0 18px; padding:22px clamp(20px,3vw,40px); border-radius:var(--brand-radius-lg);
+html body .nds .tl-quote { position:relative; overflow:hidden; isolation:isolate; margin:0 0 16px; padding:14px clamp(18px,3vw,40px); border-radius:var(--brand-radius-lg);
   background:linear-gradient(135deg,var(--brand-accent) 0%,var(--brand-accent-active) 100%); box-shadow:var(--brand-shadow-card); text-align:center; }
 html body .nds .tl-quote { text-wrap:balance; }
-html body .nds .tl-quote span { position:relative; font-family:var(--brand-heading); font-size:clamp(19px,2vw,24px); font-weight:700; line-height:1.35; color:var(--brand-on-accent); }
+html body .nds .tl-quote span { position:relative; font-family:var(--brand-heading); font-size:clamp(17px,1.6vw,19px); font-weight:700; line-height:1.35; color:var(--brand-on-accent); }
 html body .nds .tl-quote span::before, html body .nds .tl-quote span::after { color:var(--brand-gold); font-size:1.4em; line-height:0; vertical-align:-.28em; }
 html body .nds .tl-quote span::before { content:"\201C"; margin-right:.2em; }
 html body .nds .tl-quote span::after { content:"\201D"; margin-left:.2em; }
-html body .nds .tl-quote svg { position:absolute; z-index:-1; right:-10px; bottom:-30px; width:130px; height:130px; opacity:.1; }
+html body .nds .tl-quote svg { position:absolute; z-index:-1; right:-6px; bottom:-22px; width:84px; height:84px; opacity:.1; }
 html body .nds .tl-pillars { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; margin:0; padding:0; list-style:none; }
 html body .nds .tl-pillar { margin:0; padding:22px 18px 24px; text-align:center; background:linear-gradient(180deg,#E6F2F8 0%,var(--brand-bg) 70%);
   border:1px solid var(--brand-accent-line); border-radius:var(--brand-radius-lg); transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease-out; }
 html body .nds .tl-pillar:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(3,34,75,.12); }
-html body .nds .tl-word { display:block; font-family:var(--brand-heading); font-size:28px; font-weight:800; line-height:1.1; letter-spacing:.04em; color:var(--brand-accent); }
+html body .nds .tl-word { display:block; font-family:var(--brand-heading); font-size:22px; font-weight:800; line-height:1.1; letter-spacing:.04em; color:var(--brand-accent); }  /* 28 -> 22, user 22/12 "hơi to" */
 html body .nds .tl-word::after { content:""; display:block; width:32px; height:3px; margin:10px auto 12px; border-radius:2px; background:var(--brand-gold); }
 html body .nds .tl-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 html body .nds .tl-desc { display:block; font-size:15px; line-height:1.55; color:var(--brand-text); }
@@ -1001,7 +1001,7 @@ html body .nds .tl-desc { display:block; font-size:15px; line-height:1.55; color
 }
 @media (max-width:599px) {
   html body .nds .tl-pillar { flex-basis:calc((100% - 12px) / 2); padding:18px 14px 20px; }
-  html body .nds .tl-word { font-size:24px; }
+  html body .nds .tl-word { font-size:20px; }
   html body .nds .tl-desc { font-size:14px; }
 }
 @media (prefers-reduced-motion: reduce) { html body .nds .tl-pillar { transition:none; } html body .nds .tl-pillar:hover { transform:none; } }
