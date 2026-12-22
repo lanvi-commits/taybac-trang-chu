@@ -1176,13 +1176,6 @@ html body .nds .tl-desc { display:block; font-size:15px; line-height:1.55; color
   html body .nds .tl-desc { font-size:14px; }
 }
 @media (prefers-reduced-motion: reduce) { html body .nds .tl-pillar { transition:none; } html body .nds .tl-pillar:hover { transform:none; } }
-/* Bản sắc văn hóa: ảnh đội bảo vệ là ô thứ 6 (3+3 / 2+2+2); điện thoại (slider 5 thẻ) không có ảnh */
-html body .nds #ban-sac-van-hoa .core-photo { flex:0 0 calc((100% - 2 * var(--core-gap)) / 3); margin:0; overflow:hidden; border-radius:var(--brand-radius-lg); box-shadow:var(--brand-shadow-card); }
-html body .nds #ban-sac-van-hoa .core-photo figure { height:100%; margin:0; }
-html body .nds #ban-sac-van-hoa .core-photo img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-html body .nds #ban-sac-van-hoa .core-photo:hover img { transform:scale(1.06); }
-@media (max-width:899px) { html body .nds #ban-sac-van-hoa .core-photo { flex-basis:calc((100% - var(--core-gap)) / 2); } }
-@media (max-width:599px) { html body .nds #ban-sac-van-hoa .core-photo { display:none; } }
 /* Hiệu ứng nhún (user 22/12): thẻ Tầm nhìn / Sứ mệnh, Giá trị cốt lõi, Bản sắc văn hóa nảy lên vượt đà rồi lắng, icon nhún 1 nhịp */
 html body .nds .vm-card, html body .nds .core-card { transition:transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease-out; }
 html body .nds .vm-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(3,34,75,.22); }
@@ -1197,25 +1190,6 @@ html body .nds .vm-card:hover .vm-wm { transform:rotate(-8deg) scale(1.08); }
   html body .nds .vm-card:hover .vm-ico, html body .nds .core-card:hover .core-ico { animation:none; }
   html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien .dh-media img, html body .nds #tieu-chi-hoat-dong .why-media figure img { transition:none; transform:none !important; }
 }
-</style>
-<style id="ban-sao-semantic">
-/* Cam kết chất lượng: 3 cột hiện đủ (thay 3 tab) */
-html body .nds .qc-cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
-html body .nds .qc-col { padding:20px 22px 8px; background:var(--brand-bg); border:1px solid var(--brand-border); border-top:4px solid var(--brand-accent);
-  border-radius:var(--brand-radius-lg); box-shadow:var(--brand-shadow-card); }
-html body .nds .qc-h3 { display:flex; align-items:center; gap:10px; margin:0 0 6px; color:var(--brand-accent-hover); }
-html body .nds .qc-ico { flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--brand-accent-soft); color:var(--brand-accent); }
-html body .nds .qc-ico svg { width:22px; height:22px; }
-html body .nds .qc-col .qc-list li { font-size:15px; line-height:1.6; }
-/* Tiêu chí hoạt động: 4 ý luôn mở, tên ý là H3; ý đang trỏ/chạm = ý của ảnh đang hiện */
-html body .nds #tieu-chi-hoat-dong .acc-q { margin:0; padding:14px clamp(14px,1.6vw,20px) 4px; font-family:var(--brand-heading); font-weight:700;
-  color:var(--brand-accent-hover); cursor:default; }
-html body .nds #tieu-chi-hoat-dong .acc-panel p { margin-top:0; }
-html body .nds #tieu-chi-hoat-dong .acc-item { transition:border-color .2s ease-out, background-color .2s ease-out; }
-html body .nds #tieu-chi-hoat-dong .acc-item.is-open .acc-q { background:none; }
-html body .nds #tieu-chi-hoat-dong .acc-item.is-open { background:var(--brand-bg-band); }
-@media (max-width:899px) { html body .nds .qc-cols { grid-template-columns:1fr; } }
-@media (prefers-reduced-motion: reduce) { html body .nds #tieu-chi-hoat-dong .acc-item { transition:none; } }
 </style>
 <script type="application/ld+json" id="ban-sao-video-ld">{"@context":"https://schema.org","@type":"VideoObject","name":"Bảo vệ Ngày & Đêm – Nâng tầm thương hiệu","description":"Video tổng quan về Công ty Bảo vệ Ngày & Đêm, làm nhân dịp kỷ niệm 20 năm hình thành và phát triển (2022).","thumbnailUrl":"https://i.ytimg.com/vi/-yjPS2Bc1N8/maxresdefault.jpg","uploadDate":"2023-01-08T19:04:29-08:00","duration":"PT6M40S","embedUrl":"https://www.youtube.com/embed/-yjPS2Bc1N8","contentUrl":"https://www.youtube.com/watch?v=-yjPS2Bc1N8","publisher":{"@id":"https://baovengayvademtaybacsg.com/#organization"}}</script>
 <style id="ban-sao-head-tel">
@@ -1570,7 +1544,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>Chúng tôi tạo dựng môi trường làm việc kỷ luật nhưng thân thiện, nơi mỗi nhân viên có cơ hội phát triển bản thân, rèn luyện kỹ năng và thăng tiến trong sự nghiệp.</p></li>
 <li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span>
 <h3>Không ngừng học hỏi, đổi mới</h3>
-<p>Luôn cập nhật công nghệ an ninh hiện đại, nâng cao chuyên môn nghiệp vụ nhằm mang đến giải pháp bảo vệ tối ưu, đáp ứng nhu cầu ngày càng cao của khách hàng và thị trường.</p></li><li class="core-photo sl-item"><figure><img src="ban-sao/svc/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" width="750" height="500" loading="lazy" decoding="async" alt="Đội bảo vệ Ngày &amp; Đêm trước cổng nhà máy Fabtek"></figure></li></ul></div>
+<p>Luôn cập nhật công nghệ an ninh hiện đại, nâng cao chuyên môn nghiệp vụ nhằm mang đến giải pháp bảo vệ tối ưu, đáp ứng nhu cầu ngày càng cao của khách hàng và thị trường.</p></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1593,20 +1567,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <img src="wp-content/uploads/2023/12/su-can-thiet-cua-phuong-an-bao-ve-co-quan.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đứng gác tại sảnh kính của tòa nhà"></figure></div>
 <ul class="acc">
 <li class="acc-item is-open" data-vs-slot="1">
-<h3 class="acc-q" id="tchd-1">1. Xây dựng phương án bảo vệ khoa học, tối ưu</h3>
-<div class="acc-panel" id="tchdp-1">
+<p class="acc-q" id="tchd-1">
+<button class="acc-btn" type="button" id="tchdb-1" aria-expanded="true" aria-controls="tchdp-1">1. Xây dựng phương án bảo vệ khoa học, tối ưu</button></p>
+<div class="acc-panel" id="tchdp-1" role="region" aria-labelledby="tchdb-1">
 <p>Chúng tôi nghiên cứu kỹ lưỡng đặc điểm của từng mục tiêu, từ đó xây dựng phương án bảo vệ an ninh chặt chẽ, tối ưu hóa nguồn lực và liên tục điều chỉnh để đảm bảo hiệu quả bảo vệ cao nhất.</p></div></li>
 <li class="acc-item" data-vs-slot="2">
-<h3 class="acc-q" id="tchd-2">2. Làm việc 24/7, kể cả ngày lễ, không phụ phí</h3>
-<div class="acc-panel" id="tchdp-2">
+<p class="acc-q" id="tchd-2">
+<button class="acc-btn" type="button" id="tchdb-2" aria-expanded="false" aria-controls="tchdp-2">2. Làm việc 24/7, kể cả ngày lễ, không phụ phí</button></p>
+<div class="acc-panel" id="tchdp-2" role="region" aria-labelledby="tchdb-2" hidden>
 <p>Hệ thống bảo vệ hoạt động liên tục ngày và đêm, sẵn sàng ứng phó mọi tình huống khẩn cấp, giúp khách hàng an tâm tuyệt đối mà không phát sinh thêm chi phí trong các ngày lễ, tết.</p></div></li>
 <li class="acc-item" data-vs-slot="3">
-<h3 class="acc-q" id="tchd-3">3. Trang bị đồng phục, công cụ hỗ trợ đúng quy định</h3>
-<div class="acc-panel" id="tchdp-3">
+<p class="acc-q" id="tchd-3">
+<button class="acc-btn" type="button" id="tchdb-3" aria-expanded="false" aria-controls="tchdp-3">3. Trang bị đồng phục, công cụ hỗ trợ đúng quy định</button></p>
+<div class="acc-panel" id="tchdp-3" role="region" aria-labelledby="tchdb-3" hidden>
 <p>Nhân viên bảo vệ được trang bị đồng phục chuyên nghiệp và công cụ hỗ trợ theo đúng quy định của Bộ Công an, đảm bảo hiệu quả trong quá trình làm việc.</p></div></li>
 <li class="acc-item" data-vs-slot="4">
-<h3 class="acc-q" id="tchd-4">4. Cam kết bồi thường 100% thiệt hại do lỗi nhân viên</h3>
-<div class="acc-panel" id="tchdp-4">
+<p class="acc-q" id="tchd-4">
+<button class="acc-btn" type="button" id="tchdb-4" aria-expanded="false" aria-controls="tchdp-4">4. Cam kết bồi thường 100% thiệt hại do lỗi nhân viên</button></p>
+<div class="acc-panel" id="tchdp-4" role="region" aria-labelledby="tchdb-4" hidden>
 <p>Công ty chịu trách nhiệm bồi thường đầy đủ các thiệt hại do nhân viên gây ra, hợp tác với bảo hiểm và thực hiện quy trình giải quyết bồi thường nhanh chóng, minh bạch.</p></div></li></ul></div></div></section>
 <section id="cam-ket-chat-luong" class="band qc" aria-labelledby="h2-cam-ket">
 <div class="wrap">
@@ -1614,24 +1592,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="h2-cam-ket">Cam kết chất lượng</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Công ty Bảo vệ Ngày &amp; Đêm cam kết xây dựng đội ngũ nhân viên theo 3 tiêu chí chính:</p></div>
-<div class="qc-cols">
-<div class="qc-col"><h3 class="qc-h3"><span class="qc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span>Chuyên nghiệp</h3><ul class="qc-list">
+<div class="qc-tablist" role="tablist" aria-label="3 tiêu chí chất lượng đội ngũ">
+<button class="qc-tab" type="button" role="tab" id="qct-chuyen-nghiep" aria-controls="qcp-chuyen-nghiep" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg><span>Chuyên nghiệp</span></button>
+<button class="qc-tab" type="button" role="tab" id="qct-hieu-qua" aria-controls="qcp-hieu-qua" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13 20 4M16 4h4v4"/></svg><span>Hiệu quả</span></button>
+<button class="qc-tab" type="button" role="tab" id="qct-tan-tuy" aria-controls="qcp-tan-tuy" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg><span>Tận tụy</span></button></div>
+<div class="qc-panel" role="tabpanel" id="qcp-chuyen-nghiep" aria-labelledby="qct-chuyen-nghiep">
+<h3 class="sr-only">Chuyên nghiệp</h3>
+<ul class="qc-list">
 <li>Quy trình tuyển chọn nhân viên bảo vệ nghiêm ngặt, đảm bảo chỉ những ứng viên đáp ứng đủ tiêu chuẩn mới được gia nhập đội ngũ.</li>
 <li>Chương trình đào tạo toàn diện, bao gồm cả lý thuyết và thực hành, giúp nhân viên nắm vững nghiệp vụ bảo vệ và kiến thức về an ninh.</li>
 <li>Thường xuyên cập nhật và đào tạo nhân viên về công nghệ, thiết bị an ninh mới nhất, đảm bảo khả năng ứng dụng hiệu quả trong công việc.</li>
 <li>Áp dụng và duy trì liên tục hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, nâng cao hiệu quả quản lý và chất lượng dịch vụ.</li>
 <li>Tuân thủ tiêu chuẩn trách nhiệm xã hội SA 8000, đảm bảo quyền lợi và điều kiện làm việc tốt nhất cho nhân viên.</li></ul></div>
-<div class="qc-col"><h3 class="qc-h3"><span class="qc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="3.5"/><path d="M11 13 20 4M16 4h4v4"/></svg></span>Hiệu quả</h3><ul class="qc-list">
+<div class="qc-panel" role="tabpanel" id="qcp-hieu-qua" aria-labelledby="qct-hieu-qua">
+<h3 class="sr-only">Hiệu quả</h3>
+<ul class="qc-list">
 <li>Nghiên cứu kỹ lưỡng đặc điểm của từng mục tiêu bảo vệ để xây dựng phương án phù hợp nhất.</li>
 <li>Cung cấp các giải pháp an ninh tối ưu, tích hợp cả yếu tố con người và công nghệ.</li>
 <li>Không chỉ đơn thuần bảo vệ, mà còn góp phần tạo ra giá trị gia tăng trong hoạt động kinh doanh của khách hàng.</li>
 <li>Xây dựng môi trường làm việc an toàn, văn minh, góp phần nâng cao hiệu suất và hình ảnh doanh nghiệp của khách hàng.</li></ul></div>
-<div class="qc-col"><h3 class="qc-h3"><span class="qc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg></span>Tận tụy</h3><ul class="qc-list">
+<div class="qc-panel" role="tabpanel" id="qcp-tan-tuy" aria-labelledby="qct-tan-tuy">
+<h3 class="sr-only">Tận tụy</h3>
+<ul class="qc-list">
 <li>Luôn sẵn sàng lắng nghe và đáp ứng mọi yêu cầu hợp lý từ phía khách hàng.</li>
 <li>Xử lý nhanh chóng, hiệu quả các tình huống phát sinh, giảm thiểu tối đa thiệt hại về tài sản và con người.</li>
 <li>Chủ động đề xuất các biện pháp cải thiện an ninh, không chờ đợi yêu cầu từ khách hàng.</li>
-<li>Sẵn sàng hỗ trợ khách hàng 24/7, kể cả trong những trường hợp khẩn cấp ngoài phạm vi hợp đồng.</li></ul></div>
-</div></div></section>
+<li>Sẵn sàng hỗ trợ khách hàng 24/7, kể cả trong những trường hợp khẩn cấp ngoài phạm vi hợp đồng.</li></ul></div></div></section>
 <section id="chung-chi" class="cert2" aria-labelledby="h2-chung-chi">
 <div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
@@ -2569,6 +2555,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   new MutationObserver(place).observe(tip, { attributes: true, attributeFilter: ['class', 'style'] });
 })();
 </script>
+<script id="ban-sao-acc-keep">
+/* Tiêu chí hoạt động: mở 1 ý thì ý đang mở phía trên đóng lại -> giữ nguyên vị trí dòng vừa chạm trên màn hình */
+(function () {
+  var sec = document.getElementById('tieu-chi-hoat-dong'), btn = null, y0 = 0;
+  if (!sec) return;
+  document.addEventListener('click', function (e) {
+    btn = e.target.closest && e.target.closest('#tieu-chi-hoat-dong .acc-btn');
+    if (btn) y0 = btn.getBoundingClientRect().top;
+  }, true);
+  document.addEventListener('click', function () {
+    if (!btn) return;
+    var d = btn.getBoundingClientRect().top - y0; btn = null;
+    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+  });
+})();
+</script>
 <script id="ban-sao-reveal">
 /* Section hiện dần khi cuộn tới: tiêu đề rồi từng thẻ / cột, cách nhau 90ms. Section đang trên màn hình lúc tải thì để nguyên. */
 (function () {
@@ -2602,23 +2604,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     });
     io.observe(sec);
-  });
-})();
-</script>
-<script id="ban-sao-tieu-chi">
-/* Tiêu chí hoạt động: 4 ý luôn mở; trỏ chuột / chạm / focus vào ý nào thì đánh dấu ý đó và đổi ảnh theo ý */
-(function () {
-  var sec = document.getElementById('tieu-chi-hoat-dong');
-  if (!sec) return;
-  var items = Array.prototype.slice.call(sec.querySelectorAll('.acc-item')), figs = sec.querySelectorAll('.why-media [data-vs-slot]');
-  function on(it) {
-    var so = it.getAttribute('data-vs-slot');
-    items.forEach(function (x) { x.classList.toggle('is-open', x === it); });
-    Array.prototype.forEach.call(figs, function (f) { f.hidden = f.getAttribute('data-vs-slot') !== so; });
-  }
-  items.forEach(function (it) {
-    it.addEventListener('mouseenter', function () { on(it); });
-    it.addEventListener('click', function () { on(it); });
   });
 })();
 </script>
