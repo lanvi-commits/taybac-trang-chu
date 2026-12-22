@@ -1354,6 +1354,32 @@ html body .nds section#cau-hoi-thuong-gap .sec-head { margin-bottom:28px; }
 <style id="ban-sao-footer">
 html body .elementor-element-41df665 .elementor-heading-title { text-transform:uppercase; }
 </style>
+<style id="ban-sao-mslide">
+html body .nds .m-nav { margin:14px 0 0; }
+@media (min-width:768px) { html body .nds .m-nav { display:none !important; } }
+@media (max-width:767px) {
+  /* Tại sao chọn: one card per screen */
+  html body .nds .ly-tabs { align-items:flex-start; }
+  html body .nds .ly-item { flex:0 0 92%; }
+  html body .nds .ly-pics { aspect-ratio:2/1; }
+  html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab { padding:12px 16px 0; }
+  html body .nds .ly-panel p { margin:8px 16px 14px; font-size:14px !important; line-height:1.55 !important; } /* Elementor kit forces p 16px !important */
+  /* Quy trình: swipe row */
+  html body .nds #quy-trinh .tb-steps { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain; scrollbar-width:none; padding:4px 2px 8px; }
+  html body .nds #quy-trinh .tb-steps::-webkit-scrollbar { display:none; }
+  html body .nds #quy-trinh .tb-steps > li { flex:0 0 82%; scroll-snap-align:start; }
+  html body .nds #quy-trinh .tb-steps > li:hover { transform:none; }
+}
+</style>
+<style id="ban-sao-fab">
+@media (max-width:767px) {
+  html body .button-contact-vr { right:64px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  html body .button-contact-vr #gom-all-in-one { display:flex; align-items:center; gap:12px; }
+  html body .button-contact-vr #phone-vr { margin-left:140px; }
+  html body .back-to-top { right:12px !important; bottom:calc(17px + env(safe-area-inset-bottom)) !important; }
+}
+</style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
@@ -1662,20 +1688,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num">6</span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></p><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></div>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num">7</span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></p><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></div>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></p><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></div></div>
+<div class="rel-nav m-nav" data-for="ly-track" role="group" aria-label="Điều hướng lý do" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div>
 <div class="hotline-cta"><button type="button" class="hotline-pill ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><span class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="hl-vach" aria-hidden="true"></span><span class="hl-label">Hot<br>line</span><span class="hl-vach" aria-hidden="true"></span><span class="hl-num">0931 638 768</span></button></div></div></section>
 <section id="quy-trinh" class="qt" aria-labelledby="h2-quy-trinh">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="h2-quy-trinh">Quy trình triển khai dịch vụ bảo vệ</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn triển khai dịch vụ qua 7 bước, từ khảo sát tận nơi, báo giá theo thực tế mục tiêu đến giám sát chất lượng theo ISO 9001:2015.</p></div><ol class="tb-steps">
+<p>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn triển khai dịch vụ qua 7 bước, từ khảo sát tận nơi, báo giá theo thực tế mục tiêu đến giám sát chất lượng theo ISO 9001:2015.</p></div><ol class="tb-steps" id="qt-track">
 <li><strong>Bước 1: Nhận yêu cầu</strong>Khách hàng gửi yêu cầu qua hotline 0931 638 768, Zalo hoặc form đăng ký. Chi nhánh ghi nhận loại mục tiêu, địa điểm, khung giờ cần trực rồi hẹn lịch khảo sát.</li>
 <li><strong>Bước 2: Khảo sát mục tiêu</strong>Nhân viên chi nhánh đến tận nơi xem mặt bằng, lối ra vào, khu vực để tài sản và các điểm dễ phát sinh rủi ro. Báo giá chính thức chỉ đưa ra sau bước này.</li>
 <li><strong>Bước 3: Phương án &amp; báo giá</strong>Phương án nêu rõ số vị trí, quân số, ca trực và nhiệm vụ từng chốt. Giá tính theo quy mô mục tiêu, số lượng nhân sự, thời gian trực, yêu cầu nghiệp vụ, có mức từ phổ thông đến cao cấp.</li>
 <li><strong>Bước 4: Ký hợp đồng</strong>Hai bên thống nhất phương án, chỉnh các điểm chưa phù hợp rồi ký hợp đồng ghi rõ phạm vi dịch vụ và trách nhiệm mỗi bên. Quyền lợi khách hàng có thêm bảo hiểm trách nhiệm nghề nghiệp lên đến 22 tỷ đồng/vụ.</li>
 <li><strong>Bước 5: Tổ chức thực hiện</strong>Chi nhánh chọn nhân viên đã qua kiểm tra lý lịch, sức khỏe và huấn luyện nghiệp vụ hợp với đặc thù mục tiêu. Đội bảo vệ nhận đồng phục, công cụ hỗ trợ và nắm phương án trước khi vào ca.</li>
 <li><strong>Bước 6: Triển khai</strong>Đội bảo vệ vào ca đúng quân số đã ký: kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro. Khi có sự cố, lực lượng cơ động trực 24/7 hỗ trợ tăng cường.</li>
-<li><strong>Bước 7: Giám sát &amp; bảo hành</strong>Bộ phận kiểm tra chất lượng giám sát nhân viên qua các đợt kiểm tra định kỳ và đột xuất. Nhân viên chưa đạt yêu cầu được thay người, phản ánh của khách hàng được xử lý theo hệ thống ISO 9001:2015.</li></ol></div></section>
+<li><strong>Bước 7: Giám sát &amp; bảo hành</strong>Bộ phận kiểm tra chất lượng giám sát nhân viên qua các đợt kiểm tra định kỳ và đột xuất. Nhân viên chưa đạt yêu cầu được thay người, phản ánh của khách hàng được xử lý theo hệ thống ISO 9001:2015.</li></ol>
+<div class="rel-nav m-nav" data-for="qt-track" role="group" aria-label="Điều hướng các bước" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div></div></section>
 <section id="chung-chi" class="band cert2" aria-labelledby="h2-chung-chi">
 <div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
@@ -2010,13 +2038,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2 id="h2-nghiep-vu">Nghiệp vụ bảo vệ</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Cập nhật những bài viết mới nhất về kiến thức chuyên ngành của nghiệp vụ bảo vệ.</p></div>
-<div class="bn-block"><ul class="bn">
+<div class="bn-block"><ul class="bn" id="bn-track">
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/11/nhiem-vu-bao-ve-chung-cu-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="nhiem vu bao ve chung cu" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/11/nhiem-vu-bao-ve-chung-cu-768x480.jpg 768w, wp-content/uploads/2025/11/nhiem-vu-bao-ve-chung-cu-300x188.jpg 300w, wp-content/uploads/2025/11/nhiem-vu-bao-ve-chung-cu.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Nhiệm vụ của nhân viên bảo vệ chung cư 1"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/nhiem-vu-bao-ve-chung-cu/">Nhiệm vụ của nhân viên bảo vệ chung cư</a></h3><time class="bn-date" datetime="2025-11-21">Ngày cập nhật: 21/11/2025</time><p class="bn-ex">Nhiệm vụ của nhân viên bảo vệ chung cư là một hệ thống công việc phức tạp, đòi hỏi nghiệp...</p></div></article></li>
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/10/nhiem-vu-bao-ve-toa-nha-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="nhiem vu bao ve toa nha" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/10/nhiem-vu-bao-ve-toa-nha-768x480.jpg 768w, wp-content/uploads/2025/10/nhiem-vu-bao-ve-toa-nha-300x188.jpg 300w, wp-content/uploads/2025/10/nhiem-vu-bao-ve-toa-nha.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Nhiệm vụ của nhân viên bảo vệ tòa nhà 2"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/nhiem-vu-bao-ve-toa-nha/">Nhiệm vụ của nhân viên bảo vệ tòa nhà</a></h3><time class="bn-date" datetime="2025-10-30">Ngày cập nhật: 30/10/2025</time><p class="bn-ex">Nhiệm vụ bảo vệ tòa nhà là tập hợp các công việc nhằm đảm bảo an ninh, an toàn cho...</p></div></article></li>
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/10/phuong-an-bao-ve-chung-cu-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="phuong an bao ve chung cu" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/10/phuong-an-bao-ve-chung-cu-768x480.jpg 768w, wp-content/uploads/2025/10/phuong-an-bao-ve-chung-cu-300x188.jpg 300w, wp-content/uploads/2025/10/phuong-an-bao-ve-chung-cu.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Mẫu Phương án bảo vệ chung cư hiệu quả, chuyên nghiệp, toàn diện 3"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/phuong-an-bao-ve-chung-cu/">Mẫu Phương án bảo vệ chung cư hiệu quả, chuyên nghiệp, toàn diện</a></h3><time class="bn-date" datetime="2025-10-30">Ngày cập nhật: 30/10/2025</time><p class="bn-ex">Phương án bảo vệ chung cư là tài liệu nghiệp vụ quy định chi tiết chiến lược và quy trình...</p></div></article></li>
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/10/phuong-an-bao-ve-toa-nha-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="phuong an bao ve toa nha" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/10/phuong-an-bao-ve-toa-nha-768x480.jpg 768w, wp-content/uploads/2025/10/phuong-an-bao-ve-toa-nha-300x188.jpg 300w, wp-content/uploads/2025/10/phuong-an-bao-ve-toa-nha.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Mẫu phương án bảo vệ tòa nhà chuyên nghiệp, toàn diện 4"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/phuong-an-bao-ve-toa-nha/">Mẫu phương án bảo vệ tòa nhà chuyên nghiệp, toàn diện</a></h3><time class="bn-date" datetime="2025-10-30">Ngày cập nhật: 30/10/2025</time><p class="bn-ex">Phương án bảo vệ tòa nhà là một tài liệu chiến lược, phác thảo chi tiết các quy trình, nhiệm...</p></div></article></li>
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/04/bang-gia-dich-vu-bao-ve-giu-xe-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="bang gia dich vu bao ve giu xe" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/04/bang-gia-dich-vu-bao-ve-giu-xe-768x480.jpg 768w, wp-content/uploads/2025/04/bang-gia-dich-vu-bao-ve-giu-xe-300x188.jpg 300w, wp-content/uploads/2025/04/bang-gia-dich-vu-bao-ve-giu-xe.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Bảng giá thuê bảo vệ giữ xe tại Bảo vệ Ngày &amp; Đêm Tây Bắc SG 5"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/bang-gia-dich-vu-bao-ve-giu-xe/">Bảng giá thuê bảo vệ giữ xe tại Bảo vệ Ngày &#038; Đêm Tây Bắc SG</a></h3><time class="bn-date" datetime="2025-04-08">Ngày cập nhật: 08/04/2025</time><p class="bn-ex">Bảng giá dịch vụ bảo vệ giữ xe tại Bảo vệ Ngày &amp; Đêm Tây Bắc SG hiện dao động...</p></div></article></li>
 <li><article class="bn-card"><figure class="bn-pic"><img width="768" height="480" src="wp-content/uploads/2025/03/giao-trinh-nghiep-vu-bao-ve-768x480.jpg" class="attachment-medium_large size-medium_large wp-post-image" alt="giao trinh nghiep vu bao ve" loading="lazy" decoding="async" srcset="wp-content/uploads/2025/03/giao-trinh-nghiep-vu-bao-ve-768x480.jpg 768w, wp-content/uploads/2025/03/giao-trinh-nghiep-vu-bao-ve-300x188.jpg 300w, wp-content/uploads/2025/03/giao-trinh-nghiep-vu-bao-ve.jpg 800w" sizes="auto, (max-width: 768px) 100vw, 768px" title="Giáo trình nghiệp vụ bảo vệ chuyên nghiệp cho cơ quan và doanh nghiệp 6"></figure><div class="bn-body"><h3 class="bn-title"><a href="https://baovengayvademtaybacsg.com/blog/giao-trinh-nghiep-vu-bao-ve/">Giáo trình nghiệp vụ bảo vệ chuyên nghiệp cho cơ quan và doanh nghiệp</a></h3><time class="bn-date" datetime="2025-03-26">Ngày cập nhật: 26/03/2025</time><p class="bn-ex">Giáo trình nghiệp vụ bảo vệ chuyên nghiệp là hệ thống tài liệu chuẩn hóa cung cấp toàn bộ kiến...</p></div></article></li></ul></div>
+<div class="rel-nav m-nav" data-for="bn-track" role="group" aria-label="Điều hướng bài viết" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div>
 <div class="svc-all"><button type="button" class="btn btn-cta ob" onclick="location.href=&#x27;https://baovengayvademtaybacsg.com/blog/&#x27;">Xem thêm <span aria-hidden="true">→</span></button></div></div></section>
 <section id="cau-hoi-thuong-gap" class="faq" aria-labelledby="h2-faq">
 <div class="wrap">
@@ -2868,7 +2897,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 /* Slider tự chuyển 4,5s/thẻ, thẻ cuối quay về đầu */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SEL = '.sl[data-sl] .sl-track, #ly-track, .tv-list, .bn, .bn-more';
+  var SEL = '.sl[data-sl] .sl-track, #ly-track, #qt-track, .tv-list, .bn, .bn-more';  /* #qt-track: Quy trình swipe row on phones (mslide_fix) */
   var tracks = Array.prototype.slice.call(document.querySelectorAll(SEL));
   tracks.forEach(function (tr) {
     var hover = false, focus = false, seen = false, until = 0;
@@ -2992,6 +3021,32 @@ document.addEventListener('click', function (e) {
     if (t !== cur) { t.classList.remove('is-open'); t.classList.add('is-dismissed'); }
   });
 });
+</script>
+<script id="ban-sao-mslide">
+/* Điện thoại: nút + thanh tiến độ cho Tại sao chọn và Quy trình; thẻ cuối -> về thẻ đầu */
+(function () {
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.m-nav').forEach(function (nav) {
+    var t = document.getElementById(nav.getAttribute('data-for')), fill = nav.querySelector('.rel-bar-fill');
+    if (!t) return;
+    function step() { var c = t.children[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(t).columnGap) || 0) : t.clientWidth; }
+    function sync() {
+      var w = t.scrollWidth;
+      nav.hidden = w <= t.clientWidth + 4;
+      fill.style.width = (t.clientWidth / w * 100) + '%'; fill.style.left = (t.scrollLeft / w * 100) + '%';
+    }
+    function go(dir) {
+      var max = t.scrollWidth - t.clientWidth, x = t.scrollLeft;
+      var to = dir > 0 ? (x >= max - 4 ? 0 : Math.min(max, x + step())) : (x <= 4 ? max : Math.max(0, x - step()));
+      t.scrollTo({ left: to, behavior: smooth ? 'smooth' : 'auto' });
+      /* snapped rows can stop a few px short of the end: a click that moved nothing wraps */
+      setTimeout(function () { if (Math.abs(t.scrollLeft - x) < 2) t.scrollTo({ left: dir > 0 ? 0 : max, behavior: smooth ? 'smooth' : 'auto' }); }, 450);
+    }
+    nav.querySelector('.m-prev').addEventListener('click', function () { go(-1); });
+    nav.querySelector('.m-next').addEventListener('click', function () { go(1); });
+    t.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
+  });
+})();
 </script>
 </body>
 </html>
