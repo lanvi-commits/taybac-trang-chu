@@ -935,7 +935,6 @@ html body button.ob { font:inherit; letter-spacing:inherit; text-transform:inher
 html body button.ob:hover, html body button.ob:focus { background-color:transparent; color:inherit; }
 </style>
 <style id="ban-sao-cert">
-html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
 html body .nds #chung-chi { position:relative; }
 html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
   box-shadow:0 12px 34px rgba(3,34,75,.18); text-align:left; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
@@ -1023,6 +1022,75 @@ html body .nds .vm-card:hover .vm-wm { transform:rotate(-8deg) scale(1.08); }
   html body .nds .vm-card:hover, html body .nds .vm-card:hover .vm-wm, html body .nds .core-card:hover { transform:none; }
   html body .nds .vm-card:hover .vm-ico, html body .nds .core-card:hover .core-ico { animation:none; }
   html body .nds #ve-tong-cong-ty .vid img, html body .nds #dinh-huong-phat-trien .dh-media img, html body .nds #tieu-chi-hoat-dong .why-media figure img { transition:none; transform:none !important; }
+}
+</style>
+<style id="ban-sao-head-tel">
+.elementor-812 .elementor-element-b696b2b { border-bottom:1px solid #E5E7EB; }
+.elementor-812 .head-tel { position:relative; isolation:isolate; flex:none; display:inline-flex; align-items:center; gap:10px;
+  min-height:48px; padding:5px 18px 5px 5px; border:0; border-radius:25px;
+  background:#D90000; color:#FFFFFF; text-decoration:none; box-shadow:0 6px 18px rgba(255,0,0,.30);
+  transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
+.elementor-812 .head-tel::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  animation:ht-pulse 2.4s ease-out infinite; }
+.elementor-812 .head-tel:hover { background:#B20000; color:#FFFFFF; transform:translateY(-2px); box-shadow:0 10px 24px rgba(255,0,0,.30); }
+.elementor-812 .head-tel:active { transform:translateY(0); }
+.elementor-812 .head-tel:focus-visible { outline:3px solid #D90000; outline-offset:3px; }
+.elementor-812 .ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  background:#FFFFFF; color:#D90000; animation:ht-ring 2.4s ease-in-out infinite; transform-origin:50% 50%; }
+.elementor-812 .ht-txt { display:flex; flex-direction:column; line-height:1.1; white-space:nowrap; }
+.elementor-812 .ht-lab { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.92; }
+.elementor-812 .ht-num { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size:17px; font-weight:800; letter-spacing:.01em; margin-top:2px; }
+@keyframes ht-pulse { 0% { box-shadow:0 0 0 0 rgba(255,0,0,.30); } 70% { box-shadow:0 0 0 12px rgba(255,0,0,0); } 100% { box-shadow:0 0 0 0 rgba(255,0,0,0); } }
+@keyframes ht-ring { 0%, 56%, 100% { transform:rotate(0); } 60% { transform:rotate(-16deg); } 64% { transform:rotate(14deg); }
+  68% { transform:rotate(-12deg); } 72% { transform:rotate(10deg); } 76% { transform:rotate(-5deg); } 80% { transform:rotate(0); } }
+@media (min-width:768px) and (max-width:1024px) {
+  .elementor-812 .head-tel { order:2; margin-left:auto; }
+  .elementor-812 .elementor-element-415ea83 { order:3; flex:0 0 auto; }
+}
+@media (max-width:767px) { .elementor-812 .head-tel { display:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .elementor-812 .head-tel::before, .elementor-812 .ht-ico { animation:none; }
+  .elementor-812 .head-tel, .elementor-812 .head-tel:hover { transition:none; transform:none; }
+}
+</style>
+<style id="ban-sao-onclick">
+html body button.ob { font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; background-color:transparent; border:0; border-radius:0;
+  margin:0; padding:0; cursor:pointer; -webkit-appearance:none; appearance:none; text-align:center; line-height:inherit; user-select:auto; }
+html body button.ob:hover, html body button.ob:focus { background-color:transparent; color:inherit; }
+.phone-vr-img-circle > button.ob { display:block; line-height:37px; text-align:inherit; }
+</style>
+<style id="ban-sao-mslide">
+html body .nds .m-nav { margin:14px 0 0; }
+@media (min-width:768px) { html body .nds .m-nav { display:none !important; } }
+@media (max-width:767px) {
+  html body .nds .ly-tabs { align-items:stretch; }
+  html body .nds .ly-item { flex:0 0 92%; }
+  html body .nds .ly-pics { aspect-ratio:2.4/1; }
+  html body .nds .ly-tab, html body .nds .ly-item.is-on .ly-tab { padding:12px 16px 0; }
+  html body .nds .ly-panel p { margin:8px 16px 14px; font-size:14px !important; line-height:1.55 !important; }
+}
+</style>
+<style id="ban-sao-fab">
+@media (max-width:767px) {
+  html body .button-contact-vr { left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); display:flex; justify-content:flex-start;
+    padding:6px 104px 6px 10px; border-radius:999px; background:#fff; 
+    box-shadow:0 10px 28px rgba(3,34,75,.24), 0 2px 6px rgba(3,34,75,.10); }
+  html body .button-contact-vr #gom-all-in-one { display:flex; align-items:center; gap:10px; }
+  html body .button-contact-vr #phone-vr { margin-left:140px; }
+  html body .back-to-top { z-index:100000; right:20px !important; bottom:calc(26px + env(safe-area-inset-bottom)) !important; }
+  html body { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }  
+  html body .mystickyelements-fixed { z-index:100000; top:auto !important; right:68px !important; bottom:calc(23px + env(safe-area-inset-bottom)) !important;
+    transform:none !important; }
+  html body .mystickyelements-fixed .mystickyelements-minimize { display:none !important; }
+  html body .mystickyelements-fixed .mystickyelements-social-icon { border-radius:50% !important; overflow:hidden; }
+}
+@media (max-width:374px) {
+  html body .button-contact-vr { padding-left:8px; }
+  html body .button-contact-vr #gom-all-in-one { gap:8px; }
+  html body .button-contact-vr #phone-vr { margin-left:112px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone { width:auto !important; padding:5px 58px 5px 12px; right:58px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-name { font-size:15px; }
+  html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-hotline { font-size:11px; }
 }
 </style>
 </head>
@@ -1150,6 +1218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>			</nav>
 						</div>
 				</div>
+				<button type="button" class="head-tel ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lab">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></button>
 					</div>
 				</div>
 				</div>
@@ -1371,27 +1440,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="chung-chi" class="cert2" aria-labelledby="h2-chung-chi">
 <div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
-<h2 id="h2-chung-chi">Chứng chỉ – Chứng nhận – Bằng khen đã đạt được</h2>
+<h2 id="h2-chung-chi">Chứng nhận và bằng khen của Bảo vệ Ngày &amp; Đêm</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ, Đoàn Thanh niên.</p></div>
+<p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ.</p></div>
 <div class="sl sl--cert2" data-sl data-autoplay="2500">
 <div class="sl-stage">
 <ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm"><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Chứng nhận Thương hiệu Uy tín Chất lượng&quot;, [[&quot;Năm&quot;, &quot;2009&quot;], [&quot;Dành cho&quot;, &quot;Dịch vụ Bảo vệ Ngày &amp; Đêm&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li><li class="sl-item">
+<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng 2009</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”&quot;, [[&quot;Năm&quot;, &quot;2009&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li><li class="sl-item">
+<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc 2009</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li><li class="sl-item">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng hoạt động Công đoàn 2008</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li><li class="sl-item">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Chi bộ Trong sạch, Vững mạnh 2008</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li></ul></div>
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng hoạt động Hội Chữ thập đỏ 2008</figcaption></figure></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem chứng nhận trước đó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem chứng nhận tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1410,7 +1479,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-5" aria-expanded="false" aria-controls="lyp-5"><span class="ly-num">5</span> <span class="ly-tt">Hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015</span></button></p><div class="ly-panel" id="lyp-5" role="region" aria-labelledby="lyt-5" hidden><p>Công ty áp dụng hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, được tổ chức WCERT cấp năm 2025. Hệ thống này hỗ trợ chuẩn hóa quy trình cung cấp dịch vụ, kiểm soát hoạt động nghiệp vụ, phân định trách nhiệm và theo dõi hiệu quả thực hiện từng mục tiêu. Đồng thời, việc đánh giá và cải tiến quy trình giúp nâng cao tính nhất quán trong vận hành, duy trì chất lượng phục vụ và đáp ứng tốt hơn yêu cầu của khách hàng.</p><div class="ly-pics is-doc"><img width="900" height="1239" src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" loading="lazy" decoding="async" alt="Giấy chứng nhận hệ thống quản lý chất lượng ISO 9001:2015 do WCERT cấp cho Bảo vệ Ngày &amp; Đêm"></div></div></div>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num">6</span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></p><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></div>
 <div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num">7</span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></p><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></p><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></div></div></div></section>
+<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></p><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></div></div>
+<div class="rel-nav m-nav" data-for="ly-track" role="group" aria-label="Điều hướng lý do" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div></div></section>
 <section id="dang-ky" class="quote" aria-labelledby="t-dang-ky">
 <div class="wrap">
 <div class="sec-head">
@@ -1946,17 +2016,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div id="zalo-vr" class="button-contact">
             <div class="phone-vr">
                 <div class="phone-vr-circle-fill"></div>
-                <div class="phone-vr-img-circle"><a target="_blank" href="https://zalo.me/0931638768"
-                        title="Chat"><span class="ic-chat-zalo ic-chat"></span></a></div>
+                <div class="phone-vr-img-circle"><button type="button" class="ob" aria-label="Chat Zalo" onclick="window.open(&#x27;https://zalo.me/0931638768&#x27;,&#x27;_blank&#x27;,&#x27;noopener&#x27;)"><span class="ic-chat-zalo ic-chat"></span></button></div>
             </div>
         </div>
         <div id="phone-vr" class="button-contact">
             <div class="phone-vr">
                 <div class="phone-vr-circle-fill"></div>
-                <div class="phone-vr-img-circle"><a href="tel:0931638768" title="Call" target="_blank"><span
+                <div class="phone-vr-img-circle"><button type="button" class="ob" aria-label="Gọi hotline" onclick="location.href=&#x27;tel:0931638768&#x27;"><span
                             class="shown-phone"><span class="shown-phone-hotline">Hotline (24/7)</span> <span
                                 class="shown-phone-name">0931.638.768</span></span> <span
-                            class="ic-chat-phone ic-chat"></span></a></div>
+                            class="ic-chat-phone ic-chat"></span></button></div>
             </div>
         </div>
     </div>
@@ -2220,6 +2289,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     });
     io.observe(sec);
+  });
+})();
+</script>
+<script id="ban-sao-mslide-js">
+(function () {
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.m-nav').forEach(function (nav) {
+    var t = document.getElementById(nav.getAttribute('data-for')), fill = nav.querySelector('.rel-bar-fill');
+    if (!t) return;
+    function step() { var c = t.children[0]; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(t).columnGap) || 0) : t.clientWidth; }
+    function sync() {
+      var w = t.scrollWidth;
+      nav.hidden = w <= t.clientWidth + 4;
+      fill.style.width = (t.clientWidth / w * 100) + '%'; fill.style.left = (t.scrollLeft / w * 100) + '%';
+    }
+    function go(dir) {
+      var max = t.scrollWidth - t.clientWidth, x = t.scrollLeft;
+      var to = dir > 0 ? (x >= max - 4 ? 0 : Math.min(max, x + step())) : (x <= 4 ? max : Math.max(0, x - step()));
+      t.scrollTo({ left: to, behavior: smooth ? 'smooth' : 'auto' });
+      setTimeout(function () { if (Math.abs(t.scrollLeft - x) < 2) t.scrollTo({ left: dir > 0 ? 0 : max, behavior: smooth ? 'smooth' : 'auto' }); }, 450);
+    }
+    nav.querySelector('.m-prev').addEventListener('click', function () { go(-1); });
+    nav.querySelector('.m-next').addEventListener('click', function () { go(1); });
+    t.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
   });
 })();
 </script>
