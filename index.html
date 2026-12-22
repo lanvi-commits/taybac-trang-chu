@@ -842,7 +842,7 @@ html body .nds .cm-cap { position:absolute; width:1px; height:1px; overflow:hidd
 html body .nds .cm-tip { position:absolute; z-index:5; left:0; top:0; width:max-content; max-width:240px; padding:10px 16px 12px; border-radius:14px; background:#fff;
   box-shadow:0 10px 30px rgba(3,34,75,.16); text-align:center; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
 html body .nds .cm-tip.is-on { opacity:1; transform:translate(-50%,-100%); }
-html body .nds .cm-tip strong { display:block; font:700 16px/1.35 var(--brand-heading); color:var(--brand-text); }
+html body .nds .cm-tip .cm-n { display:block; margin-top:0; font:700 16px/1.35 var(--brand-heading); color:var(--brand-text); }
 html body .nds .cm-tip span { display:block; margin-top:2px; font-size:14px; line-height:1.45; color:var(--brand-muted); }
 @keyframes cmRun { to { transform:translateX(-50%); } }
 @media (max-width:767px) { html body .nds #khach-hang-tieu-bieu { padding:16px 0 12px; }
@@ -1069,7 +1069,6 @@ html body .nds .bm-svg.is-zoom .hq-ring, html body .nds .bm-svg.is-zoom .hq-lab 
 @media (prefers-reduced-motion: reduce) { html body .nds .bm-svg .hq-ring { animation:none; opacity:.5; transform:scale(2); } }
 </style>
 <style id="ban-sao-cert">
-html body .nds #chung-chi .cert-card figcaption { position:absolute !important; width:1px; height:1px; min-height:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); opacity:0 !important; }
 html body .nds #chung-chi { position:relative; }
 html body .nds .cc-tip { position:absolute; z-index:6; left:0; top:0; width:max-content; max-width:340px; padding:16px 20px 18px; border-radius:16px; background:#fff;
   box-shadow:0 12px 34px rgba(3,34,75,.18); text-align:left; pointer-events:none; opacity:0; transform:translate(-50%,calc(-100% + 6px)); transition:opacity .2s ease, transform .2s ease; }
@@ -1141,21 +1140,21 @@ html body .nds .br-card p.br-name { margin:0 0 4px !important; font-family:var(-
 body .nds .faq { background:var(--brand-bg); }
 body .nds .faq-list { max-width:900px; margin:0 auto; display:grid; gap:12px; }
 body .nds .faq-item { border:1px solid var(--brand-border); border-radius:14px; background:var(--brand-bg); box-shadow:0 2px 10px rgba(3,34,75,.05); overflow:hidden; }
-body .nds .faq-item[open] { box-shadow:0 6px 22px rgba(3,34,75,.09); }
-body .nds .faq-item summary { display:flex; align-items:center; gap:14px; padding:16px 20px; cursor:pointer; list-style:none; }
-body .nds .faq-item summary::-webkit-details-marker { display:none; }
-body .nds .faq-item summary:hover { background:var(--brand-bg-band); }
-body .nds .faq-item summary:focus-visible { outline:3px solid var(--brand-accent); outline-offset:-3px; }
-html body .nds .faq-item summary h3 { flex:1; margin:0; font-size:18px !important; line-height:1.35 !important; color:var(--brand-text); }
-body .nds .faq-item[open] summary h3 { color:var(--brand-accent-hover); }
+body .nds .faq-item.is-open { box-shadow:0 6px 22px rgba(3,34,75,.09); }
+body .nds .faq-btn { display:flex; align-items:center; gap:14px; width:100%; margin:0; padding:16px 20px; border:0; border-radius:0; background:none; font:inherit; color:inherit; letter-spacing:inherit; text-align:left; text-transform:none; cursor:pointer; }
+body .nds .faq-btn > span { flex:1; }
+body .nds .faq-btn:hover { background:var(--brand-bg-band); }
+body .nds .faq-btn:focus-visible { outline:3px solid var(--brand-accent); outline-offset:-3px; }
+html body .nds .faq-item h3.faq-q { margin:0; font-size:18px !important; line-height:1.35 !important; color:var(--brand-text); }
+body .nds .faq-item.is-open h3.faq-q { color:var(--brand-accent-hover); }
 body .nds .faq-chev { flex:none; width:22px; height:22px; color:var(--brand-accent-hover); transition:transform .25s ease; }
-body .nds .faq-item[open] .faq-chev { transform:rotate(180deg); }
+body .nds .faq-item.is-open .faq-chev { transform:rotate(180deg); }
 body .nds .faq-a { padding:0 20px 18px; }
 body .nds .faq-a p { margin:0; }
 body .nds .faq-a a { color:var(--brand-accent-hover); font-weight:600; }
 @media (max-width:767px) {
-  body .nds .faq-item summary { padding:14px 16px; }
-  html body .nds .faq-item summary h3 { font-size:16px !important; }
+  body .nds .faq-btn { padding:14px 16px; }
+  html body .nds .faq-item h3.faq-q { font-size:16px !important; }
   body .nds .faq-a { padding:0 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { body .nds .faq-chev { transition:none; } }
@@ -1164,7 +1163,7 @@ body .nds .faq-a a { color:var(--brand-accent-hover); font-weight:600; }
 html body .nds #chung-chi .cert-frame img { object-fit:contain; object-position:50% 50%; }
 </style>
 <style id="ban-sao-heading">
-html body .nds h1#tb-h1.tb-h1 { font-size:clamp(20px, 5.8vw, 36px) !important; }
+html body .nds h1#tb-h1.tb-h1 { font-size:clamp(26px, 5.8vw, 36px) !important; }
 html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #bao-chi, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title, h3.press-title) { font-size:20px !important; }
 @media (max-width:767px) { html body .nds :is(#dich-vu-bao-ve, #du-an-da-trien-khai, #bao-chi, #nghiep-vu-bao-ve, #cau-hoi-thuong-gap) :is(h3, h3.svc-title, h3.bn-title, h3.press-title) { font-size:18px !important; } }
 </style>
@@ -1229,6 +1228,24 @@ html body .nds .m-nav { margin:14px 0 0; }
   html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-name { font-size:15px; }
   html body .button-contact-vr .button-contact .phone-vr .shown-phone .shown-phone-hotline { font-size:11px; }
 }
+</style>
+<style id="ban-sao-rv">
+html body .nds ul.ly-tabs { margin:0; padding:0; list-style:none; }
+html body .nds li.ly-item { margin:0; }
+html body .nds h3.ly-q { margin:0; padding:0; font:inherit; color:inherit; letter-spacing:normal; text-transform:none; }
+html body .nds .svc-art { display:contents; }
+html body .nds .br-dl { margin:0; }
+html body .nds .br-dl > div { margin:0 0 3px; font-size:var(--brand-fs-xs); line-height:1.7; }
+html body .nds .br-dl dt { display:inline; margin:0; font-weight:700; }
+html body .nds .br-dl dd { display:inline; margin:0; }
+@media (max-width:899px) { html body .nds .br-dl > div { font-size:13px; overflow-wrap:anywhere; } }
+html body .nds .bm.is-map .br-card .br-dl > div { font-size:13px; margin:0 0 2px; }
+@media (max-width:767px) { html body .nds .br-dl > div { font-size:16px !important; } }
+html body .nds .faq-a[hidden] { padding:0; }
+html body .nds #chung-chi figure.cert-card figcaption { position:static; z-index:auto; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  min-height:calc(2 * 1.4em + 20px); max-height:none; margin:0; padding:10px 12px; overflow:hidden; background:var(--brand-bg); box-shadow:none;
+  border-radius:0; font-size:14px; font-weight:600; line-height:1.4; text-align:center; color:var(--brand-text); opacity:1; transform:none; transition:none; }
+html body .elementor-element-4b14fea address { font-style:normal; }
 </style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
@@ -1357,7 +1374,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 				</header>
 		<main id="content" class="nds nds--home">
 <section class="tb-hero" aria-labelledby="tb-h1">
-<div class="tb-art" aria-hidden="true"><img width="2000" height="462" class="tb-slide is-on" src="wp-content/uploads/2024/08/5-1.png" alt="" decoding="async"></div>
+<div class="tb-art" aria-hidden="true"><img width="2000" height="462" class="tb-slide is-on" src="ban-sao/hero/bao-ve-ngay-dem-tay-bac.webp" alt="" decoding="async"></div>
 <div class="tb-wrap">
 <p class="tb-rating"><span class="tb-g"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Đánh giá Google</span></span><span class="tb-score"><span>Điểm <strong>4,9/5</strong> <a class="tb-rating-link" href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="nofollow noopener">(17 lượt đánh giá)</a></span><span class="tb-stars" aria-label="4,9 trên 5 sao">★★★★★</span></span></p>
 <h1 id="tb-h1" class="tb-h1">Công ty dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h1>
@@ -1380,140 +1397,140 @@ html body .nds .m-nav { margin:14px 0 0; }
 <tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
 <tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
 <tr><th scope="row">MST</th><td>0303023616-031</td></tr></tbody></table></div>
-<figure class="info-media info-video"><button type="button" class="yt-lite" data-yt="DoR4fOJobP0" aria-label="Phát video: Trung tâm Giám sát An ninh 24/7 của NDS"><img src="ban-sao/yt-DoR4fOJobP0.jpg" width="960" height="540" loading="lazy" decoding="async" alt=""><span class="yt-play" aria-hidden="true"></span></button><figcaption>Video: Trung tâm Giám sát An ninh 24/7 của NDS</figcaption></figure>
+<figure class="info-media info-video"><button type="button" class="yt-lite" data-yt="DoR4fOJobP0" aria-label="Phát video: Trung tâm Giám sát An ninh 24/7 của NDS"><img src="ban-sao/yt-DoR4fOJobP0.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Trung tâm Giám sát An ninh 24/7 của NDS"><span class="yt-play" aria-hidden="true"></span></button><figcaption>Video: Trung tâm Giám sát An ninh 24/7 của NDS</figcaption></figure>
 <div class="info-proof"><p class="info-proof-label">Hệ thống Bảo vệ Ngày &amp; Đêm</p><div class="tb-stats trust-strip"><p class="tb-stat"><strong><span class="cnt" data-to="23">23</span>+ năm</strong><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="20">20</span>+</strong><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="1000">1.000</span>+</strong><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div></div></div></section>
 <section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="t-khach-hang">
 <div class="wrap">
 <p class="cm-title" id="t-khach-hang">Khách hàng tiêu biểu</p><div class="cm"><ul class="cm-track">
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="Protrade International Tech Park" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Protrade International Tech Park</strong><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="Cadivi" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Cadivi</strong><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="Vietcombank" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Vietcombank</strong><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo4.png" alt="Uniben" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Uniben</strong><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo5.png" alt="Suntory Pepsico" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Suntory Pepsico</strong><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo6.png" alt="Simone" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Simone</strong><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo7.png" alt="LHC" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>LHC</strong><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo8.png" alt="Ajinomoto" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Ajinomoto</strong><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo9.png" alt="Yokohama" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Yokohama</strong><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo10.png" alt="Khu công nghiệp Vĩnh Lộc 2" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Khu công nghiệp Vĩnh Lộc 2</strong><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo11.png" alt="Boxme" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Boxme</strong><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo12.png" alt="VNVC" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>VNVC</strong><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo13.png" alt="Rolex" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Rolex</strong><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo14.png" alt="ON Semiconductor" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>ON Semiconductor</strong><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo15.png" alt="Nam A Bank" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nam A Bank</strong><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo16.png" alt="Mercedes-Benz" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Mercedes-Benz</strong><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo17.png" alt="Jabil" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Jabil</strong><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo18.png" alt="Insee" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Insee</strong><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo19.png" alt="Nha khoa Lan Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nha khoa Lan Anh</strong><span>Phòng khám nha khoa</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo20.png" alt="Nippon Express" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nippon Express</strong><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo21.png" alt="TOA" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>TOA</strong><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo22.png" alt="Cảng Cửa Lò" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Cảng Cửa Lò</strong><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo23.png" alt="Gemadept" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Gemadept</strong><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo24.png" alt="Wipro" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Wipro</strong><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo25.png" alt="GO!" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>GO!</strong><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo26.png" alt="Bông Bạch Tuyết" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bông Bạch Tuyết</strong><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo27.png" alt="Bệnh viện Tâm Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bệnh viện Tâm Anh</strong><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo28.png" alt="IPC" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>IPC</strong></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo29.png" alt="Lotte Mart" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Lotte Mart</strong><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo30.png" alt="Abbott" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Abbott</strong><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo31.png" alt="VACS" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>VACS</strong><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo32.png" alt="BIDV" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>BIDV</strong><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo33.png" alt="Phạm Nguyên" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Phạm Nguyên</strong><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo34.png" alt="EVN" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>EVN</strong><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo35.png" alt="Siêu thị điện máy – nội thất Chợ Lớn" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Siêu thị điện máy – nội thất Chợ Lớn</strong><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="Nestlé" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nestlé</strong><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="LaVie" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>LaVie</strong><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="Bia Sài Gòn" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bia Sài Gòn</strong><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="Toyota" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Toyota</strong><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="V-Box" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>V-Box</strong><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Protrade International Tech Park</strong><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Cadivi</strong><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Vietcombank</strong><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo4.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Uniben</strong><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo5.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Suntory Pepsico</strong><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo6.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Simone</strong><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo7.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>LHC</strong><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo8.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Ajinomoto</strong><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo9.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Yokohama</strong><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo10.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Khu công nghiệp Vĩnh Lộc 2</strong><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo11.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Boxme</strong><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo12.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>VNVC</strong><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo13.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Rolex</strong><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo14.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>ON Semiconductor</strong><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo15.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nam A Bank</strong><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo16.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Mercedes-Benz</strong><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo17.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Jabil</strong><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo18.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Insee</strong><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo19.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nha khoa Lan Anh</strong><span>Phòng khám nha khoa</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo20.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nippon Express</strong><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo21.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>TOA</strong><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo22.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Cảng Cửa Lò</strong><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo23.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Gemadept</strong><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo24.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Wipro</strong><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo25.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>GO!</strong><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo26.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bông Bạch Tuyết</strong><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo27.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bệnh viện Tâm Anh</strong><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo28.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>IPC</strong></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo29.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Lotte Mart</strong><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo30.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Abbott</strong><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo31.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>VACS</strong><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo32.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>BIDV</strong><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo33.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Phạm Nguyên</strong><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo34.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>EVN</strong><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo35.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Siêu thị điện máy – nội thất Chợ Lớn</strong><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Nestlé</strong><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>LaVie</strong><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Bia Sài Gòn</strong><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>Toyota</strong><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><strong>V-Box</strong><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="Protrade International Tech Park" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Protrade International Tech Park</span><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="Cadivi" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Cadivi</span><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="Vietcombank" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Vietcombank</span><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo4.png" alt="Uniben" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Uniben</span><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo5.png" alt="Suntory Pepsico" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Suntory Pepsico</span><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo6.png" alt="Simone" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Simone</span><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo7.png" alt="LHC" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">LHC</span><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo8.png" alt="Ajinomoto" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Ajinomoto</span><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo9.png" alt="Yokohama" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Yokohama</span><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo10.png" alt="Khu công nghiệp Vĩnh Lộc 2" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Khu công nghiệp Vĩnh Lộc 2</span><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo11.png" alt="Boxme" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Boxme</span><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo12.png" alt="VNVC" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">VNVC</span><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo13.png" alt="Rolex" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Rolex</span><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo14.png" alt="ON Semiconductor" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">ON Semiconductor</span><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo15.png" alt="Nam A Bank" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nam A Bank</span><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo16.png" alt="Mercedes-Benz" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Mercedes-Benz</span><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo17.png" alt="Jabil" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Jabil</span><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo18.png" alt="Insee" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Insee</span><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo19.png" alt="Nha khoa Lan Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nha khoa Lan Anh</span><span>Phòng khám nha khoa</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo20.png" alt="Nippon Express" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nippon Express</span><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo21.png" alt="TOA" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">TOA</span><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo22.png" alt="Cảng Cửa Lò" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Cảng Cửa Lò</span><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo23.png" alt="Gemadept" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Gemadept</span><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo24.png" alt="Wipro" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Wipro</span><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo25.png" alt="GO!" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">GO!</span><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo26.png" alt="Bông Bạch Tuyết" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bông Bạch Tuyết</span><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo27.png" alt="Bệnh viện Tâm Anh" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bệnh viện Tâm Anh</span><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo28.png" alt="IPC" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">IPC</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo29.png" alt="Lotte Mart" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Lotte Mart</span><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo30.png" alt="Abbott" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Abbott</span><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo31.png" alt="VACS" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">VACS</span><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo32.png" alt="BIDV" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">BIDV</span><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo33.png" alt="Phạm Nguyên" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Phạm Nguyên</span><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo34.png" alt="EVN" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">EVN</span><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo35.png" alt="Siêu thị điện máy – nội thất Chợ Lớn" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Siêu thị điện máy – nội thất Chợ Lớn</span><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="Nestlé" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nestlé</span><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="LaVie" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">LaVie</span><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="Bia Sài Gòn" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bia Sài Gòn</span><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="Toyota" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Toyota</span><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="V-Box" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">V-Box</span><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Protrade International Tech Park</span><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Cadivi</span><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Vietcombank</span><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo4.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Uniben</span><span>Nhà sản xuất thực phẩm (mì 3 Miền, Reeva)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo5.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Suntory Pepsico</span><span>Công ty nước giải khát Suntory PepsiCo Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo6.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Simone</span><span>Nhà sản xuất túi xách thời trang Hàn Quốc</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo7.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">LHC</span><span>Công ty CP Long Hậu, chủ đầu tư KCN Long Hậu</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo8.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Ajinomoto</span><span>Tập đoàn thực phẩm, gia vị Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo9.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Yokohama</span><span>Nhà sản xuất lốp xe Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo10.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Khu công nghiệp Vĩnh Lộc 2</span><span>Khu công nghiệp tại Bến Lức (Long An cũ)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo11.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Boxme</span><span>Dịch vụ fulfillment, logistics thương mại điện tử</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo12.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">VNVC</span><span>Hệ thống trung tâm tiêm chủng</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo13.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Rolex</span><span>Thương hiệu đồng hồ Thụy Sĩ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo14.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">ON Semiconductor</span><span>Tập đoàn bán dẫn Mỹ (onsemi)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo15.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nam A Bank</span><span>Ngân hàng TMCP Nam Á</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo16.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Mercedes-Benz</span><span>Thương hiệu ô tô Đức</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo17.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Jabil</span><span>Tập đoàn sản xuất điện tử Mỹ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo18.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Insee</span><span>Nhà sản xuất xi măng INSEE</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo19.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nha khoa Lan Anh</span><span>Phòng khám nha khoa</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo20.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nippon Express</span><span>Tập đoàn logistics Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo21.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">TOA</span><span>Nhà sản xuất sơn TOA</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo22.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Cảng Cửa Lò</span><span>Cảng biển tại Nghệ An</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo23.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Gemadept</span><span>Tập đoàn khai thác cảng và logistics</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo24.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Wipro</span><span>Tập đoàn đa ngành Ấn Độ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo25.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">GO!</span><span>Chuỗi đại siêu thị GO! (Central Retail)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo26.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bông Bạch Tuyết</span><span>Nhà sản xuất bông y tế</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo27.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bệnh viện Tâm Anh</span><span>Hệ thống bệnh viện đa khoa</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo28.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">IPC</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo29.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Lotte Mart</span><span>Chuỗi đại siêu thị Hàn Quốc</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo30.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Abbott</span><span>Tập đoàn y tế, dinh dưỡng Mỹ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo31.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">VACS</span><span>Công ty con của Vietnam Airlines</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo32.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">BIDV</span><span>Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo33.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Phạm Nguyên</span><span>Nhà sản xuất bánh kẹo</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo34.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">EVN</span><span>Tập đoàn Điện lực Việt Nam</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo35.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Siêu thị điện máy – nội thất Chợ Lớn</span><span>Hệ thống siêu thị điện máy, nội thất</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nestlé</span><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">LaVie</span><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bia Sài Gòn</span><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Toyota</span><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">V-Box</span><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
 <section id="dich-vu-bao-ve" class="band svc" aria-labelledby="h2-dich-vu">
 <div class="wrap">
 <div class="sec-head">
 <h2 id="h2-dich-vu">Dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp các dịch vụ bảo vệ toàn diện, hoạt động 24/7 với phương châm “An toàn – Chuyên nghiệp – Uy tín”, cam kết đồng hành cùng khách hàng trong mọi tình huống. Các dịch vụ chính bao gồm:</p></div>
+<p>Chi nhánh cung cấp các dịch vụ bảo vệ toàn diện, hoạt động 24/7 với phương châm “An toàn – Chuyên nghiệp – Uy tín”, cam kết đồng hành cùng khách hàng trong mọi tình huống. Các dịch vụ chính bao gồm:</p></div>
 <div class="sl sl--svc" data-sl>
 <div class="sl-stage">
 <ul class="sl-track svc-grid" tabindex="0" aria-label="Dịch vụ bảo vệ — vuốt ngang để xem thêm">
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" alt="Tổ trưởng giao ban đội bảo vệ Ngày &amp; Đêm trước nhà máy Yokohama" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></h3>
-<p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" alt="Nhân viên bảo vệ dùng máy dò kim loại kiểm tra công nhân tại cổng kho bãi" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></h3>
-<p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-tai-nha-may-fabtek.webp" alt="Đội bảo vệ Ngày &amp; Đêm trước cổng nhà máy Fabtek" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></h3>
-<p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/nhan-vien-bao-ve-ho-tro-khach-mang-con-nho.webp" alt="Nhân viên bảo vệ che dù hỗ trợ khách mang con nhỏ" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></h3>
-<p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" alt="Đội bảo vệ Ngày &amp; Đêm xếp hàng trước tòa nhà văn phòng" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></h3>
-<p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/bao-ve-khu-vuc-dai-sanh-van-phong.webp" alt="Nhân viên bảo vệ bấm thang máy tại đại sảnh văn phòng" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></h3>
-<p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" alt="Nhân viên bảo vệ che dù đón khách xuống xe" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></h3>
-<p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li>
-<li class="svc-card sl-item">
-<img src="ban-sao/svc/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="" loading="lazy" decoding="async" width="800" height="500">
+<p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
+<li class="svc-card sl-item"><article class="svc-art">
+<img src="ban-sao/svc/bao-ve-su-kien-khai-truong-nam-a-bank-binh-thuan.webp" alt="Đội bảo vệ Ngày &amp; Đêm tại sự kiện khai trương Nam A Bank Bình Thuận" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
-<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></li></ul></div>
+<p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><span class="svc-more" aria-hidden="true">Xem chi tiết <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem dịch vụ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem dịch vụ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1524,16 +1541,16 @@ html body .nds .m-nav { margin:14px 0 0; }
 <div class="sec-head">
 <h2 id="h2-tai-sao-chon">Tại sao chọn dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn?</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Dưới đây là 8 lý do doanh nghiệp chọn Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn:</p></div>
-<div class="ly-tabs" id="ly-track">
-<div class="ly-item is-on"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-1" aria-expanded="true" aria-controls="lyp-1"><span class="ly-num">1</span> <span class="ly-tt">Mạng lưới triển khai dịch vụ bảo vệ rộng khắp</span></button></p><div class="ly-panel" id="lyp-1" role="region" aria-labelledby="lyt-1"><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn xây dựng mạng lưới triển khai dịch vụ tại TP.HCM và các tỉnh lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương. Phạm vi hoạt động rộng giúp công ty chủ động bố trí nhân sự, tổ chức lực lượng và điều phối nghiệp vụ bảo vệ tại nhiều khu vực, đáp ứng yêu cầu an ninh của đa dạng mục tiêu như khu công nghiệp, nhà máy, xí nghiệp, kho bãi, tòa nhà, văn phòng và khu dân cư.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-tap-hop-doi-hinh-ngoai-troi.webp" loading="lazy" decoding="async" alt="Đội bảo vệ Ngày &amp; Đêm tập hợp đội hình ngoài trời"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-2" aria-expanded="false" aria-controls="lyp-2"><span class="ly-num">2</span> <span class="ly-tt">Chính sách giá dịch vụ linh hoạt, tối ưu chi phí vận hành</span></button></p><div class="ly-panel" id="lyp-2" role="region" aria-labelledby="lyt-2" hidden><p>Công ty xây dựng các phương án cung cấp dịch vụ bảo vệ với mức chi phí từ phổ thông đến cao cấp, căn cứ vào quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ của từng khách hàng. Bên cạnh việc bố trí lực lượng, công ty đảm nhận tuyển dụng, đào tạo, trang bị đồng phục và quản lý chế độ nhân sự theo thỏa thuận. Nhờ đó, khách hàng có thể tối ưu chi phí nhân sự, giảm tải công việc quản trị và tập trung nguồn lực cho hoạt động kinh doanh cốt lõi.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" loading="lazy" decoding="async" alt="Đội nhân viên bảo vệ Ngày &amp; Đêm xếp hàng ngay ngắn trước tòa nhà văn phòng"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-3" aria-expanded="false" aria-controls="lyp-3"><span class="ly-num">3</span> <span class="ly-tt">Đội ngũ nhân viên bảo vệ được tuyển chọn và đào tạo bài bản</span></button></p><div class="ly-panel" id="lyp-3" role="region" aria-labelledby="lyt-3" hidden><p>Nhân viên bảo vệ trải qua quy trình tuyển chọn về lý lịch, sức khỏe, phẩm chất đạo đức và năng lực đáp ứng công việc. Trước khi nhận nhiệm vụ, nhân sự được huấn luyện nghiệp vụ bảo vệ, kỹ năng kiểm soát người và phương tiện ra vào, tuần tra kiểm soát, phòng ngừa rủi ro và xử lý tình huống phát sinh. Công ty cũng chú trọng bồi dưỡng định kỳ về tác phong, giao tiếp, ý thức kỷ luật và trách nhiệm nghề nghiệp, giúp lực lượng bảo vệ thực hiện đúng phương án bảo vệ và quy trình tác nghiệp tại từng mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/lop-dao-tao-nghiep-vu-bao-ve-ngay-dem.webp" loading="lazy" decoding="async" alt="Giảng viên hướng dẫn học viên trong lớp đào tạo nghiệp vụ bảo vệ Ngày &amp; Đêm"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-4" aria-expanded="false" aria-controls="lyp-4"><span class="ly-num">4</span> <span class="ly-tt">Kiểm soát chất lượng dịch vụ và ứng phó sự cố 24/7</span></button></p><div class="ly-panel" id="lyp-4" role="region" aria-labelledby="lyt-4" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn duy trì bộ phận kiểm tra chất lượng để giám sát hoạt động của nhân viên tại mục tiêu thông qua các đợt kiểm tra định kỳ và đột xuất. Song song đó, lực lượng cơ động trực 24/7 sẵn sàng hỗ trợ tăng cường nhân sự, phối hợp xử lý các tình huống khẩn cấp và sự cố an ninh. Cơ chế giám sát và hỗ trợ tại hiện trường giúp duy trì quân số, chấn chỉnh tác phong, kịp thời khắc phục thiếu sót trong quá trình tác nghiệp. Công ty cam kết phối hợp xử lý sự cố trong phạm vi trách nhiệm và thỏa thuận dịch vụ, không phát sinh chi phí hỗ trợ ngoài thỏa thuận.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-lien-lac-bo-dam.webp" loading="lazy" decoding="async" alt="Hai nhân viên bảo vệ Ngày &amp; Đêm giữ liên lạc bằng bộ đàm khi trực"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-5" aria-expanded="false" aria-controls="lyp-5"><span class="ly-num">5</span> <span class="ly-tt">Hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015</span></button></p><div class="ly-panel" id="lyp-5" role="region" aria-labelledby="lyt-5" hidden><p>Công ty áp dụng hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, được tổ chức WCERT cấp năm 2025. Hệ thống này hỗ trợ chuẩn hóa quy trình cung cấp dịch vụ, kiểm soát hoạt động nghiệp vụ, phân định trách nhiệm và theo dõi hiệu quả thực hiện từng mục tiêu. Đồng thời, việc đánh giá và cải tiến quy trình giúp nâng cao tính nhất quán trong vận hành, duy trì chất lượng phục vụ và đáp ứng tốt hơn yêu cầu của khách hàng.</p><div class="ly-pics is-doc"><img width="900" height="1239" src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" loading="lazy" decoding="async" alt="Giấy chứng nhận hệ thống quản lý chất lượng ISO 9001:2015 do WCERT cấp cho Bảo vệ Ngày &amp; Đêm"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num">6</span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></p><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num">7</span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></p><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></div>
-<div class="ly-item"><p class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></p><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></div></div>
+<p>Dưới đây là 8 lý do doanh nghiệp chọn dịch vụ của chi nhánh:</p></div>
+<ul class="ly-tabs" id="ly-track">
+<li class="ly-item is-on"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-1" aria-expanded="true" aria-controls="lyp-1"><span class="ly-num">1</span> <span class="ly-tt">Mạng lưới triển khai dịch vụ bảo vệ rộng khắp</span></button></h3><div class="ly-panel" id="lyp-1" role="region" aria-labelledby="lyt-1"><p>Chi nhánh xây dựng mạng lưới triển khai dịch vụ tại TP.HCM và các tỉnh lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương. Phạm vi hoạt động rộng giúp công ty chủ động bố trí nhân sự, tổ chức lực lượng và điều phối nghiệp vụ bảo vệ tại nhiều khu vực, đáp ứng yêu cầu an ninh của đa dạng mục tiêu như khu công nghiệp, nhà máy, xí nghiệp, kho bãi, tòa nhà, văn phòng và khu dân cư.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-tap-hop-doi-hinh-ngoai-troi.webp" loading="lazy" decoding="async" alt="Đội bảo vệ Ngày &amp; Đêm tập hợp đội hình ngoài trời"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-2" aria-expanded="false" aria-controls="lyp-2"><span class="ly-num">2</span> <span class="ly-tt">Chính sách giá dịch vụ linh hoạt, tối ưu chi phí vận hành</span></button></h3><div class="ly-panel" id="lyp-2" role="region" aria-labelledby="lyt-2" hidden><p>Công ty xây dựng các phương án cung cấp dịch vụ bảo vệ với mức chi phí từ phổ thông đến cao cấp, căn cứ vào quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ của từng khách hàng. Bên cạnh việc bố trí lực lượng, công ty đảm nhận tuyển dụng, đào tạo, trang bị đồng phục và quản lý chế độ nhân sự theo thỏa thuận. Nhờ đó, khách hàng có thể tối ưu chi phí nhân sự, giảm tải công việc quản trị và tập trung nguồn lực cho hoạt động kinh doanh cốt lõi.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/doi-bao-ve-ngay-dem-xep-hang-truoc-toa-nha-van-phong.webp" loading="lazy" decoding="async" alt="Đội nhân viên bảo vệ Ngày &amp; Đêm xếp hàng ngay ngắn trước tòa nhà văn phòng"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-3" aria-expanded="false" aria-controls="lyp-3"><span class="ly-num">3</span> <span class="ly-tt">Đội ngũ nhân viên bảo vệ được tuyển chọn và đào tạo bài bản</span></button></h3><div class="ly-panel" id="lyp-3" role="region" aria-labelledby="lyt-3" hidden><p>Nhân viên bảo vệ trải qua quy trình tuyển chọn về lý lịch, sức khỏe, phẩm chất đạo đức và năng lực đáp ứng công việc. Trước khi nhận nhiệm vụ, nhân sự được huấn luyện nghiệp vụ bảo vệ, kỹ năng kiểm soát người và phương tiện ra vào, tuần tra kiểm soát, phòng ngừa rủi ro và xử lý tình huống phát sinh. Công ty cũng chú trọng bồi dưỡng định kỳ về tác phong, giao tiếp, ý thức kỷ luật và trách nhiệm nghề nghiệp, giúp lực lượng bảo vệ thực hiện đúng phương án bảo vệ và quy trình tác nghiệp tại từng mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/lop-dao-tao-nghiep-vu-bao-ve-ngay-dem.webp" loading="lazy" decoding="async" alt="Giảng viên hướng dẫn học viên trong lớp đào tạo nghiệp vụ bảo vệ Ngày &amp; Đêm"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-4" aria-expanded="false" aria-controls="lyp-4"><span class="ly-num">4</span> <span class="ly-tt">Kiểm soát chất lượng dịch vụ và ứng phó sự cố 24/7</span></button></h3><div class="ly-panel" id="lyp-4" role="region" aria-labelledby="lyt-4" hidden><p>Chi nhánh duy trì bộ phận kiểm tra chất lượng để giám sát hoạt động của nhân viên tại mục tiêu thông qua các đợt kiểm tra định kỳ và đột xuất. Song song đó, lực lượng cơ động trực 24/7 sẵn sàng hỗ trợ tăng cường nhân sự, phối hợp xử lý các tình huống khẩn cấp và sự cố an ninh. Cơ chế giám sát và hỗ trợ tại hiện trường giúp duy trì quân số, chấn chỉnh tác phong, kịp thời khắc phục thiếu sót trong quá trình tác nghiệp. Công ty cam kết phối hợp xử lý sự cố trong phạm vi trách nhiệm và thỏa thuận dịch vụ, không phát sinh chi phí hỗ trợ ngoài thỏa thuận.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-lien-lac-bo-dam.webp" loading="lazy" decoding="async" alt="Hai nhân viên bảo vệ Ngày &amp; Đêm giữ liên lạc bằng bộ đàm khi trực"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-5" aria-expanded="false" aria-controls="lyp-5"><span class="ly-num">5</span> <span class="ly-tt">Hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015</span></button></h3><div class="ly-panel" id="lyp-5" role="region" aria-labelledby="lyt-5" hidden><p>Công ty áp dụng hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, được tổ chức WCERT cấp năm 2025. Hệ thống này hỗ trợ chuẩn hóa quy trình cung cấp dịch vụ, kiểm soát hoạt động nghiệp vụ, phân định trách nhiệm và theo dõi hiệu quả thực hiện từng mục tiêu. Đồng thời, việc đánh giá và cải tiến quy trình giúp nâng cao tính nhất quán trong vận hành, duy trì chất lượng phục vụ và đáp ứng tốt hơn yêu cầu của khách hàng.</p><div class="ly-pics is-doc"><img width="900" height="1239" src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" loading="lazy" decoding="async" alt="Giấy chứng nhận hệ thống quản lý chất lượng ISO 9001:2015 do WCERT cấp cho Bảo vệ Ngày &amp; Đêm"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num">6</span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></h3><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Chi nhánh chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num">7</span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></h3><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></li>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num">8</span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></h3><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></li></ul>
 <div class="rel-nav m-nav" data-for="ly-track" role="group" aria-label="Điều hướng lý do" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div>
 <div class="hotline-cta"><button type="button" class="hotline-pill ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><span class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="hl-vach" aria-hidden="true"></span><span class="hl-label">Hot<br>line</span><span class="hl-vach" aria-hidden="true"></span><span class="hl-num">0931 638 768</span></button></div></div></section>
 <section id="quy-trinh" class="qt" aria-labelledby="h2-quy-trinh">
@@ -1541,7 +1558,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 <div class="sec-head">
 <h2 id="h2-quy-trinh">Quy trình triển khai dịch vụ bảo vệ</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn triển khai dịch vụ qua 7 bước, từ khảo sát tận nơi, báo giá theo thực tế mục tiêu đến giám sát chất lượng theo ISO 9001:2015.</p></div><ol class="tb-steps" id="qt-track">
+<p>Chi nhánh triển khai dịch vụ qua 7 bước, từ khảo sát tận nơi, báo giá theo thực tế mục tiêu đến giám sát chất lượng theo ISO 9001:2015.</p></div><ol class="tb-steps" id="qt-track">
 <li><strong>Bước 1: Nhận yêu cầu</strong>Khách hàng gửi yêu cầu qua hotline 0931 638 768, Zalo hoặc form đăng ký. Chi nhánh ghi nhận loại mục tiêu, địa điểm, khung giờ cần trực rồi hẹn lịch khảo sát.</li>
 <li><strong>Bước 2: Khảo sát mục tiêu</strong>Nhân viên chi nhánh đến tận nơi xem mặt bằng, lối ra vào, khu vực để tài sản và các điểm dễ phát sinh rủi ro. Báo giá chính thức chỉ đưa ra sau bước này.</li>
 <li><strong>Bước 3: Phương án &amp; báo giá</strong>Phương án nêu rõ số vị trí, quân số, ca trực và nhiệm vụ từng chốt. Giá tính theo quy mô mục tiêu, số lượng nhân sự, thời gian trực, yêu cầu nghiệp vụ, có mức từ phổ thông đến cao cấp.</li>
@@ -1553,27 +1570,27 @@ html body .nds .m-nav { margin:14px 0 0; }
 <section id="chung-chi" class="band cert2" aria-labelledby="h2-chung-chi">
 <div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
-<h2 id="h2-chung-chi">Chứng chỉ – Chứng nhận – Bằng khen đã đạt được</h2>
+<h2 id="h2-chung-chi">Chứng nhận và bằng khen của Bảo vệ Ngày &amp; Đêm</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ, Đoàn Thanh niên.</p></div>
+<p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ.</p></div>
 <div class="sl sl--cert2" data-sl data-autoplay="2500">
 <div class="sl-stage">
 <ul class="sl-track" tabindex="0" aria-label="Chứng chỉ, chứng nhận, bằng khen — cuộn ngang để xem thêm"><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Chứng nhận Thương hiệu Uy tín Chất lượng&quot;, [[&quot;Năm&quot;, &quot;2009&quot;], [&quot;Dành cho&quot;, &quot;Dịch vụ Bảo vệ Ngày &amp; Đêm&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng năm 2009 dành cho Dịch vụ Bảo vệ Ngày &amp; Đêm</figcaption></figure></li><li class="sl-item">
+<img width="590" height="384" src="wp-content/uploads/2026/11/chung-nhan-thuong-hieu-uy-tin-chat-luong-nam-2009.jpg" alt="Chứng nhận Thương hiệu Uy tín Chất lượng" loading="lazy" decoding="async"></div><figcaption>Chứng nhận Thương hiệu Uy tín Chất lượng 2009</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”&quot;, [[&quot;Năm&quot;, &quot;2009&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc năm 2009 “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”</figcaption></figure></li><li class="sl-item">
+<img width="527" height="367" src="wp-content/uploads/2026/11/cup-vang-thuong-hieu-xuat-sac-nam-2009-vi-su.jpg" alt="Cúp Vàng Thương hiệu Xuất sắc “Vì sự nghiệp bảo vệ quyền lợi cộng đồng”" loading="lazy" decoding="async"></div><figcaption>Cúp Vàng Thương hiệu Xuất sắc 2009</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn năm 2008</figcaption></figure></li><li class="sl-item">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-3-500x397-1.webp" alt="Khen thưởng thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn" loading="lazy" decoding="async"></div><figcaption>Khen thưởng hoạt động Công đoàn 2008</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh năm 2008</figcaption></figure></li><li class="sl-item">
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-4-500x397-1.webp" alt="Khen thưởng Chi bộ đạt tiêu chuẩn Trong sạch, Vững mạnh" loading="lazy" decoding="async"></div><figcaption>Chi bộ Trong sạch, Vững mạnh 2008</figcaption></figure></li><li class="sl-item">
 <figure class="cert-card" data-cc="[&quot;Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ&quot;, [[&quot;Năm&quot;, &quot;2008&quot;]]]" tabindex="0">
 <div class="cert-frame">
-<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ năm 2008</figcaption></figure></li></ul></div>
+<img width="500" height="397" src="wp-content/uploads/2023/06/4-4-5-500x397-1.webp" alt="Khen thưởng thành tích trong hoạt động Hội Chữ thập đỏ" loading="lazy" decoding="async"></div><figcaption>Khen thưởng hoạt động Hội Chữ thập đỏ 2008</figcaption></figure></li></ul></div>
 <div class="rel-nav">
 <button class="sl-prev" type="button" aria-label="Xem chứng nhận trước đó"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button class="sl-next" type="button" aria-label="Xem chứng nhận tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -1581,51 +1598,51 @@ html body .nds .m-nav { margin:14px 0 0; }
 <section id="du-an-da-trien-khai" aria-labelledby="h2-du-an">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="h2-du-an">Dự án đã triển khai</h2>
+<h2 id="h2-du-an">Dự án bảo vệ khu công nghiệp đã triển khai</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Một số khu công nghiệp Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn đã triển khai dịch vụ bảo vệ. Mỗi dự án có trang riêng mô tả phạm vi triển khai và yêu cầu an ninh đặc thù.</p></div>
+<p>Một số khu công nghiệp chi nhánh đã triển khai dịch vụ bảo vệ. Mỗi dự án có trang riêng mô tả phạm vi triển khai và yêu cầu an ninh đặc thù.</p></div>
 <div class="sl sl--pj" data-sl>
 <div class="sl-stage">
 <ul class="sl-track" tabindex="0" aria-label="Dự án đã triển khai — cuộn ngang để xem thêm">
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-tan-quy.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-tan-quy.jpg" alt="Dịch vụ bảo vệ khu công nghiệp Tân Quy" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-quy/">Bảo vệ KCN Tân Quy</a></h3>
 <p class="svc-desc">Bảo vệ cụm công nghiệp Tân Quy khu A, khu B, trực an ninh 24/7.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-nhi-xuan.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-nhi-xuan.jpg" alt="Dịch vụ bảo vệ khu công nghiệp Nhị Xuân" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">Bảo vệ KCN Nhị Xuân</a></h3>
 <p class="svc-desc">Kiểm soát cổng, tuần tra và giám sát nhà máy trong KCN Nhị Xuân.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-hai-son.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-hai-son.jpg" alt="Dịch vụ bảo vệ khu công nghiệp Hải Sơn" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-hai-son/">Bảo vệ KCN Hải Sơn</a></h3>
 <p class="svc-desc">Đảm bảo an ninh 24/7 cho nhà xưởng và khu vực xuất nhập hàng tại KCN Hải Sơn.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/12/dich-vu-bao-ve-kcn-vinh-loc-thumb.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/12/dich-vu-bao-ve-kcn-vinh-loc-thumb.jpg" alt="Dịch vụ bảo vệ KCN Vĩnh Lộc" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-vinh-loc/">Bảo vệ KCN Vĩnh Lộc</a></h3>
 <p class="svc-desc">Đội ngũ bảo vệ chuyên nghiệp, trực 24/7 cho doanh nghiệp trong KCN Vĩnh Lộc.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/12/dich-vu-bao-ve-kcn-duc-hoa-thumb-1.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/12/dich-vu-bao-ve-kcn-duc-hoa-thumb-1.jpg" alt="Dịch vụ bảo vệ KCN Đức Hòa" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-duc-hoa/">Bảo vệ KCN Đức Hòa</a></h3>
 <p class="svc-desc">Bảo vệ cổng chính, khu sản xuất và bãi xe cho nhà máy tại KCN Đức Hòa.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li>
 <li class="sl-item">
 <article class="svc-card">
 <div class="pj-media">
-<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-kcn-tan-thoi.jpg" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+<img src="wp-content/uploads/2024/10/dich-vu-bao-ve-kcn-tan-thoi.jpg" alt="Dịch vụ bảo vệ tại KCN Tân Thới Hiệp" loading="lazy" decoding="async" width="800" height="500"></div>
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-tan-thoi-hiep/">Bảo vệ KCN Tân Thới Hiệp</a></h3>
 <p class="svc-desc">Giữ an ninh, kiểm soát ra vào 24/7 cho nhà xưởng trong KCN Tân Thới Hiệp.</p><span class="svc-more" aria-hidden="true">Xem dự án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div></article></li></ul></div>
@@ -1638,7 +1655,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 <div class="sec-head">
 <h2 id="h2-y-kien">Ý kiến và cảm nhận khách hàng</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn tự hào khi nhận được sự tin tưởng và những phản hồi hài lòng từ các khách hàng trong quá trình hợp tác và cung cấp dịch vụ bảo vệ.</p></div>
+<p>Chi nhánh tự hào khi nhận được sự tin tưởng và những phản hồi hài lòng từ các khách hàng trong quá trình hợp tác và cung cấp dịch vụ bảo vệ.</p></div>
 <div class="tv-tabs" role="tablist" aria-label="Nguồn đánh giá"><button class="tv-tab" type="button" role="tab" id="tvt-1" aria-selected="true" aria-controls="tvp-1">Đánh giá</button><button class="tv-tab" type="button" role="tab" id="tvt-2" aria-selected="false" aria-controls="tvp-2" tabindex="-1"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</button></div>
 <div class="tv-panel" id="tvp-1" role="tabpanel" aria-labelledby="tvt-1"><ul class="tv-list">
 <li><article class="tv-card"><div class="tv-top"><span class="tv-mark" aria-hidden="true">&#8220;</span></div><blockquote class="tv-q"><p>Chúng tôi rất hài lòng về dịch vụ của Bảo vệ Ngày &amp; Đêm, các anh em đều thể hiện được tác phong chuyên nghiệp, được đào tạo qua trường lớp bài bản, giữ an ninh và an toàn, giúp chúng tôi an tâm làm việc.</p></blockquote><div class="tv-who"><img class="tv-ava" src="wp-content/uploads/2024/08/channels4_profile-150x150-1.jpg" alt="Logo VNVC" width="52" height="52" loading="lazy" decoding="async"><span><cite class="tv-name">Nguyễn Văn Giàu</cite><span class="tv-role">Giám đốc nhân sự TTTC VNVC</span></span></div></article></li>
@@ -1657,7 +1674,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 <div class="sec-head">
 <h2 id="h2-thu-vien">Thư viện hình ảnh</h2>
 <div class="accent-line" aria-hidden="true"></div>
-<p>Những hình ảnh thực tế về tác phong, sự kiện, sinh hoạt của đội ngũ nhân viên tại Công ty Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn.</p></div>
+<p>Những hình ảnh thực tế về tác phong, sự kiện, sinh hoạt của đội ngũ nhân viên Bảo vệ Ngày &amp; Đêm.</p></div>
 <div class="sl sl--gal" data-sl>
 <div class="sl-stage">
 <ul class="sl-track is-collapsed" id="gal-list" tabindex="0" aria-label="Thư viện hình ảnh">
@@ -1724,151 +1741,79 @@ html body .nds .m-nav { margin:14px 0 0; }
 <div class="bm-tip" hidden></div>
 <button class="bm-back" type="button" hidden>← Toàn quốc</button></div>
 <div class="bm-list">
-<p class="bm-list-h"><strong>Tất cả</strong> · <span>24 chi nhánh &amp; VPĐD</span></p>
+<p class="bm-list-h"><b>Tất cả</b> · <span>24 chi nhánh &amp; VPĐD</span></p>
 <ul class="br-grid" id="br-grid" data-ban-sao-br><li class="br-card" data-prov="79" data-geo="10.89,106.59"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN TÂY BẮC SÀI GÒN</p>
-<p><strong>Địa chỉ:</strong> 52/7 Nguyễn Văn Bứa, Xuân Thới Sơn, Hóc Môn, Tp.HCM</p>
-<p><strong>Giám đốc:</strong> Mr. Nghĩa</p>
-<p><strong>SĐT:</strong> 0931 638 768</p></div></li>
+<p class="br-name">CN TÂY BẮC SÀI GÒN</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Nghĩa</dd></div><div><dt>SĐT:</dt> <dd>0931 638 768</dd></div></dl></div></li>
 <li class="br-card" data-prov="01" data-geo="20.98,105.84"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN HÀ NỘI</p>
-<p><strong>Địa chỉ:</strong> Số 7/6 Kim Đồng, Phường Giáp Bát, Quận Hoàng Mai, Hà Nội</p>
-<p><strong>Giám đốc:</strong> Mr. Thanh</p>
-<p><strong>SĐT:</strong> 0908 355 441</p></div></li>
+<p class="br-name">CN HÀ NỘI</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Số 7/6 Kim Đồng, Phường Giáp Bát, Quận Hoàng Mai, Hà Nội</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Thanh</dd></div><div><dt>SĐT:</dt> <dd>0908 355 441</dd></div></dl></div></li>
 <li class="br-card" data-prov="03" data-geo="20.95,107.08"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN QUẢNG NINH</p>
-<p><strong>Địa chỉ:</strong> Phường Bạch Đằng, TP. Hạ Long, Tỉnh Quảng Ninh</p>
-<p><strong>Giám đốc:</strong> Mr. Thanh</p>
-<p><strong>SĐT:</strong> 0908 355 441</p></div></li>
+<p class="br-name">CN QUẢNG NINH</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Phường Bạch Đằng, TP. Hạ Long, Tỉnh Quảng Ninh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Thanh</dd></div><div><dt>SĐT:</dt> <dd>0908 355 441</dd></div></dl></div></li>
 <li class="br-card" data-prov="17" data-geo="18.67,105.68"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN MIỀN TRUNG</p>
-<p><strong>Địa chỉ:</strong> Số 6, Đại Lộ Lê Nin, Nghi Phú, Vinh, Nghệ An</p>
-<p><strong>Giám đốc:</strong> Mr. Trường</p>
-<p><strong>SĐT:</strong> 0909 678 385</p></div></li>
+<p class="br-name">CN MIỀN TRUNG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Số 6, Đại Lộ Lê Nin, Nghi Phú, Vinh, Nghệ An</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Trường</dd></div><div><dt>SĐT:</dt> <dd>0909 678 385</dd></div></dl></div></li>
 <li class="br-card" data-prov="20" data-geo="16.46,107.59"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN HUẾ</p>
-<p><strong>Địa chỉ:</strong> 16 N.Đ. Xuyên, TDP Hòa Tây, TT. Phú Đa, H. Phú Vang, TT. Huế</p>
-<p><strong>Giám đốc:</strong> Mr. Chiến</p>
-<p><strong>SĐT:</strong> 0903 516 829</p></div></li>
+<p class="br-name">CN HUẾ</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>16 N.Đ. Xuyên, TDP Hòa Tây, TT. Phú Đa, H. Phú Vang, TT. Huế</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Chiến</dd></div><div><dt>SĐT:</dt> <dd>0903 516 829</dd></div></dl></div></li>
 <li class="br-card" data-prov="21" data-geo="16.07,108.15"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN ĐÀ NẴNG</p>
-<p><strong>Địa chỉ:</strong> Lô 89D Hồ Tùng Mậu, Quận. Liên Chiểu, TP Đà Nẵng</p>
-<p><strong>Giám đốc:</strong> Mr. Chiến</p>
-<p><strong>SĐT:</strong> 0903 516 829</p></div></li>
+<p class="br-name">CN ĐÀ NẴNG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Lô 89D Hồ Tùng Mậu, Quận. Liên Chiểu, TP Đà Nẵng</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Chiến</dd></div><div><dt>SĐT:</dt> <dd>0903 516 829</dd></div></dl></div></li>
 <li class="br-card" data-prov="21" data-geo="16.04,108.24"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN SÔNG HÀN ĐN</p>
-<p><strong>Địa chỉ:</strong> 154 Hoàng Tăng Bí, P. An Khê ,TP. Đà Nẵng</p>
-<p><strong>Giám đốc:</strong> Ms. Yến</p>
-<p><strong>SĐT:</strong> 0902 457 899</p></div></li>
+<p class="br-name">CN SÔNG HÀN ĐN</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>154 Hoàng Tăng Bí, P. An Khê ,TP. Đà Nẵng</dd></div><div><dt>Giám đốc:</dt> <dd>Ms. Yến</dd></div><div><dt>SĐT:</dt> <dd>0902 457 899</dd></div></dl></div></li>
 <li class="br-card" data-prov="28" data-geo="10.95,106.82"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN MIỀN ĐÔNG</p>
-<p><strong>Địa chỉ:</strong> 159 Lê Lợi, KP Tân Đồng 3, P. Bình Phước, Đồng Nai, Việt Nam</p>
-<p><strong>Giám đốc:</strong> Ms. Lan Anh</p>
-<p><strong>SĐT:</strong> 0903 750 990</p></div></li>
+<p class="br-name">CN MIỀN ĐÔNG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>159 Lê Lợi, KP Tân Đồng 3, P. Bình Phước, Đồng Nai, Việt Nam</dd></div><div><dt>Giám đốc:</dt> <dd>Ms. Lan Anh</dd></div><div><dt>SĐT:</dt> <dd>0903 750 990</dd></div></dl></div></li>
 <li class="br-card" data-prov="26" data-geo="11.63,107.73"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN LÂM ĐỒNG</p>
-<p><strong>Địa chỉ:</strong> Xóm Mới, Thôn Lộc Đức 9, Xã Bảo Lâm 2, Tỉnh Lâm Đồng, Việt Nam</p>
-<p><strong>Giám đốc:</strong> Mr. Kiên</p>
-<p><strong>SĐT:</strong> 0965 784 677</p></div></li>
+<p class="br-name">CN LÂM ĐỒNG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Xóm Mới, Thôn Lộc Đức 9, Xã Bảo Lâm 2, Tỉnh Lâm Đồng, Việt Nam</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Kiên</dd></div><div><dt>SĐT:</dt> <dd>0965 784 677</dd></div></dl></div></li>
 <li class="br-card" data-prov="22" data-geo="15.25,108.75"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">VPĐD QUẢNG NGÃI</p>
-<p><strong>Địa chỉ:</strong> QL 1A, Tăng Lộc, Phú Lộc, Bình Trung, Bình Sơn, Quảng Ngãi</p>
-<p><strong>Giám đốc:</strong> Ms. Hiền</p>
-<p><strong>SĐT:</strong> 0901 336 115</p></div></li>
+<p class="br-name">VPĐD QUẢNG NGÃI</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>QL 1A, Tăng Lộc, Phú Lộc, Bình Trung, Bình Sơn, Quảng Ngãi</dd></div><div><dt>Giám đốc:</dt> <dd>Ms. Hiền</dd></div><div><dt>SĐT:</dt> <dd>0901 336 115</dd></div></dl></div></li>
 <li class="br-card" data-prov="30" data-geo="10.20,106.37"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">VPĐD BẾN TRE</p>
-<p><strong>Địa chỉ:</strong> Đ. HT Phát, Ấp Phước Thành, X. An Phước, H. C. Thành, T. Bến Tre</p>
-<p><strong>Trưởng VPĐD:</strong> Ms. Ý</p>
-<p><strong>SĐT:</strong> 0906 992 558</p></div></li>
+<p class="br-name">VPĐD BẾN TRE</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Đ. HT Phát, Ấp Phước Thành, X. An Phước, H. C. Thành, T. Bến Tre</dd></div><div><dt>Trưởng VPĐD:</dt> <dd>Ms. Ý</dd></div><div><dt>SĐT:</dt> <dd>0906 992 558</dd></div></dl></div></li>
 <li class="br-card" data-prov="32" data-geo="10.01,105.08"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">VPĐD KIÊN GIANG</p>
-<p><strong>Địa chỉ:</strong> Đường 3/2, P. An Hòa, TP. Rạch Gía, Kiên Giang</p>
-<p><strong>Giám đốc:</strong> Mr. Hiếu</p>
-<p><strong>SĐT:</strong> 0909 038 159</p></div></li>
+<p class="br-name">VPĐD KIÊN GIANG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Đường 3/2, P. An Hòa, TP. Rạch Gía, Kiên Giang</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Hiếu</dd></div><div><dt>SĐT:</dt> <dd>0909 038 159</dd></div></dl></div></li>
 <li class="br-card" data-prov="34" data-geo="9.18,105.15"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN CÀ MAU</p>
-<p><strong>Địa chỉ:</strong> Thửa đất số 474, tờ bản đồ số 5, Ấp Xẻo Gừa, Xã NTL, Tỉnh Cà Mau</p>
-<p><strong>Giám đốc:</strong> Mr. Hiếu</p>
-<p><strong>SĐT:</strong> 0909 038 159</p></div></li>
+<p class="br-name">CN CÀ MAU</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Thửa đất số 474, tờ bản đồ số 5, Ấp Xẻo Gừa, Xã NTL, Tỉnh Cà Mau</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Hiếu</dd></div><div><dt>SĐT:</dt> <dd>0909 038 159</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.80,106.66"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN TÂN BÌNH</p>
-<p><strong>Địa chỉ:</strong> 33 Nhất Chi Mai, P. 13, Q. Tân Bình, TP. HCM</p>
-<p><strong>Giám đốc:</strong> Ms. Loan</p>
-<p><strong>SĐT:</strong> 089 6879 434</p></div></li>
+<p class="br-name">CN TÂN BÌNH</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>33 Nhất Chi Mai, P. 13, Q. Tân Bình, TP. HCM</dd></div><div><dt>Giám đốc:</dt> <dd>Ms. Loan</dd></div><div><dt>SĐT:</dt> <dd>089 6879 434</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.84,106.72"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN ĐÔNG SÀI GÒN</p>
-<p><strong>Địa chỉ:</strong> 2/7/32 đường 30, Phường Hiệp Bình, Thành phố Hồ Chí Minh</p>
-<p><strong>Giám đốc:</strong> Mr. Hữu Dũng</p>
-<p><strong>SĐT:</strong> 0982 992 720</p></div></li>
+<p class="br-name">CN ĐÔNG SÀI GÒN</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>2/7/32 đường 30, Phường Hiệp Bình, Thành phố Hồ Chí Minh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Hữu Dũng</dd></div><div><dt>SĐT:</dt> <dd>0982 992 720</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.97,106.49"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN BẮC SÀI GÒN</p>
-<p><strong>Địa chỉ:</strong> 124, Tỉnh Lộ 8, Huyện Củ Chi, TP. Hồ Chí Minh</p>
-<p><strong>Giám đốc:</strong> Mr. Thắng</p>
-<p><strong>SĐT:</strong> 0903 394 707</p></div></li>
+<p class="br-name">CN BẮC SÀI GÒN</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>124, Tỉnh Lộ 8, Huyện Củ Chi, TP. Hồ Chí Minh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Thắng</dd></div><div><dt>SĐT:</dt> <dd>0903 394 707</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.79,106.63"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">VPĐD TÂN PHÚ</p>
-<p><strong>Địa chỉ:</strong> Đường Tân Sơn Nhì, Phường Tân Sơn Nhì, Quận Tân Phú</p>
-<p><strong>Giám đốc:</strong> Mr. Khoa</p>
-<p><strong>SĐT:</strong> 0766 661 357</p></div></li>
+<p class="br-name">VPĐD TÂN PHÚ</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Đường Tân Sơn Nhì, Phường Tân Sơn Nhì, Quận Tân Phú</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Khoa</dd></div><div><dt>SĐT:</dt> <dd>0766 661 357</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.87,106.65"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">VPĐD QUẬN 12</p>
-<p><strong>Địa chỉ:</strong> 252 Hiệp Thành, Quận 12, TP. Hồ Chí Minh</p>
-<p><strong>Giám đốc:</strong> Mr. Vượng</p>
-<p><strong>SĐT:</strong> 0903 367 729</p></div></li>
+<p class="br-name">VPĐD QUẬN 12</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>252 Hiệp Thành, Quận 12, TP. Hồ Chí Minh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Vượng</dd></div><div><dt>SĐT:</dt> <dd>0903 367 729</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="11.15,106.59"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN BÌNH DƯƠNG</p>
-<p><strong>Địa chỉ:</strong> Đ. TC3, LCG Ruby Land, KCN Mỹ Phước II, TX. Bến Cát, T. Bình Dương</p>
-<p><strong>Giám đốc:</strong> Mr. Trâm</p>
-<p><strong>SĐT:</strong> 0934 722 365</p></div></li>
+<p class="br-name">CN BÌNH DƯƠNG</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Đ. TC3, LCG Ruby Land, KCN Mỹ Phước II, TX. Bến Cát, T. Bình Dương</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Trâm</dd></div><div><dt>SĐT:</dt> <dd>0934 722 365</dd></div></dl></div></li>
 <li class="br-card" data-prov="28" data-geo="10.96,106.86"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN ĐỒNG NAI</p>
-<p><strong>Địa chỉ:</strong> 38 Đồng Khởi, P. Tân Hiệp, TP. Biên Hòa</p>
-<p><strong>Giám đốc:</strong> Mr. Hà</p>
-<p><strong>SĐT:</strong> 0918 258 505</p></div></li>
+<p class="br-name">CN ĐỒNG NAI</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>38 Đồng Khởi, P. Tân Hiệp, TP. Biên Hòa</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Hà</dd></div><div><dt>SĐT:</dt> <dd>0918 258 505</dd></div></dl></div></li>
 <li class="br-card" data-prov="79" data-geo="10.58,107.05"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN VŨNG TÀU</p>
-<p><strong>Địa chỉ:</strong> Khu phố Song Vĩnh, Phường Tân Phước, Thị Xã Phú Mỹ, BRVT</p>
-<p><strong>Giám đốc:</strong> Mr. Tùng</p>
-<p><strong>SĐT:</strong> 0989 692 096</p></div></li>
+<p class="br-name">CN VŨNG TÀU</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Khu phố Song Vĩnh, Phường Tân Phước, Thị Xã Phú Mỹ, BRVT</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Tùng</dd></div><div><dt>SĐT:</dt> <dd>0989 692 096</dd></div></dl></div></li>
 <li class="br-card" data-prov="27" data-geo="11.03,106.36"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN TÂY NINH</p>
-<p><strong>Địa chỉ:</strong> QL. 22, Tổ 2, KP. An Bình, P. An Tịnh, TX. Trảng Bàng, Tỉnh Tây Ninh</p>
-<p><strong>Giám đốc:</strong> Mr. Tú</p>
-<p><strong>SĐT:</strong> 0908 066 485</p></div></li>
+<p class="br-name">CN TÂY NINH</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>QL. 22, Tổ 2, KP. An Bình, P. An Tịnh, TX. Trảng Bàng, Tỉnh Tây Ninh</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Tú</dd></div><div><dt>SĐT:</dt> <dd>0908 066 485</dd></div></dl></div></li>
 <li class="br-card" data-prov="27" data-geo="10.64,106.49"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN LONG AN</p>
-<p><strong>Địa chỉ:</strong> 147 QL. 1, KP 1, TT. Bến Lức, H. Bến Lức, T. Long An</p>
-<p><strong>Giám đốc:</strong> Mr. Dũng</p>
-<p><strong>SĐT:</strong> 0965 000 255</p></div></li>
+<p class="br-name">CN LONG AN</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>147 QL. 1, KP 1, TT. Bến Lức, H. Bến Lức, T. Long An</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Dũng</dd></div><div><dt>SĐT:</dt> <dd>0965 000 255</dd></div></dl></div></li>
 <li class="br-card" data-prov="33" data-geo="10.08,105.75"><svg class="br-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.6a7 7 0 1 1 14 0c0 5.6-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
 <div class="br-body">
-<p class="br-name">CN CẦN THƠ</p>
-<p><strong>Địa chỉ:</strong> Số 06, Lạc Long Quân, KV 5, P. Bình Thủy, Quận BT, TP. Cần Thơ</p>
-<p><strong>Giám đốc:</strong> Mr. Trí</p>
-<p><strong>SĐT:</strong> 0907 334 995</p></div></li>
+<p class="br-name">CN CẦN THƠ</p><dl class="br-dl"><div><dt>Địa chỉ:</dt> <dd>Số 06, Lạc Long Quân, KV 5, P. Bình Thủy, Quận BT, TP. Cần Thơ</dd></div><div><dt>Giám đốc:</dt> <dd>Mr. Trí</dd></div><div><dt>SĐT:</dt> <dd>0907 334 995</dd></div></dl></div></li>
 </ul></div></div>
 <p class="bm-note" hidden>Rê chuột vào tỉnh/thành để xem chi nhánh bên phải, bấm để phóng to và lọc danh sách. Bản đồ 34 tỉnh/thành sau sáp nhập 2025.</p></div></div></section>
 <section id="bao-chi" class="press" aria-labelledby="h2-bao-chi">
@@ -1913,13 +1858,13 @@ html body .nds .m-nav { margin:14px 0 0; }
 <h2 id="h2-faq">Câu hỏi thường gặp về dịch vụ bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
 <div class="accent-line" aria-hidden="true"></div></div>
 <div class="faq-list">
-<details class="faq-item" name="faq" open><summary><h3>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp những dịch vụ bảo vệ nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh cung cấp dịch vụ bảo vệ khu công nghiệp, kho xưởng, nhà máy xí nghiệp, chung cư, tòa nhà, văn phòng công ty, bãi giữ xe và bảo vệ ngày Tết cho doanh nghiệp tại TP.HCM và các tỉnh lân cận.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Quy trình thuê dịch vụ bảo vệ gồm những bước nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Quy trình gồm 7 bước: nhận yêu cầu, khảo sát mục tiêu tận nơi, lập phương án và báo giá, ký hợp đồng, tổ chức thực hiện, triển khai, giám sát và bảo hành. Báo giá được đưa ra sau khi khảo sát thực tế tại mục tiêu.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Chi phí thuê bảo vệ phụ thuộc vào những yếu tố nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Xem <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a> để tham khảo trước khi khảo sát.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Nhân viên bảo vệ được tuyển chọn và đào tạo như thế nào?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Nhân viên được kiểm tra lý lịch, sức khỏe, phẩm chất đạo đức và năng lực trước khi tuyển. Trước khi nhận mục tiêu, nhân sự được huấn luyện kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro, xử lý tình huống, sau đó được bồi dưỡng định kỳ về tác phong, kỷ luật và trách nhiệm nghề nghiệp.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Nếu nhân viên chưa đạt yêu cầu hoặc xảy ra sự cố thì xử lý ra sao?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Khách hàng được thay người khi nhân viên chưa đạt yêu cầu. Bộ phận kiểm tra chất lượng giám sát định kỳ và đột xuất, lực lượng cơ động trực 24/7 hỗ trợ tăng cường nhân sự và phối hợp xử lý sự cố, không phát sinh chi phí ngoài thỏa thuận.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp không?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Có. Công ty có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ, áp dụng cho sự kiện thuộc phạm vi bảo hiểm theo điều khoản tương ứng. Hệ thống quản lý chất lượng áp dụng tiêu chuẩn ISO 9001:2015 do WCERT cấp năm 2025.</p></div></details>
-<details class="faq-item" name="faq"><summary><h3>Văn phòng chi nhánh Tây Bắc Sài Gòn ở đâu?</h3><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-a"><p>Chi nhánh đặt tại 52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh, hotline <a href="tel:0931638768">0931 638 768</a>. Ngoài chi nhánh này, hệ thống Bảo vệ Ngày &amp; Đêm có hơn 20 chi nhánh và đơn vị thành viên.</p></div></details>
+<div class="faq-item is-open"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span>Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn cung cấp những dịch vụ bảo vệ nào?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Chi nhánh cung cấp dịch vụ bảo vệ khu công nghiệp, kho xưởng, nhà máy xí nghiệp, chung cư, tòa nhà, văn phòng công ty, bãi giữ xe và bảo vệ ngày Tết cho doanh nghiệp tại TP.HCM và các tỉnh lân cận.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Quy trình thuê dịch vụ bảo vệ gồm những bước nào?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden="until-found"><p>Quy trình gồm 7 bước: nhận yêu cầu, khảo sát mục tiêu tận nơi, lập phương án và báo giá, ký hợp đồng, tổ chức thực hiện, triển khai, giám sát và bảo hành. Báo giá được đưa ra sau khi khảo sát thực tế tại mục tiêu.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>Chi phí thuê bảo vệ phụ thuộc vào những yếu tố nào?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden="until-found"><p>Chi phí phụ thuộc quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ, có nhiều mức từ phổ thông đến cao cấp. Xem <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a> để tham khảo trước khi khảo sát.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Nhân viên bảo vệ được tuyển chọn và đào tạo như thế nào?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden="until-found"><p>Nhân viên được kiểm tra lý lịch, sức khỏe, phẩm chất đạo đức và năng lực trước khi tuyển. Trước khi nhận mục tiêu, nhân sự được huấn luyện kiểm soát người và phương tiện ra vào, tuần tra, phòng ngừa rủi ro, xử lý tình huống, sau đó được bồi dưỡng định kỳ về tác phong, kỷ luật và trách nhiệm nghề nghiệp.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Nếu nhân viên chưa đạt yêu cầu hoặc xảy ra sự cố thì xử lý ra sao?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden="until-found"><p>Khách hàng được thay người khi nhân viên chưa đạt yêu cầu. Bộ phận kiểm tra chất lượng giám sát định kỳ và đột xuất, lực lượng cơ động trực 24/7 hỗ trợ tăng cường nhân sự và phối hợp xử lý sự cố, không phát sinh chi phí ngoài thỏa thuận.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp không?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden="until-found"><p>Có. Công ty có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ, áp dụng cho sự kiện thuộc phạm vi bảo hiểm theo điều khoản tương ứng. Hệ thống quản lý chất lượng áp dụng tiêu chuẩn ISO 9001:2015 do WCERT cấp năm 2025.</p></div></div>
+<div class="faq-item"><h3 class="faq-q"><button class="faq-btn" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Văn phòng chi nhánh Tây Bắc Sài Gòn ở đâu?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden="until-found"><p>Chi nhánh đặt tại 52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh, hotline <a href="tel:0931638768">0931 638 768</a>. Ngoài chi nhánh này, hệ thống Bảo vệ Ngày &amp; Đêm có hơn 20 chi nhánh và đơn vị thành viên.</p></div></div>
 </div>
 </div>
 </section>
@@ -1939,7 +1884,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 					<div class="elementor-heading-title elementor-size-default">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</div>				</div>
 				</div>
 				<div class="elementor-element elementor-element-4b14fea elementor-widget__width-initial elementor-align-left elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="4b14fea" data-element_type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
+				<address class="elementor-widget-container">
 							<ul class="elementor-icon-list-items">
 							<li class="elementor-icon-list-item">
 											<span class="elementor-icon-list-icon">
@@ -1962,7 +1907,7 @@ html body .nds .m-nav { margin:14px 0 0; }
 										<span class="elementor-icon-list-text">MST: 0303023616-031</span>
 									</li>
 						</ul>
-						</div>
+						</address>
 				</div>
 				</div>
 		<div class="elementor-element elementor-element-33982a7 e-con-full e-flex e-con e-child" data-id="33982a7" data-element_type="container">
@@ -2728,11 +2673,20 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <script id="ban-sao-faq-js">
-document.querySelectorAll('#cau-hoi-thuong-gap details.faq-item').forEach(function (d, i, all) {
-  d.addEventListener('toggle', function () {
-    if (d.open) all.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('#cau-hoi-thuong-gap .faq-item'));
+  function set(it, on) {
+    it.classList.toggle('is-open', on);
+    it.querySelector('.faq-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+    var a = it.querySelector('.faq-a');
+    if (on) a.removeAttribute('hidden'); else a.setAttribute('hidden', 'until-found');
+  }
+  function open(it, on) { items.forEach(function (o) { set(o, o === it && on); }); }
+  items.forEach(function (it) {
+    it.querySelector('.faq-btn').addEventListener('click', function () { open(it, !it.classList.contains('is-open')); });
+    it.querySelector('.faq-a').addEventListener('beforematch', function () { open(it, true); });
   });
-});
+})();
 </script>
 <script id="ban-sao-loop">
 (function () {
