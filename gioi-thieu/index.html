@@ -879,6 +879,30 @@ html body .nds ul.ly-tabs { margin:0; padding:0; list-style:none; }
 html body .nds li.ly-item { margin:0; }
 html body .nds h3.ly-q { margin:0; padding:0; font:inherit; color:inherit; letter-spacing:normal; text-transform:none; }
 html body .nds .ly-num::before { content:attr(data-n); }
+body .nds .hotline-cta {margin-top:28px;text-align:center}
+body .nds .hotline-pill {position:relative;display:inline-flex;align-items:center;gap:clamp(8px,1.2vw,13px);padding:7px clamp(15px,2vw,22px);text-decoration:none;background:var(--brand-accent);color:var(--brand-on-accent);border-radius:999px;box-shadow:var(--brand-shadow-hotline);transition:background var(--brand-dur-base) var(--brand-ease),transform var(--brand-dur-base) var(--brand-ease),box-shadow var(--brand-dur-base) var(--brand-ease)}
+body .nds .hotline-pill::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:hlSong 2.6s var(--brand-ease) infinite}
+body .nds .hotline-pill::before {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 42%,var(--brand-gloss) 50%,transparent 58%);background-repeat:no-repeat;background-size:280% 100%;background-position:190% 0;transition:background-position 750ms var(--brand-ease)}
+body .nds .hotline-pill:hover,body .nds .hotline-pill:focus-visible {background:var(--brand-accent-hover);transform:translateY(-3px);box-shadow:var(--brand-shadow-hotline-hover)}
+body .nds .hotline-pill:hover::before,body .nds .hotline-pill:focus-visible::before {background-position:-90% 0}
+body .nds .hotline-pill:hover::after,body .nds .hotline-pill:focus-visible::after,body .nds .hotline-pill:hover .hl-icon svg,body .nds .hotline-pill:focus-visible .hl-icon svg {animation:none}
+body .nds .hotline-pill:active {background:var(--brand-accent-active);transform:none;transition:none}
+body .nds .hl-icon {flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--brand-cta);color:var(--brand-on-accent);padding:clamp(6px,.7vw,8px);box-shadow:0 0 0 3px var(--brand-gloss);transition:box-shadow var(--brand-dur-base) var(--brand-ease),transform var(--brand-dur-base) var(--brand-ease)}
+body .nds .hotline-pill:hover .hl-icon,body .nds .hotline-pill:focus-visible .hl-icon {box-shadow:0 0 0 7px var(--brand-gloss);transform:scale(1.06)}
+body .nds .hl-icon svg {width:clamp(20px,2.2vw,27px);height:clamp(20px,2.2vw,27px);transform-origin:50% 65%;animation:hlRung 2.6s var(--brand-ease) infinite}
+body .nds .hl-vach {flex:0 0 auto;width:2px;height:clamp(24px,2.7vw,31px);background:var(--brand-on-accent);opacity:.55;transform:skewX(-16deg)}
+body .nds .hl-label {font-family:var(--brand-heading);font-weight:800;font-size:clamp(12px,1.1vw,13px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase;text-align:left}
+body .nds .hl-num {font-family:var(--brand-heading);font-weight:800;font-size:clamp(19px,2.1vw,25px);line-height:1.1;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:479px) { body .nds .hotline-pill {gap:8px;padding-inline:16px} }
+@media (prefers-reduced-motion: reduce) { body .nds .hotline-pill::after,body .nds .hl-icon svg {animation:none !important} }
+html body .nds #tai-sao-nen-chon .hotline-cta { margin-top:28px; }
+html body .nds #tai-sao-nen-chon .hotline-pill { background:var(--brand-cta-hover); color:var(--brand-on-cta); box-shadow:0 6px 18px rgba(217,0,0,.25); }
+html body .nds #tai-sao-nen-chon .hotline-pill { padding-block:10px; }
+@media (max-width:767px) { html body .nds #tai-sao-nen-chon .hotline-pill { padding-block:9px; } }
+html body .nds #tai-sao-nen-chon .hotline-pill:hover, html body .nds #tai-sao-nen-chon .hotline-pill:focus-visible { background:var(--brand-cta-active); box-shadow:0 10px 24px rgba(217,0,0,.28); }
+html body .nds #tai-sao-nen-chon .hotline-pill:active { background:var(--brand-cta-active); }
+html body .nds #tai-sao-nen-chon .hotline-pill .hl-label, html body .nds #tai-sao-nen-chon .hotline-pill .hl-num { color:var(--brand-on-cta); }
+html body .nds #tai-sao-nen-chon .hotline-pill .hl-icon { background:var(--brand-on-cta); color:var(--brand-cta-hover); }
 @media (min-width:768px) {
   html body .nds #tai-sao-nen-chon .ly-panel { align-self:start; }
   html body .nds #tai-sao-nen-chon .ly-pics { flex:none; min-height:0; aspect-ratio:3 / 2; }
@@ -940,6 +964,8 @@ html body button.ob:hover, html body button.ob:focus { background-color:transpar
 </style>
 <style id="ban-sao-branch">
 /* H2 Chi nhánh Tây Bắc Sài Gòn (branch_fix.py): bảng thông tin + bản đồ trụ sở */
+/* user 22/12 "đừng cho rớt chữ": no lone word on the last line (balanced lines; "Ngày & Đêm", "Sài Gòn" kept together) */
+html body .nds #h2-chi-nhanh { text-wrap:balance; }
 html body .nds .cn-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(20px,3vw,40px); align-items:stretch; }
 html body .nds .cn-h3 { margin:0 0 12px; color:var(--brand-text); }
 html body .nds .cn-tbl { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
@@ -1439,7 +1465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="vid-play" type="button" aria-label="Phát video: Tổng quan về Công ty Bảo vệ Ngày &amp; Đêm"></button></div><figcaption>Tổng quan về Công ty Bảo vệ Ngày &amp; Đêm</figcaption></figure></div></div></section>
 <section id="chi-nhanh-tay-bac" class="cn" aria-labelledby="h2-chi-nhanh">
 <div class="wrap">
-<div class="sec-head"><h2 id="h2-chi-nhanh">Chi nhánh Công ty Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn</h2><div class="accent-line" aria-hidden="true"></div>
+<div class="sec-head"><h2 id="h2-chi-nhanh">Chi nhánh Công ty Bảo vệ Ngày&nbsp;&amp;&nbsp;Đêm - CN Tây Bắc Sài&nbsp;Gòn</h2><div class="accent-line" aria-hidden="true"></div>
 <p>Chi nhánh Tây Bắc Sài Gòn đặt trụ sở tại 52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh, do Mr. Nghĩa làm giám đốc. Từ trụ sở này, chi nhánh triển khai và điều phối lực lượng bảo vệ cho doanh nghiệp, nhà máy và khu công nghiệp trên toàn TP.HCM và các tỉnh lân cận.</p></div>
 <div class="cn-grid">
 <div class="cn-info">
@@ -1621,7 +1647,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="chung-chi" class="cert2" aria-labelledby="h2-chung-chi">
 <div class="wrap"><div class="cc-tip" aria-hidden="true"></div>
 <div class="sec-head">
-<h2 id="h2-chung-chi">Chứng nhận và bằng khen của Bảo vệ Ngày &amp; Đêm</h2>
+<h2 id="h2-chung-chi">Chứng nhận và bằng khen</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Trong suốt hành trình phát triển, Công ty Bảo vệ Ngày &amp; Đêm đã nhận nhiều giải thưởng uy tín và xây dựng hệ thống đoàn thể vững mạnh gồm Công đoàn, Hội Chữ thập đỏ.</p></div>
 <div class="sl sl--cert2" data-sl data-autoplay="2500">
@@ -1649,7 +1675,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="tai-sao-nen-chon" class="band tsc" aria-labelledby="h2-tai-sao-nen-chon">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="h2-tai-sao-nen-chon">Tại sao nên chọn Dịch vụ bảo vệ Ngày &amp; Đêm?</h2>
+<h2 id="h2-tai-sao-nen-chon">Tại sao nên chọn Dịch vụ bảo vệ của chúng tôi?</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Bảo vệ Ngày &amp; Đêm mang đến giải pháp an ninh chuyên nghiệp với hơn 23 năm kinh nghiệm, hàng nghìn nhân viên được đào tạo bài bản và hệ thống quản lý theo tiêu chuẩn ISO 9001:2015. Khả năng triển khai toàn quốc, giám sát chặt chẽ và hỗ trợ 24/7 giúp doanh nghiệp bảo vệ con người, tài sản, giảm gánh nặng quản lý và chủ động chi phí.</p></div>
 <ul class="ly-tabs" id="ly-track">
@@ -1660,11 +1686,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-5" aria-expanded="false" aria-controls="lyp-5"><span class="ly-num" data-n="5" aria-hidden="true"></span> <span class="ly-tt">Hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015</span></button></h3><div class="ly-panel" id="lyp-5" role="region" aria-labelledby="lyt-5" hidden><p>Công ty áp dụng hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, được tổ chức WCERT cấp năm 2025. Hệ thống này hỗ trợ chuẩn hóa quy trình cung cấp dịch vụ, kiểm soát hoạt động nghiệp vụ, phân định trách nhiệm và theo dõi hiệu quả thực hiện từng mục tiêu. Đồng thời, việc đánh giá và cải tiến quy trình giúp nâng cao tính nhất quán trong vận hành, duy trì chất lượng phục vụ và đáp ứng tốt hơn yêu cầu của khách hàng.</p><div class="ly-pics is-doc"><img width="900" height="1239" src="wp-content/uploads/2026/11/chung-nhan-he-thong-quan-ly-chat-luong-iso-90012015-hd.jpg" loading="lazy" decoding="async" alt="Giấy chứng nhận hệ thống quản lý chất lượng ISO 9001:2015 do WCERT cấp cho Bảo vệ Ngày &amp; Đêm"></div></div></li>
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-6" aria-expanded="false" aria-controls="lyp-6"><span class="ly-num" data-n="6" aria-hidden="true"></span> <span class="ly-tt">Ứng dụng công nghệ và trang thiết bị hiện đại</span></button></h3><div class="ly-panel" id="lyp-6" role="region" aria-labelledby="lyt-6" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-thuc-tap-chua-chay-voi-cong-an.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đội mũ chữa cháy thực tập trải vòi dưới sự hướng dẫn của cán bộ công an"></div></div></li>
 <li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-7" aria-expanded="false" aria-controls="lyp-7"><span class="ly-num" data-n="7" aria-hidden="true"></span> <span class="ly-tt">Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</span></button></h3><div class="ly-panel" id="lyp-7" role="region" aria-labelledby="lyt-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 22 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/to-truong-giao-ban-doi-bao-ve-nha-may-yokohama.webp" loading="lazy" decoding="async" alt="Tổ trưởng giao ban với đội bảo vệ Ngày &amp; Đêm xếp hàng trước nhà máy Yokohama"></div></div></li>
-<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num" data-n="8" aria-hidden="true"></span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></h3><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></li></ul></div></section>
+<li class="ly-item"><h3 class="ly-q"><button class="ly-tab" type="button" id="lyt-8" aria-expanded="false" aria-controls="lyp-8"><span class="ly-num" data-n="8" aria-hidden="true"></span> <span class="ly-tt">Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</span></button></h3><div class="ly-panel" id="lyp-8" role="region" aria-labelledby="lyt-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p><div class="ly-pics"><img width="800" height="500" src="wp-content/uploads/2026/11/nhan-vien-bao-ve-che-du-don-khach-xuong-xe.webp" loading="lazy" decoding="async" alt="Nhân viên bảo vệ Ngày &amp; Đêm che dù đón khách xuống xe"></div></div></li></ul><div class="hotline-cta"><button type="button" class="hotline-pill ob" onclick="location.href=&#x27;tel:0931638768&#x27;"><span class="hl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="hl-vach" aria-hidden="true"></span><span class="hl-label">Hot<br>line</span><span class="hl-vach" aria-hidden="true"></span><span class="hl-num">0931 638 768</span></button></div></div></section>
 <section id="y-kien-khach-hang" class="tv" aria-labelledby="h2-y-kien">
 <div class="wrap">
 <div class="sec-head">
-<h2 id="h2-y-kien">Ý kiến và cảm nhận khách hàng</h2>
+<h2 id="h2-y-kien">Khách hàng nói gì về chúng tôi</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Chi nhánh tự hào khi nhận được sự tin tưởng và những phản hồi hài lòng từ các khách hàng trong quá trình hợp tác và cung cấp dịch vụ bảo vệ.</p></div>
 <div class="tv-tabs" role="tablist" aria-label="Nguồn đánh giá"><button class="tv-tab" type="button" role="tab" id="tvt-1" aria-selected="true" aria-controls="tvp-1">Đánh giá</button><button class="tv-tab" type="button" role="tab" id="tvt-2" aria-selected="false" aria-controls="tvp-2" tabindex="-1"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</button></div>
@@ -2605,6 +2631,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     io.observe(sec);
   });
+})();
+</script>
+<script id="ban-sao-tc-warm">
+/* Tiêu chí hoạt động: tải sẵn + giải mã 4 ảnh khi sắp cuộn tới, bấm ý nào ảnh hiện ngay */
+(function () {
+  var sec = document.getElementById('tieu-chi-hoat-dong');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    Array.prototype.forEach.call(sec.querySelectorAll('.why-media img'), function (i) {
+      i.loading = 'eager';
+      if (i.decode) i.decode().catch(function () {});
+    });
+  }, { rootMargin: '800px 0px' });
+  io.observe(sec);
 })();
 </script>
 <script id="ban-sao-loop">
