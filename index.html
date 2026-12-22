@@ -1005,31 +1005,30 @@ html body .nds .bn-ex { margin:0; font-size:15px; line-height:1.6; color:var(--b
 <style id="ban-sao-press">
 html body .nds .press-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none; }
 html body .nds .press-list > li { margin:0; min-width:0; }
-html body .nds .press-card { position:relative; display:flex; flex-direction:column; height:100%; padding:20px 22px 18px; border:1px solid var(--brand-border);
-  border-radius:16px; background:var(--brand-bg); box-shadow:0 2px 10px rgba(3,34,75,.05); transition:box-shadow .25s ease-out, transform .25s ease-out, border-color .25s ease-out; }
-html body .nds .press-card:hover { border-color:var(--brand-accent-line); box-shadow:0 10px 26px rgba(3,34,75,.12); transform:translateY(-3px); }
+html body .nds .press-card { position:relative; display:flex; flex-direction:column; align-items:center; height:100%; padding:0 24px 22px; border:1px solid var(--brand-border);
+  border-radius:24px; background:var(--brand-bg); box-shadow:0 6px 22px rgba(3,34,75,.06); text-align:center;
+  transition:box-shadow .25s ease-out, transform .25s ease-out, border-color .25s ease-out; }
+html body .nds .press-card:hover { border-color:var(--brand-accent-line); box-shadow:0 12px 28px rgba(3,34,75,.12); transform:translateY(-3px); }
 html body .nds .press-card:focus-within { outline:2px solid var(--brand-accent); outline-offset:2px; }
-html body .nds .press-logo { display:block; width:auto; height:34px; max-width:100%; margin:0 0 14px; object-fit:contain; object-position:left center; }
-html body .nds .press-title { margin:0 0 6px !important; font:700 18px/1.4 var(--brand-heading) !important; }
+html body .nds .press-logo-box { display:flex; align-items:center; justify-content:center; align-self:stretch; height:112px; margin:0 0 18px; border-bottom:1px solid var(--brand-border); }
+html body .nds .press-logo { display:block; width:auto; height:48px; max-width:80%; object-fit:contain; }
+html body .nds .press-title { margin:0 0 12px !important; font-family:var(--brand-heading) !important; font-weight:700 !important; line-height:1.4 !important; }
 html body .nds .press-title a { color:var(--brand-text); text-decoration:none; }
 html body .nds .press-title a::after { content:""; position:absolute; inset:0; border-radius:inherit; }
 html body .nds .press-title a:focus-visible { outline:none; }
-html body .nds .press-card time { display:block; margin:0 0 10px; font-size:14px; font-weight:700; color:var(--brand-accent); }
-html body .nds .press-card blockquote { margin:0 0 14px; padding:0 0 0 12px; border-left:3px solid var(--brand-accent-line); }
-html body .nds .press-card blockquote p { margin:0; font-size:15px !important; line-height:1.6 !important; color:var(--brand-muted); font-style:italic; }
-html body .nds .press-more { margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:15px; color:var(--brand-accent-hover); }
-html body .nds .press-more svg { width:16px; height:16px; transition:transform .2s ease-out; }
-html body .nds .press-card:hover .press-more svg { transform:translateX(3px); }
+html body .nds .press-card:hover .press-title a { color:var(--brand-accent-hover); }
+html body .nds .press-card time { margin-top:auto; font-size:14px; color:var(--brand-muted); }
 @media (max-width:1024px) { html body .nds .press-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:767px) {
   html body .nds .press-list { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; padding:4px 2px 8px; }
   html body .nds .press-list::-webkit-scrollbar { display:none; }
   html body .nds .press-list > li { flex:0 0 85%; scroll-snap-align:start; }
-  html body .nds .press-card { padding:16px 16px 14px; }
+  html body .nds .press-card { padding:0 16px 16px; border-radius:20px; }
+  html body .nds .press-logo-box { height:92px; margin-bottom:14px; }
+  html body .nds .press-logo { height:40px; }
   html body .nds .press-card:hover { transform:none; }
-  html body .nds .press-card blockquote p { font-size:14px !important; line-height:1.55 !important; }
 }
-@media (prefers-reduced-motion: reduce) { html body .nds .press-card, html body .nds .press-more svg { transition:none; } html body .nds .press-card:hover { transform:none; } }
+@media (prefers-reduced-motion: reduce) { html body .nds .press-card { transition:none; } html body .nds .press-card:hover { transform:none; } }
 </style>
 <style id="ban-sao-polish">
 html body .nds section#dich-vu-bao-ve, html body .nds section#quy-trinh, html body .nds section#tai-sao-chon, html body .nds section#chung-chi, html body .nds section#du-an-da-trien-khai, html body .nds section#y-kien-khach-hang, html body .nds section#thu-vien-hinh-anh, html body .nds section#he-thong-chi-nhanh, html body .nds section#bao-chi, html body .nds section#nghiep-vu-bao-ve, html body .nds section#dang-ky { padding-top:32px; padding-bottom:24px; }
@@ -1823,9 +1822,9 @@ html body .elementor-element-4b14fea address { font-style:normal; }
 <div class="accent-line" aria-hidden="true"></div>
 <p>Bài viết về công ty Bảo vệ Ngày &amp; Đêm trên báo Pháp Luật TP.HCM và Sài Gòn Giải Phóng.</p></div>
 <ul class="press-list" id="press-track">
-<li><article class="press-card"><img class="press-logo" src="ban-sao/press/plo.svg" width="2027" height="609" loading="lazy" decoding="async" alt="Báo Pháp Luật TP.HCM"><h3 class="press-title"><a href="https://plo.vn/bao-ve-ngay-va-dem-10-nam-khang-dinh-thuong-hieu-post222616.html" target="_blank" rel="noopener">Bảo vệ Ngày và Đêm - 10 năm khẳng định thương hiệu</a></h3><time datetime="2013-08-13">Báo Pháp Luật TP.HCM, 13/08/2013</time><blockquote cite="https://plo.vn/bao-ve-ngay-va-dem-10-nam-khang-dinh-thuong-hieu-post222616.html"><p>“Là một trong những công ty bảo vệ chuyên nghiệp có bề dày 10 năm phát triển, đến nay vẫn gìn giữ được bản sắc thương hiệu, được khách hàng tín nhiệm cao.”</p></blockquote><span class="press-more" aria-hidden="true">Đọc bài <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></article></li>
-<li><article class="press-card"><img class="press-logo" src="ban-sao/press/sggp.png" width="538" height="140" loading="lazy" decoding="async" alt="Báo Sài Gòn Giải Phóng"><h3 class="press-title"><a href="https://www.sggp.org.vn/cong-ty-bao-ve-chuyen-nghiep-ngay-va-dem-nds-tao-lap-su-ben-vung-post13603.html" target="_blank" rel="noopener">Công ty bảo vệ chuyên nghiệp NGÀY và ĐÊM (NDS): Tạo lập sự bền vững</a></h3><time datetime="2011-01-25">Báo Sài Gòn Giải Phóng, 25/01/2011</time><blockquote cite="https://www.sggp.org.vn/cong-ty-bao-ve-chuyen-nghiep-ngay-va-dem-nds-tao-lap-su-ben-vung-post13603.html"><p>“Được các cựu chiến binh, nguyên là những sĩ quan công an, quân đội sáng lập và lãnh đạo, Công ty bảo vệ chuyên nghiệp NGÀY và ĐÊM (NDS) hiện là một trong những công ty có quy trình tuyển chọn và đào tạo vệ sĩ chuyên nghiệp.”</p></blockquote><span class="press-more" aria-hidden="true">Đọc bài <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></article></li>
-<li><article class="press-card"><img class="press-logo" src="ban-sao/press/plo.svg" width="2027" height="609" loading="lazy" decoding="async" alt="Báo Pháp Luật TP.HCM"><h3 class="press-title"><a href="https://plo.vn/ngay-va-dem-bao-ve-an-toan-muc-tieu-post173429.html" target="_blank" rel="noopener">Ngày và đêm bảo vệ an toàn mục tiêu</a></h3><time datetime="2009-11-11">Báo Pháp Luật TP.HCM, 11/11/2009</time><blockquote cite="https://plo.vn/ngay-va-dem-bao-ve-an-toan-muc-tieu-post173429.html"><p>“Công ty TNHH Dịch vụ bảo vệ Ngày và Đêm (sau đây gọi tắt là Công ty Ngày và Đêm) chính thức hoạt động từ ngày 12-8-2003.”</p></blockquote><span class="press-more" aria-hidden="true">Đọc bài <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></article></li>
+<li><article class="press-card"><div class="press-logo-box"><img class="press-logo" src="ban-sao/press/plo.svg" width="2027" height="609" loading="lazy" decoding="async" alt="Báo Pháp Luật TP.HCM"></div><h3 class="press-title"><a href="https://plo.vn/bao-ve-ngay-va-dem-10-nam-khang-dinh-thuong-hieu-post222616.html" target="_blank" rel="noopener">Bảo vệ Ngày và Đêm - 10 năm khẳng định thương hiệu</a></h3><time datetime="2013-08-13">13/08/2013</time></article></li>
+<li><article class="press-card"><div class="press-logo-box"><img class="press-logo" src="ban-sao/press/sggp.png" width="538" height="140" loading="lazy" decoding="async" alt="Báo Sài Gòn Giải Phóng"></div><h3 class="press-title"><a href="https://www.sggp.org.vn/cong-ty-bao-ve-chuyen-nghiep-ngay-va-dem-nds-tao-lap-su-ben-vung-post13603.html" target="_blank" rel="noopener">Công ty bảo vệ chuyên nghiệp NGÀY và ĐÊM (NDS): Tạo lập sự bền vững</a></h3><time datetime="2011-01-25">25/01/2011</time></article></li>
+<li><article class="press-card"><div class="press-logo-box"><img class="press-logo" src="ban-sao/press/plo.svg" width="2027" height="609" loading="lazy" decoding="async" alt="Báo Pháp Luật TP.HCM"></div><h3 class="press-title"><a href="https://plo.vn/ngay-va-dem-bao-ve-an-toan-muc-tieu-post173429.html" target="_blank" rel="noopener">Ngày và đêm bảo vệ an toàn mục tiêu</a></h3><time datetime="2009-11-11">11/11/2009</time></article></li>
 </ul>
 <div class="rel-nav m-nav" data-for="press-track" role="group" aria-label="Điều hướng bài báo" hidden><button class="m-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="m-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div>
 </div>
