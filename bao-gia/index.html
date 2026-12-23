@@ -1226,10 +1226,10 @@ body .nds .bq-chips li:focus-visible { outline:2px solid var(--brand-accent); ou
 body .nds .bq-chip-lab { display:inline-flex; align-items:center; gap:5px; }
 body .nds .bq-chip-i { flex:none; color:var(--brand-accent); }
 body .nds .bq-tip { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translate(-50%,4px); width:max-content; max-width:260px;
-  padding:10px 12px; border-radius:8px; background:var(--brand-dark); color:#fff; font-size:13px; font-weight:400; line-height:1.45;
+  padding:10px 12px; border-radius:8px; background:var(--brand-accent); color:var(--brand-on-accent); font-size:13px; font-weight:400; line-height:1.45;
   text-transform:none; letter-spacing:0; text-align:left; box-shadow:0 8px 24px rgba(3,34,75,.22); pointer-events:none;
   opacity:0; visibility:hidden; transition:opacity var(--brand-dur-base) var(--brand-ease), transform var(--brand-dur-base) var(--brand-ease), visibility 0s linear var(--brand-dur-base); }
-body .nds .bq-tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-6px; border:6px solid transparent; border-top-color:var(--brand-dark); }
+body .nds .bq-tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-6px; border:6px solid transparent; border-top-color:var(--brand-accent); }
 body .nds .bq-chips li:hover .bq-tip, body .nds .bq-chips li:focus .bq-tip { opacity:1; visibility:visible; transform:translate(-50%,0); transition-delay:0s; }
 body .nds .bq-chips li.bq-tip-off .bq-tip { opacity:0; visibility:hidden; }
 body .nds .bq-chips li:first-child .bq-tip { left:0; transform:translateY(4px); }
