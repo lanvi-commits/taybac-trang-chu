@@ -1217,16 +1217,47 @@ body .nds .bq-chip-lab { font-size:13px; font-weight:600; color:var(--brand-mute
 body .nds .bq-chips strong { font-size:20px; line-height:1.25; color:var(--brand-accent-hover); font-weight:800; white-space:nowrap; }
 body .nds .bq-chip-unit { font-size:13px; color:var(--brand-muted); }
 @media (max-width:479px) { body .nds .bq-chips { gap:6px; } body .nds .bq-chips li { padding:10px 8px; } body .nds .bq-chips strong { font-size:16px; } body .nds .bq-chip-lab, body .nds .bq-chip-unit { font-size:12px; } }
+/* Tooltip từng ô: hover/focus (chạm trên mobile = focus), Esc để tắt */
+body .nds .bq-chips { margin-top:20px; }
+body .nds .bq-chips li { position:relative; cursor:help; transition:border-color var(--brand-dur-base) var(--brand-ease); }
+body .nds .bq-chips li:hover, body .nds .bq-chips li:focus-visible { border-color:var(--brand-accent); z-index:5; }
+body .nds .bq-chips li:focus { outline:none; }
+body .nds .bq-chips li:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; }
+body .nds .bq-chip-lab { display:inline-flex; align-items:center; gap:5px; }
+body .nds .bq-chip-i { flex:none; color:var(--brand-accent); }
+body .nds .bq-tip { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translate(-50%,4px); width:max-content; max-width:260px;
+  padding:10px 12px; border-radius:8px; background:var(--brand-dark); color:#fff; font-size:13px; font-weight:400; line-height:1.45;
+  text-transform:none; letter-spacing:0; text-align:left; box-shadow:0 8px 24px rgba(3,34,75,.22); pointer-events:none;
+  opacity:0; visibility:hidden; transition:opacity var(--brand-dur-base) var(--brand-ease), transform var(--brand-dur-base) var(--brand-ease), visibility 0s linear var(--brand-dur-base); }
+body .nds .bq-tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-6px; border:6px solid transparent; border-top-color:var(--brand-dark); }
+body .nds .bq-chips li:hover .bq-tip, body .nds .bq-chips li:focus .bq-tip { opacity:1; visibility:visible; transform:translate(-50%,0); transition-delay:0s; }
+body .nds .bq-chips li.bq-tip-off .bq-tip { opacity:0; visibility:hidden; }
+body .nds .bq-chips li:first-child .bq-tip { left:0; transform:translateY(4px); }
+body .nds .bq-chips li:first-child:hover .bq-tip, body .nds .bq-chips li:first-child:focus .bq-tip { transform:none; }
+body .nds .bq-chips li:first-child .bq-tip::after { left:28px; }
+body .nds .bq-chips li:last-child .bq-tip { left:auto; right:0; transform:translateY(4px); }
+body .nds .bq-chips li:last-child:hover .bq-tip, body .nds .bq-chips li:last-child:focus .bq-tip { transform:none; }
+body .nds .bq-chips li:last-child .bq-tip::after { left:auto; right:22px; }
+@media (max-width:479px) { body .nds .bq-tip { max-width:min(240px, calc(100vw - 40px)); font-size:12.5px; } }
+@media (prefers-reduced-motion:reduce) { body .nds .bq-tip { transition:none; } }
 
-/* Tìm nhanh */
-body .nds .bq-toc { background:var(--brand-bg); border-top:1px solid var(--brand-border); border-bottom:1px solid var(--brand-border); padding:12px 0; }
-body .nds .bq-toc .wrap { display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; }
-body .nds .bq-toc-lab { margin:0; font-size:15px; font-weight:700; color:var(--brand-text); }
-body .nds .bq-toc ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-body .nds .bq-toc li { margin:0; }
-body .nds .bq-toc a { display:inline-block; padding:6px 14px; border:1px solid var(--brand-accent-line); border-radius:999px; font-size:14px; font-weight:600; color:var(--brand-accent-hover); text-decoration:none; background:var(--brand-accent-soft); transition:background var(--brand-dur-base) var(--brand-ease), color var(--brand-dur-base) var(--brand-ease); }
-body .nds .bq-toc a:hover, body .nds .bq-toc a:focus-visible { background:var(--brand-accent); color:#fff; }
-@media (max-width:767px) { body .nds .bq-toc ul { flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; } body .nds .bq-toc ul::-webkit-scrollbar { display:none; } body .nds .bq-toc a { white-space:nowrap; } }
+/* Mục lục */
+body .nds .bq-toc { background:var(--brand-bg); padding:28px 0 4px; }
+body .nds .bq-toc-box { max-width:960px; margin:0 auto; border:1px solid var(--brand-border); border-left:4px solid var(--brand-accent); border-radius:12px; background:var(--brand-bg-band); padding:0; }
+body .nds .bq-toc-box summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; min-height:44px; cursor:pointer; font-size:18px; font-weight:800; color:var(--brand-dark); }
+body .nds .bq-toc-box summary::-webkit-details-marker { display:none; }
+body .nds .bq-toc-box summary:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; border-radius:10px; }
+body .nds .bq-toc-chev { flex:none; color:var(--brand-accent); transition:transform var(--brand-dur-base) var(--brand-ease); }
+body .nds .bq-toc-box:not([open]) .bq-toc-chev { transform:rotate(-90deg); }
+body .nds .bq-toc ol { margin:0; padding:0 20px 16px 20px; list-style:none; counter-reset:bqtoc; column-count:2; column-gap:32px; }
+body .nds .bq-toc li { margin:0; padding:5px 0 5px 30px; position:relative; break-inside:avoid; counter-increment:bqtoc; font-size:15px; line-height:1.45; }
+body .nds .bq-toc li::before { content:counter(bqtoc) "."; position:absolute; left:0; top:5px; width:24px; font-weight:700; color:var(--brand-accent); }
+body .nds .bq-toc a { color:var(--brand-text); text-decoration:none; }
+body .nds .bq-toc a:hover { color:var(--brand-accent); text-decoration:underline; }
+body .nds .bq-toc a:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; border-radius:2px; }
+@media (max-width:900px) { body .nds .bq-toc ol { column-count:1; } }
+@media (max-width:767px) { body .nds .bq-toc { padding-top:20px; } body .nds .bq-toc-box summary { padding:12px 16px; font-size:17px; } body .nds .bq-toc ol { padding:0 16px 12px; } }
+@media (prefers-reduced-motion:reduce) { body .nds .bq-toc-chev { transition:none; } }
 html { scroll-padding-top:90px; }
 
 /* Bảng giá */
@@ -1454,11 +1485,10 @@ body .nds .bq-btn--ghost:hover { background:var(--brand-accent); color:#fff; }
 <div class="ab-score"><p class="ab-line">Điểm <strong>4,9/5</strong> <a href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="nofollow noopener">(17 lượt đánh giá)</a></p><span class="ab-stars" role="img" aria-label="4,9 trên 5 sao">★★★★★</span></div></div>
 <h1 id="h1-page">Bảng báo giá dịch vụ bảo vệ mới nhất tại Bảo vệ Ngày&nbsp;&amp;&nbsp;Đêm - CN Tây Bắc Sài Gòn</h1>
 <p class="ab-lead">Giá thuê dịch vụ bảo vệ tại Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn từ 8.000.000 đồng/tháng cho một vị trí ca 8 giờ, 12.000.000 – 16.000.000 đồng/tháng cho ca 12 giờ và 16.000.000 – 39.000.000 đồng/tháng cho một vị trí trực 24/24. Mức cụ thể phụ thuộc loại mục tiêu, số vị trí, lịch trực và tiêu chuẩn nhân sự. Báo giá chính thức được lập sau khi khảo sát tận nơi.</p>
-<p class="ab-stats-label" id="ab-stats-label">Giá tham khảo cho 1 vị trí, cập nhật 12/2026</p>
-<ul class="bq-chips" aria-labelledby="ab-stats-label">
-<li><span class="bq-chip-lab">Ca 8 giờ</span><strong>8 – 12 triệu</strong><span class="bq-chip-unit">đồng/tháng</span></li>
-<li><span class="bq-chip-lab">Ca 12 giờ</span><strong>12 – 16 triệu</strong><span class="bq-chip-unit">đồng/tháng</span></li>
-<li><span class="bq-chip-lab">Trực 24/24</span><strong>16 – 39 triệu</strong><span class="bq-chip-unit">đồng/tháng</span></li>
+<ul class="bq-chips" aria-label="Giá tham khảo theo ca trực">
+<li tabindex="0" aria-describedby="bq-tip-1"><span class="bq-chip-lab">Ca 8 giờ<svg class="bq-chip-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg></span><strong>8 – 12 triệu</strong><span class="bq-chip-unit">đồng/tháng</span><span class="bq-tip" role="tooltip" id="bq-tip-1">1 bảo vệ trực 8 giờ/ngày, 30 ngày/tháng (240 giờ). Quy ra khoảng 33.300 – 50.000 đồng/giờ.</span></li>
+<li tabindex="0" aria-describedby="bq-tip-2"><span class="bq-chip-lab">Ca 12 giờ<svg class="bq-chip-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg></span><strong>12 – 16 triệu</strong><span class="bq-chip-unit">đồng/tháng</span><span class="bq-tip" role="tooltip" id="bq-tip-2">1 bảo vệ trực 12 giờ/ngày, 30 ngày/tháng (360 giờ). Quy ra khoảng 33.300 – 44.400 đồng/giờ.</span></li>
+<li tabindex="0" aria-describedby="bq-tip-3"><span class="bq-chip-lab">Trực 24/24<svg class="bq-chip-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg></span><strong>16 – 39 triệu</strong><span class="bq-chip-unit">đồng/tháng</span><span class="bq-tip" role="tooltip" id="bq-tip-3">1 vị trí có người trực liên tục ngày và đêm (720 giờ/tháng), bảo vệ thay ca luân phiên. Quy ra khoảng 22.200 – 54.200 đồng/giờ.</span></li>
 </ul>
 <div class="ab-cta"><a class="ab-btn ab-btn-call" href="tel:0931638768"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg><span>Gọi 0931 638 768</span></a><button class="ab-btn ab-btn-zalo" type="button" onclick="window.open('https://zalo.me/0931638768', '_blank', 'noopener')"><img src="../gioi-thieu/wp-content/themes/hello-elementor-child/ic-chat-zalo.svg" alt="" width="30" height="30"><span>Chat Zalo nhận báo giá</span></button></div>
 </div>
@@ -1467,7 +1497,7 @@ body .nds .bq-btn--ghost:hover { background:var(--brand-accent); color:#fff; }
 <figure class="ab-people"><img src="../gioi-thieu/ban-sao/nhan-vien-ho-so-nang-luc.webp" width="658" height="820" alt="Nhân viên Bảo vệ Ngày &amp; Đêm mặc đồng phục, cầm hồ sơ năng lực công ty"></figure>
 </div>
 </section>
-<nav class="bq-toc" aria-label="Tìm nhanh bảng giá"><div class="wrap"><p class="bq-toc-lab">Tìm nhanh:</p><ul><li><a href="#gia-theo-lich-truc">Theo ca trực</a></li><li><a href="#gia-theo-muc-tieu">Theo loại mục tiêu</a></li><li><a href="#gia-ngan-han">Sự kiện, Tết, yếu nhân</a></li><li><a href="#da-bao-gom">Giá đã gồm gì</a></li><li><a href="#du-toan-mau">Mẫu dự toán</a></li><li><a href="#nhan-bao-gia">Nhận báo giá</a></li></ul></div></nav>
+<nav class="bq-toc" aria-label="Mục lục"><div class="wrap"><details class="bq-toc-box" open><summary><span>Mục lục</span><svg class="bq-toc-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#gia-theo-lich-truc">Bảng giá dịch vụ bảo vệ theo ca trực của một vị trí</a></li><li><a href="#gia-theo-muc-tieu">Bảng giá dịch vụ bảo vệ theo loại mục tiêu</a></li><li><a href="#gia-ngan-han">Báo giá dịch vụ bảo vệ ngắn hạn: ngày Tết, sự kiện, yếu nhân</a></li><li><a href="#da-bao-gom">Giá dịch vụ bảo vệ đã bao gồm những gì?</a></li><li><a href="#cau-thanh-gia">Giá một vị trí bảo vệ 24/24 được tính từ những khoản nào?</a></li><li><a href="#du-toan-mau">Mẫu dự toán chi phí bảo vệ cho một nhà xưởng</a></li><li><a href="#yeu-to-anh-huong">Những yếu tố ảnh hưởng đến giá dịch vụ bảo vệ</a></li><li><a href="#nhan-bao-gia">Cách nhận báo giá dịch vụ bảo vệ chính thức</a></li><li><a href="#tai-sao-nen-chon">Tại sao nên chọn Dịch vụ bảo vệ của chúng tôi?</a></li><li><a href="#cau-hoi-thuong-gap">Câu hỏi thường gặp về giá dịch vụ bảo vệ</a></li></ol></details></div></nav>
 <section id="gia-theo-lich-truc" class="bq" aria-labelledby="h2-lich-truc">
 <div class="wrap">
 <div class="sec-head">
@@ -2437,5 +2467,10 @@ document.addEventListener('click', function (e) {
   });
 })();
 </script>
+<script id="ban-sao-bq-tip-js">(function(){var lis=document.querySelectorAll('.bq-chips li');
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lis.forEach(function(li){li.classList.add('bq-tip-off');});}});
+lis.forEach(function(li){
+li.addEventListener('blur',function(){li.classList.remove('bq-tip-off');});
+li.addEventListener('mouseleave',function(){li.classList.remove('bq-tip-off');});});})();</script>
 </body>
 </html>
