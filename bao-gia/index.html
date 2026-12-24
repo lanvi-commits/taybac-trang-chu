@@ -1283,6 +1283,12 @@ body .nds .bq-hc-more:focus-visible { outline:2px solid var(--brand-on-dark); ou
     height:236px; display:flex; justify-content:center; margin:0 auto -18px; z-index:1; }
   body .nds.nds--bao-gia .ab-people img { height:100%; width:auto; }
   body .nds .bq-hero-card { order:2; width:100%; max-width:none; margin:0; z-index:2; }
+  /* màn đầu mobile: đoạn mở → thẻ giá → nút Gọi/Zalo → ảnh nhân viên (review 24/12: ảnh 236px đẩy thẻ giá + nút Gọi khỏi màn đầu).
+     .ab-main của theme đã display:contents, .ab-cta order:2 → làm phẳng luôn .ab-side để xếp chung 1 cột */
+  body .nds.nds--bao-gia .ab-side { display:contents; }
+  body .nds.nds--bao-gia .bq-hero-card { order:1; width:auto; margin:4px var(--brand-pad-x) 0; }
+  body .nds.nds--bao-gia .ab-cta { order:2; }
+  body .nds.nds--bao-gia .ab-people { order:3; margin:8px auto 0; }
 }
 @media (prefers-reduced-motion:reduce) {
   body .nds.nds--bao-gia .ab-side:hover .ab-people img,
@@ -1455,7 +1461,7 @@ html body .nds .bq-acc-panel p { margin:0; }
 body .nds .bq-acc-n { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--brand-accent); color:var(--brand-on-accent); font-size:14px; font-weight:800; }
 body .nds .bq-dg { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; align-items:center; padding:28px; border:1px solid var(--brand-border); border-radius:18px; background:linear-gradient(160deg,#fff 0%,var(--brand-accent-pale) 160%); }
 @media (max-width:1099px) { body .nds .bq-dg { grid-template-columns:1fr; } body .nds .bq-dg-map { width:100%; max-width:720px; margin-inline:auto; } }
-body .nds .bq-dg-map { position:relative; aspect-ratio:720/560; }
+body .nds .bq-dg-map { position:relative; aspect-ratio:720/560; min-height:560px; }  /* min-height: khung hẹp vẫn đủ chỗ giữa nhãn trên và khiên (H3 20px, 24/12) */
 html body .nds .bq-dg-yes { position:absolute; left:0; top:0; margin:0; display:flex; align-items:center; gap:8px; font-size:15px !important; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--brand-accent-hover); }
 body .nds .bq-dg-lines { position:absolute; inset:0; width:100%; height:100%; color:var(--brand-accent-line); }
 body .nds .bq-dg-shield { position:absolute; left:50%; top:53.6%; width:29%; transform:translate(-50%,-50%); }
@@ -1463,7 +1469,7 @@ body .nds .bq-dg-shield svg { display:block; width:100%; height:auto; fill:var(-
 html body .nds .bq-dg-shield > p { position:absolute; inset:0 0 8%; margin:0; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--brand-on-accent); font-size:clamp(16px,1.7vw,22px) !important; font-weight:800; line-height:1.2 !important; }
 body .nds .bq-dg-node.is-open { z-index:10; }
 body .nds .bq-dg-nodes { list-style:none; margin:0; padding:0; }
-body .nds .bq-dg-node { position:absolute; left:var(--x); top:var(--y); width:190px; margin:0; transform:translate(-50%,-42px); text-align:center; }
+body .nds .bq-dg-node { position:absolute; left:var(--x); top:var(--y); width:230px; margin:0; transform:translate(-50%,-42px); text-align:center; }  /* 230px: H3 20px (24/12) không rớt chữ lẻ */
 body .nds .bq-dg-ico { display:flex; align-items:center; justify-content:center; width:84px; height:84px; margin:0 auto; border:3px solid var(--brand-accent); border-radius:50%; background:#fff; box-shadow:0 4px 14px rgba(3,34,75,.10); }
 body .nds .bq-dg-ico svg { width:40px; height:40px; fill:none; stroke:var(--brand-accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 body .nds .bq-hs { position:absolute; top:-6px; left:calc(50% + 20px); width:36px; height:36px; padding:0; border:3px solid #fff; border-radius:50%; background:var(--brand-accent); color:var(--brand-on-accent); font:800 16px/1 var(--brand-body); cursor:pointer; box-shadow:0 4px 12px rgba(3,34,75,.28); transition:transform var(--brand-dur-base) var(--brand-ease), background var(--brand-dur-base) var(--brand-ease); }
@@ -1498,7 +1504,7 @@ body .nds .bq-dg-extra li { margin:0; display:flex; gap:10px; align-items:flex-s
 body .nds .bq-dg-extra .bq-plus { color:#fff; background:var(--brand-cta); }
 @media (max-width:599px) {
   body .nds .bq-dg { padding:16px; gap:18px; }
-  body .nds .bq-dg-map { aspect-ratio:auto; }
+  body .nds .bq-dg-map { aspect-ratio:auto; min-height:0; }
   html body .nds .bq-dg-yes { position:static; margin-bottom:12px; }
   body .nds .bq-dg-lines { display:none; }
   body .nds .bq-dg-shield { position:relative; left:auto; top:auto; width:auto; transform:none; margin-bottom:14px; padding:12px; border-radius:12px; background:var(--brand-accent); }
@@ -1608,6 +1614,14 @@ html body .nds #nhan-bao-gia .m-nav { margin:14px 0 0; }
 html body .nds .bq .bq-card p, html body .nds .bq .bq-acc-panel p, html body .nds .bq .bq-step p:not(.bq-step-k),
 html body .nds .bq .bq-dg-extra li, html body .nds .bq .bq-dg-extra .bq-commit, html body .nds .bq .bq-sub-lead,
 html body .nds .bq .bq-incl li, html body .nds .bq .bq-doc-notes li { font-size:16px !important; line-height:1.7 !important; color:#252525; }
+/* ===== Thang H3 thống nhất (review visual semantic 24/12): mọi H3 thân bài 20px, mobile 18px — trước đó lẫn 16/17/18/20/26px
+   (H3 sơ đồ 16px = cỡ chữ thường, H3 phiếu dự toán 26px = cỡ H2) ===== */
+html body .nds .bq-card h3, html body .nds .bq-dg-t, html body .nds .bq-dg-extra h3, html body .nds .bq-doc-h,
+html body .nds .bq-acc-q, html body .nds .bq-step h3, html body .nds .gia-calc h3, html body .nds .bq-sub { font-size:20px !important; }
+@media (max-width:767px) {
+  html body .nds .bq-card h3, html body .nds .bq-dg-t, html body .nds .bq-dg-extra h3, html body .nds .bq-doc-h,
+  html body .nds .bq-acc-q, html body .nds .bq-step h3, html body .nds .gia-calc h3, html body .nds .bq-sub { font-size:18px !important; }
+}
 html body .nds .bq .bq-step .bq-step-x { color:var(--brand-muted); }
 html body .nds .bq table.bq-table { font-size:16px; }
 @media (max-width:767px) { html body .nds .bq table.bq-table { font-size:14px; } }
