@@ -1250,57 +1250,6 @@ body .nds .bq-chips li:last-child .bq-tip::after { left:auto; right:22px; }
 }
 @media (prefers-reduced-motion:reduce) { body .nds .bq-tip { transition:none; } }
 
-/* Hero banner: thẻ Bảng giá HTML nổi sắc nét đặt cạnh người bảo vệ (24/12/2026) */
-body .nds.nds--bao-gia .ab-hero { grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); }
-body .nds.nds--bao-gia .ab-main { padding-right:clamp(20px,2.2vw,32px); }
-body .nds.nds--bao-gia .ab-side { display:flex; align-items:center; justify-content:flex-start; padding:26px clamp(16px,2.4vw,36px) 26px 0; }
-body .nds.nds--bao-gia .ab-people { left:auto; right:clamp(-10px,.6vw,12px); bottom:0; height:86%; transform:none; pointer-events:none; }
-body .nds.nds--bao-gia .ab-side:hover .ab-people img { transform:scale(1.03); }
-body .nds.nds--bao-gia .ab-side:hover .ab-side-bg { transform:scale(1.02); }
-body .nds .bq-hero-card { position:relative; z-index:2; flex:none; width:min(276px, 50%); margin-left:0;
-  background:var(--brand-bg); border:1px solid var(--brand-accent-line); border-radius:var(--brand-radius-lg);
-  box-shadow:var(--brand-shadow-card); overflow:hidden; }
-body .nds .bq-hc-head { padding:12px 15px 11px; background:var(--brand-accent); color:var(--brand-on-accent); }
-body .nds .bq-hc-kicker { display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-on-dark-muted); line-height:1.3; }
-body .nds .bq-hc-title { margin:3px 0 2px; font-size:16px; font-weight:800; line-height:1.25; color:var(--brand-on-accent); text-transform:uppercase; letter-spacing:.01em; }
-body .nds .bq-hc-sub { margin:0; font-size:12px; line-height:1.35; color:var(--brand-on-dark-muted); }
-body .nds .bq-hc-list { list-style:none; margin:0; padding:4px 15px 0; }
-body .nds .bq-hc-list li { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0; padding:8px 0; border-bottom:1px solid var(--brand-border); }
-body .nds .bq-hc-list li:last-child { border-bottom:0; margin:0 -15px; padding:9px 15px; background:var(--brand-bg-band); }
-body .nds .bq-hc-shift { font-size:13.5px; font-weight:600; color:var(--brand-text); white-space:nowrap; }
-body .nds .bq-hc-price { font-size:15px; font-weight:800; color:var(--brand-accent-hover); font-variant-numeric:tabular-nums; white-space:nowrap; }
-body .nds .bq-hc-price small { font-size:11.5px; font-weight:500; color:var(--brand-muted); }
-body .nds .bq-hc-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 15px; background:var(--brand-navy); color:var(--brand-on-dark); font-size:12px; line-height:1.3; }
-body .nds .bq-hc-note { color:var(--brand-on-dark-muted); white-space:nowrap; }
-body .nds .bq-hc-more { display:inline-flex; align-items:center; gap:4px; color:var(--brand-on-dark); font-weight:700; text-decoration:none; white-space:nowrap; }
-body .nds .bq-hc-more:hover { text-decoration:underline; text-underline-offset:3px; }
-body .nds .bq-hc-more:focus-visible { outline:2px solid var(--brand-on-dark); outline-offset:2px; border-radius:var(--brand-radius-sm); }
-@media (max-width:1199px) and (min-width:901px) {
-  body .nds.nds--bao-gia .ab-hero { grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); }
-  body .nds .bq-hero-card { width:min(248px, 54%); }
-  body .nds .bq-hc-price small { display:none; }
-  body .nds.nds--bao-gia .ab-people { right:-18px; height:82%; }
-}
-@media (max-width:900px) {
-  body .nds.nds--bao-gia .ab-side { height:auto; min-height:296px; padding:18px var(--brand-pad-x); align-items:center; justify-content:flex-start; }
-  body .nds .bq-hero-card { width:min(320px, 54%); margin-left:0; }
-  body .nds.nds--bao-gia .ab-people { right:var(--brand-pad-x); left:auto; transform:none; height:94%; }
-}
-@media (max-width:640px) {
-  body .nds.nds--bao-gia .ab-side { flex-direction:column; align-items:stretch; justify-content:flex-end; min-height:0; padding:12px var(--brand-pad-x) 14px; overflow:visible; }
-  body .nds.nds--bao-gia .ab-side-bg { top:0; bottom:auto; height:256px; object-fit:cover; object-position:50% 25%;
-    -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 18%, #000 80%, transparent 100%);
-    mask-image:linear-gradient(180deg, transparent 0, #000 18%, #000 80%, transparent 100%); }
-  body .nds.nds--bao-gia .ab-people { position:relative; order:1; right:auto; bottom:auto; left:auto; transform:none;
-    height:236px; display:flex; justify-content:center; margin:0 auto -18px; z-index:1; }
-  body .nds.nds--bao-gia .ab-people img { height:100%; width:auto; }
-  body .nds .bq-hero-card { order:2; width:100%; max-width:none; margin:0; z-index:2; }
-}
-@media (prefers-reduced-motion:reduce) {
-  body .nds.nds--bao-gia .ab-side:hover .ab-people img,
-  body .nds.nds--bao-gia .ab-side:hover .ab-side-bg { transform:none; }
-}
-
 /* Mục lục: thanh tab ngang như trang Hóc Môn. TOC dính, menu KHÔNG dính (user 23/12): tắt fixed của plugin Sticky Header Effects */
 body .elementor-element-b696b2b.she-header-yes { position:relative !important; top:auto !important; transform:none !important; }
 body .nds .bq-toc { position:sticky; top:0; z-index:55; background:var(--brand-bg-band); border-top:1px solid var(--brand-border); border-bottom:1px solid var(--brand-border); }
@@ -1433,7 +1382,7 @@ html body .nds .bq-commit { margin:18px 0 0; padding-top:14px; border-top:1px so
 /* Callout */
 
 /* Nhận báo giá */
-body .nds .bq-acc { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; align-items:start; }
+body .nds .bq-acc { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; align-items:stretch; }
 @media (max-width:767px) { body .nds .bq-acc { grid-template-columns:1fr; } }
 body .nds .bq-acc-item { margin:0; border:1px solid var(--brand-border); border-radius:18px; background:#fff; box-shadow:0 2px 10px rgba(3,34,75,.06); overflow:hidden; transition:box-shadow var(--brand-dur-base) var(--brand-ease); }
 body .nds .bq-acc-item.is-open { box-shadow:0 6px 22px rgba(3,34,75,.10); }
@@ -1728,24 +1677,7 @@ body .nds .bq-btn--ghost:hover { background:var(--brand-accent); color:#fff; }
 </div>
 <div class="ab-side">
 <img class="ab-side-bg" src="../gioi-thieu/ban-sao/nen-tap-huan-nghiep-vu.webp" width="800" height="500" fetchpriority="high" alt="" aria-hidden="true">
-<div class="bq-hero-card" role="region" aria-label="Tóm tắt bảng giá dịch vụ bảo vệ gói Standard">
-<div class="bq-hc-head">
-<span class="bq-hc-kicker">Bảo vệ Ngày &amp; Đêm · Gói Standard</span>
-<p class="bq-hc-title">Bảng giá dịch vụ bảo vệ</p>
-<p class="bq-hc-sub">1 vị trí · Trực 7 ngày/tuần · đồng/tháng</p>
-</div>
-<ul class="bq-hc-list">
-<li><span class="bq-hc-shift">Ca 8 giờ</span><strong class="bq-hc-price">8 – 9 triệu <small>/tháng</small></strong></li>
-<li><span class="bq-hc-shift">Ca 12 giờ</span><strong class="bq-hc-price">11 – 12 triệu <small>/tháng</small></strong></li>
-<li><span class="bq-hc-shift">Ca 16 giờ</span><strong class="bq-hc-price">15 – 17 triệu <small>/tháng</small></strong></li>
-<li><span class="bq-hc-shift">Trực 24/24</span><strong class="bq-hc-price">21 – 23 triệu <small>/tháng</small></strong></li>
-</ul>
-<div class="bq-hc-foot">
-<span class="bq-hc-note">Chưa gồm VAT</span>
-<a class="bq-hc-more" href="#gia-theo-lich-truc">Xem bảng chi tiết ↓</a>
-</div>
-</div>
-<figure class="ab-people"><img src="img/nhan-vien-bao-ve-cam-bang-gia.webp" width="658" height="820" alt="Nhân viên Bảo vệ Ngày &amp; Đêm mặc đồng phục đứng cạnh bảng giá dịch vụ bảo vệ gói Standard"></figure>
+<figure class="ab-people"><img src="img/nhan-vien-bao-ve-cam-bang-gia.webp" width="658" height="820" alt="Nhân viên Bảo vệ Ngày &amp; Đêm mặc đồng phục, cầm bảng giá dịch vụ bảo vệ gói Standard"></figure>
 </div>
 </section>
 <nav class="bq-toc" aria-label="Mục lục"><div class="wrap toc-in"><button class="toc-arrow" type="button" data-dir="-1" aria-label="Cuộn mục lục sang trái"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><ol><li><a href="#gia-theo-lich-truc" data-label="Theo ca trực">Theo ca trực</a></li><li><a href="#tinh-gia" data-label="Tính giá">Tính giá</a></li><li><a href="#gia-theo-muc-tieu" data-label="Theo mục tiêu">Theo mục tiêu</a></li><li><a href="#gia-ngan-han" data-label="Ngắn hạn">Ngắn hạn</a></li><li><a href="#da-bao-gom" data-label="Đã bao gồm">Đã bao gồm</a></li><li><a href="#du-toan-mau" data-label="Dự toán mẫu">Dự toán mẫu</a></li><li><a href="#yeu-to-anh-huong" data-label="Yếu tố giá">Yếu tố giá</a></li><li><a href="#thong-tin-bao-gia" data-label="Cần chuẩn bị">Cần chuẩn bị</a></li><li><a href="#nhan-bao-gia" data-label="Quy trình">Quy trình</a></li><li><a href="#tai-sao-nen-chon" data-label="Lý do chọn">Lý do chọn</a></li><li><a href="#dang-ky" data-label="Nhận báo giá">Nhận báo giá</a></li><li><a href="#cau-hoi-thuong-gap" data-label="Hỏi đáp">Hỏi đáp</a></li></ol><button class="toc-arrow" type="button" data-dir="1" aria-label="Cuộn mục lục sang phải"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div></nav>
