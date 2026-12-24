@@ -1372,10 +1372,20 @@ html body .nds .bq-notes li { font-size:14px !important; line-height:1.6; margin
   html body .nds table.bq-table th, html body .nds table.bq-table td { padding:12px 14px; }
   html body .nds table.bq-table thead th:first-child, html body .nds table.bq-table tbody th, html body .nds table.bq-table tfoot th { position:sticky; left:0; z-index:1; }
   html body .nds table.bq-table tbody tr:nth-child(odd) > th { background:#fff; }
+  /* cột dính phải đục: màu hover accent-soft là rgba 10% → chạm vào dòng thì chữ cột cuộn lộ xuyên qua (user 24/12) */
+  html body .nds table.bq-table tbody tr:nth-child(odd):hover > th { background:linear-gradient(var(--brand-accent-soft), var(--brand-accent-soft)) #fff; }
+  html body .nds table.bq-table tbody tr:nth-child(even):hover > th { background:linear-gradient(var(--brand-accent-soft), var(--brand-accent-soft)) #F8FAFB; }
   html body .nds table.bq-table tbody th { box-shadow:1px 0 0 var(--brand-border); white-space:nowrap; }
+  html body .nds table.bq-table thead th:first-child { box-shadow:1px 0 0 rgba(255,255,255,.35); }
   html body .nds .bq-doc table.bq-table tbody th { white-space:normal; min-width:200px; }
   html body .nds table.bq-table--svc thead th:first-child, html body .nds table.bq-table--svc tbody th { width:112px; min-width:112px; max-width:112px; white-space:normal; font-size:14px; line-height:1.35; padding-right:10px; }
   body .nds .bq-table-wrap + .bq-swipe, body .nds .bq-swipe { display:block; }
+}
+/* màn cảm ứng: chạm để vuốt không để lại dòng tô xanh "dính" hover */
+@media (hover:none) {
+  html body .nds table.bq-table tbody tr:nth-child(odd):hover > * { background:transparent; }
+  html body .nds table.bq-table tbody tr:nth-child(even):hover > * { background:#F8FAFB; }
+  html body .nds table.bq-table tbody tr:nth-child(odd):hover > th { background:#fff; }
 }
 
 /* Thẻ */
