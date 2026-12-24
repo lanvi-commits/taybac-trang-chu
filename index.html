@@ -1096,13 +1096,15 @@ html body .nds .yt-play::after { content:""; position:absolute; left:27px; top:1
 html body .nds .yt-lite:hover .yt-play { transform:scale(1.08); }
 html body .nds .yt-frame { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:16px; background:#000; }
 html body .nds .info-media figcaption { margin-top:10px; font-size:14px; line-height:1.45; color:rgba(255,255,255,.9); }
-html body .nds .info-proof { grid-column:1 / -1; margin:0 -32px; padding:18px 32px; background:rgba(0,0,0,.12); border-top:1px solid rgba(255,255,255,.22); }
+html body .nds .info-proof { grid-column:1 / -1; margin:-28px -32px 28px; padding:18px 32px; background:rgba(0,0,0,.12); border-bottom:1px solid rgba(255,255,255,.22); }
 html body .nds .info-proof .tb-stats.trust-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; margin:0; padding:0; }
 html body .nds .info-proof .tb-stat { padding:0 12px; text-align:center; border-left:1px solid rgba(255,255,255,.3); }
 html body .nds .info-proof .tb-stat:first-child { border-left:0; }
 html body .nds .info-proof .tb-stat strong { color:#fff; font-size:24px; }
 html body .nds .info-proof .tb-stat small { justify-content:center; color:rgba(255,255,255,.88); font-size:14px; }
 html body .nds .info-proof .tip-btn { color:#fff; border-color:rgba(255,255,255,.6); }
+html body .nds .info-proof .tip-bubble { bottom:auto; top:calc(100% + 12px); }
+html body .nds .info-proof .tip-bubble::before { bottom:auto; top:-6px; border-right:none; border-bottom:none; border-left:1px solid var(--brand-border); border-top:1px solid var(--brand-border); border-radius:2px 0 0 0; }
 html body .nds .info-proof-label { margin:0 0 12px; text-align:center; color:rgba(255,255,255,.9); font-size:13px; font-weight:700; line-height:1.3;
   letter-spacing:.06em; text-transform:uppercase; }
 html body .nds .tb-hero .tb-cta { position:relative; z-index:1; display:flex; flex-direction:row; justify-content:center; gap:12px; margin:22px auto 0; }
@@ -1112,7 +1114,7 @@ html body .nds .tb-hero .tb-cta .tb-btn { flex:none; min-width:250px; }
   html body .nds #thong-tin-cong-ty .info-grid { padding:22px 20px 0; border-radius:20px; }
   html body .nds #thong-tin-cong-ty .info-grid { grid-template-columns:1fr; }
   html body .nds #thong-tin-cong-ty .info-media { height:auto; margin-bottom:20px; }
-  html body .nds .info-proof { margin:0 -20px; padding:16px 20px 20px; }
+  html body .nds .info-proof { margin:0 -20px; padding:16px 20px 20px; border-top:1px solid rgba(255,255,255,.22); }
   html body .nds #thong-tin-cong-ty .info-media { order:-2; }
   html body .nds #thong-tin-cong-ty .info-proof { order:-1; border-bottom:1px solid rgba(255,255,255,.22); }
   html body .nds #thong-tin-cong-ty .info-panel { padding-top:20px; }
@@ -1380,6 +1382,7 @@ html body .elementor-element-4b14fea address { font-style:normal; }
 </section>
 <section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
 <div class="wrap info-grid">
+<div class="info-proof"><p class="info-proof-label">Hệ thống Bảo vệ Ngày &amp; Đêm</p><div class="tb-stats trust-strip"><p class="tb-stat"><strong><span class="cnt" data-to="23">23</span>+ năm</strong><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="20">20</span>+</strong><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="1000">1.000</span>+</strong><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div></div>
 <div class="info-panel">
 <p id="h2-thong-tin" class="info-title">Thông tin công ty</p>
 <div class="accent-line" aria-hidden="true"></div>
@@ -1389,8 +1392,7 @@ html body .elementor-element-4b14fea address { font-style:normal; }
 <tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
 <tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
 <tr><th scope="row">MST</th><td>0303023616-031</td></tr></tbody></table></div>
-<figure class="info-media info-video"><button type="button" class="yt-lite" data-yt="DoR4fOJobP0" aria-label="Phát video: Trung tâm Giám sát An ninh 24/7 của NDS"><img src="ban-sao/yt-DoR4fOJobP0.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Trung tâm Giám sát An ninh 24/7 của NDS"><span class="yt-play" aria-hidden="true"></span></button><figcaption>Video: Trung tâm Giám sát An ninh 24/7 của NDS</figcaption></figure>
-<div class="info-proof"><p class="info-proof-label">Hệ thống Bảo vệ Ngày &amp; Đêm</p><div class="tb-stats trust-strip"><p class="tb-stat"><strong><span class="cnt" data-to="23">23</span>+ năm</strong><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="20">20</span>+</strong><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="1000">1.000</span>+</strong><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div></div></div></section>
+<figure class="info-media info-video"><button type="button" class="yt-lite" data-yt="DoR4fOJobP0" aria-label="Phát video: Trung tâm Giám sát An ninh 24/7 của NDS"><img src="ban-sao/yt-DoR4fOJobP0.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Trung tâm Giám sát An ninh 24/7 của NDS"><span class="yt-play" aria-hidden="true"></span></button><figcaption>Video: Trung tâm Giám sát An ninh 24/7 của NDS</figcaption></figure></div></section>
 <section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="t-khach-hang">
 <div class="wrap">
 <p class="cm-title" id="t-khach-hang">Khách hàng tiêu biểu</p><div class="cm"><ul class="cm-track">
