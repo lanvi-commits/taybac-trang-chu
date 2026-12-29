@@ -1247,7 +1247,8 @@ html body .nds section#bang-gia { background:var(--brand-bg) !important; padding
 html body .nds #bang-gia .sec-head { margin-bottom:12px; }
 html body .nds #bang-gia .gia-intro { max-width:860px; margin:0 auto; }
 html body .nds #bang-gia .gia-intro > p { margin:0 0 10px; font-size:15px !important; }
-html body .nds #bang-gia .gia-intro > p.g2-note { margin:0; font-size:15px !important; color:var(--brand-muted); }
+html body .nds #bang-gia .gia-intro > p:last-child { margin-bottom:0; }
+html body .nds #bang-gia .gia-col-l > p.g2-note { margin:10px 4px 0; font-size:14px !important; line-height:1.6 !important; color:var(--brand-muted); }
 html body .nds #bang-gia .gia-2col { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; margin-top:18px; }
 html body .nds #bang-gia .gia-col-l { min-width:0; }
 html body .nds #bang-gia .gia-tbl { overflow:hidden; border-radius:18px; border:1px solid var(--brand-border); background:var(--brand-bg); transition:box-shadow .25s ease-out, transform .25s ease-out; }
@@ -1341,7 +1342,7 @@ html body .nds #bang-gia p.gia-more a { color:var(--brand-accent-hover); font-we
 }
 @media (max-width:767px) {
   html body .nds section#bang-gia { padding-top:24px; padding-bottom:24px; }
-  html body .nds #bang-gia .gia-intro > p, html body .nds #bang-gia .gia-intro > p.g2-note, html body .nds #bang-gia p.gc-lead, html body .nds #bang-gia p.gia-more { font-size:14px !important; }
+  html body .nds #bang-gia .gia-intro > p, html body .nds #bang-gia .gia-col-l > p.g2-note, html body .nds #bang-gia p.gc-lead, html body .nds #bang-gia p.gia-more { font-size:14px !important; }
   html body .nds #bang-gia h3#h3-gia-calc { font-size:18px !important; text-wrap:pretty; }
   html body .nds h1#tb-h1.tb-h1 { font-size:clamp(29px, 7.4vw, 36px) !important; }
   html body .button-contact-vr, html body .mystickyelements-fixed { transition:opacity .25s ease-out, visibility 0s linear 0s; }
@@ -1725,11 +1726,11 @@ html body .nds #quy-trinh .qt-item[open] > .qt-body { animation:qtMo .3s ease-ou
 </div>
 <div class="gia-intro">
 <p>Giá thuê dịch vụ bảo vệ của Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn (gói Standard) được chia thành 2 loại: trực 24/24 có giá <strong>21 – 23 triệu đồng/vị trí/tháng</strong> (trực 7 ngày/tuần, mục tiêu 24/7 là 22 triệu đồng), trực theo ca 8 – 16 giờ/ngày có giá <strong>8 – 17 triệu đồng/vị trí/tháng</strong> (trực 7 ngày/tuần, tùy số giờ trực mỗi ngày).</p>
-<p class="g2-note">Giá chưa gồm VAT, không phát sinh chi phí khác. Mức chính xác phụ thuộc số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu, được chốt sau khi công ty khảo sát thực tế.</p>
 </div>
 <div class="gia-2col">
 <div class="gia-col-l">
 <div class="gia-tbl"><table><caption><span class="gt-tt">Bảng giá dịch vụ bảo vệ</span><span class="gt-sub">Đơn giá cho 1 vị trí trực 7 ngày/tuần, chưa gồm VAT</span><img class="gt-logo" src="wp-content/uploads/2022/09/logo-nds-slogan.png" alt="" width="200" height="58" loading="lazy" decoding="async"></caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c">Standard</th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td><span class="gt-n">8 – 9 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td><span class="gt-n">11 – 12 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td><span class="gt-n">15 – 17 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td><span class="gt-n">21 – 23 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td><span class="gt-n">22 triệu</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td><span class="gt-n">40.000 – 45.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td><span class="gt-n">55.000 – 65.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
+<p class="g2-note">Giá chưa gồm VAT, không phát sinh chi phí khác. Mức chính xác phụ thuộc số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu, được chốt sau khi công ty khảo sát thực tế.</p>
 <details class="gia-acc">
 <summary><span>Ngoài gói Standard, Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn có thêm 2 gói <strong>Premium</strong> (chất lượng cao) và <strong>Pro</strong> (chuyên nghiệp cao cấp)</span><svg class="gia-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="gia-imgs--sub">
