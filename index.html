@@ -1381,22 +1381,16 @@ html body .nds #bang-gia p.gia-more a { color:var(--brand-accent-hover); font-we
 }
 </style>
 <style id="ban-sao-svc-btn">
-html body .nds #dich-vu-bao-ve .svc-btns { display:flex; gap:10px; width:100%; max-height:0; opacity:0; overflow:hidden; margin:0;
-  transition:max-height .3s ease, opacity .3s ease, margin .3s ease; }
-html body .nds #dich-vu-bao-ve .svc-card:hover .svc-btns, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-btns { max-height:48px; opacity:1; margin-top:12px; }
+html body .nds #dich-vu-bao-ve .svc-btns { display:flex; gap:10px; width:100%; margin-top:12px; }
+html body .nds #dich-vu-bao-ve .svc-card::before { background:linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.38) 62%, rgba(0,0,0,.72) 100%); }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn { position:relative; z-index:1; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center;
-  min-height:44px; padding:6px 10px; border-radius:999px; font-size:15px; font-weight:700; line-height:1.2; white-space:nowrap;
+  min-height:38px; padding:4px 10px; border-radius:999px; font-size:15px; font-weight:700; line-height:1.2; white-space:nowrap;
   text-decoration:none; text-shadow:none; transition:background-color .2s ease, border-color .2s ease, filter .2s ease; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct { border:2px solid rgba(255,255,255,.85); background:rgba(255,255,255,.08); color:#fff; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct:hover { background:rgba(255,255,255,.2); border-color:#fff; color:#fff; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg { border:2px solid transparent; background:linear-gradient(90deg, var(--brand-accent), var(--brand-accent-active)); color:#fff; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg:hover { filter:brightness(1.12); color:#fff; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
-@media (hover:none) {
-  html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-btns { max-height:0; opacity:0; margin-top:0; }
-  html body .nds #dich-vu-bao-ve .svc-card.is-open .svc-btns { max-height:48px; opacity:1; margin-top:10px; }
-}
-@media (prefers-reduced-motion: reduce) { html body .nds #dich-vu-bao-ve .svc-btns { transition:none; } }
 html body .nds section#bang-gia { scroll-margin-top:calc(-1 * var(--nds-toc-h, 56px)); }
 </style>
 </head>
@@ -2664,7 +2658,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/form-tat-tren-ban-sao.inv
   var cards = document.querySelectorAll('#dich-vu-bao-ve .svc-card');
   Array.prototype.forEach.call(cards, function (c) {
     c.addEventListener('click', function (e) {
-      if (c.classList.contains('is-open')) return;
+      if (c.classList.contains('is-open') || e.target.closest('.svc-btn')) return;
       e.preventDefault();
       Array.prototype.forEach.call(cards, function (o) { o.classList.remove('is-open'); });
       c.classList.add('is-open');
