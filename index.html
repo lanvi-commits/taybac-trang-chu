@@ -1491,6 +1491,26 @@ html body .tb-topbar { display:none; }
   html body a.tb-topbar-i:focus-visible { outline:2px solid #fff; outline-offset:2px; border-radius:3px; }
 }
 </style>
+<style id="ban-sao-gia-tab">
+html body .nds #bang-gia .gt-head { position:relative; padding:18px 156px 14px 24px; background:var(--brand-accent); color:var(--brand-on-accent); }
+html body .nds #bang-gia .gt-head p.gt-tt { margin:0 !important; color:inherit; }
+html body .nds #bang-gia .gt-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:10px 12px; background:var(--brand-bg-band); border-bottom:1px solid var(--brand-border); }
+html body .nds #bang-gia .gt-tabs button[role="tab"] { min-height:44px; margin:0; padding:8px 10px; border:1.5px solid var(--brand-border); border-radius:999px; background:var(--brand-bg);
+  font:700 15px/1.2 var(--brand-heading); color:var(--brand-text); cursor:pointer; transition:background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out; }
+html body .nds #bang-gia .gt-tabs button[role="tab"]:hover { border-color:var(--brand-accent); color:var(--brand-accent-hover); background:var(--brand-bg); }
+html body .nds #bang-gia .gt-tabs button[aria-selected="true"], html body .nds #bang-gia .gt-tabs button[aria-selected="true"]:hover { background:var(--brand-accent); border-color:var(--brand-accent); color:var(--brand-on-accent); }
+html body .nds #bang-gia .gt-tabs button[role="tab"]:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; }
+html body .nds #bang-gia .gia-tabcard caption { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+html body .nds #bang-gia .gia-tabcard thead th { background:var(--brand-accent-hover); }
+html body .nds #bang-gia .gt-panel[hidden] { display:none; }
+html body .nds #bang-gia .gt-panel:not([hidden]) { animation:gtMo .28s ease-out; }
+@media (max-width:480px) {
+  html body .nds #bang-gia .gt-head { padding:14px 104px 12px 14px; }
+  html body .nds #bang-gia .gt-tabs { gap:5px; padding:8px; }
+  html body .nds #bang-gia .gt-tabs button[role="tab"] { padding:8px 6px; font-size:14px; }
+}
+@media (prefers-reduced-motion: reduce) { html body .nds #bang-gia .gt-panel:not([hidden]) { animation:none; } html body .nds #bang-gia .gt-tabs button[role="tab"] { transition:none; } }
+</style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
@@ -1783,16 +1803,16 @@ html body .tb-topbar { display:none; }
 </div>
 <div class="gia-intro">
 <p>Giá thuê dịch vụ bảo vệ của Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn (gói Standard) được chia thành 2 loại: trực 24/24 có giá <strong>21 – 23 triệu đồng/vị trí/tháng</strong> (trực 7 ngày/tuần, mục tiêu 24/7 là 22 triệu đồng), trực theo ca 8 – 16 giờ/ngày có giá <strong>8 – 17 triệu đồng/vị trí/tháng</strong> (trực 7 ngày/tuần, tùy số giờ trực mỗi ngày).</p>
+<p>Ngoài gói Standard, Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn có thêm 2 gói <strong>Premium</strong> (chất lượng cao) và <strong>Pro</strong> (chuyên nghiệp cao cấp).</p>
 </div>
 <div class="gia-2col">
 <div class="gia-col-l">
-<div class="gia-tbl"><table><caption><span class="gt-tt">Bảng giá dịch vụ bảo vệ</span><span class="gt-sub">Đơn giá cho 1 vị trí trực 7 ngày/tuần, chưa gồm VAT</span><img class="gt-logo" src="wp-content/uploads/2022/09/logo-nds-slogan.png" alt="" width="200" height="58" loading="lazy" decoding="async"></caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c">Standard</th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td><span class="gt-n">8 – 9 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td><span class="gt-n">11 – 12 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td><span class="gt-n">15 – 17 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td><span class="gt-n">21 – 23 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td><span class="gt-n">22 triệu</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td><span class="gt-n">40.000 – 45.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td><span class="gt-n">55.000 – 65.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
-<details class="gia-acc">
-<summary><span>Ngoài gói Standard, Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn có thêm 2 gói <strong>Premium</strong> (chất lượng cao) và <strong>Pro</strong> (chuyên nghiệp cao cấp)</span><svg class="gia-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="gia-imgs--sub">
-<div class="gia-tbl gia-tbl--pp"><table><caption><span class="gt-tt">Bảng giá gói Premium &amp; Pro</span><span class="gt-sub">Đơn giá cho 1 vị trí trực 7 ngày/tuần, chưa gồm VAT</span><img class="gt-logo" src="wp-content/uploads/2022/09/logo-nds-slogan.png" alt="" width="200" height="58" loading="lazy" decoding="async"></caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c gt-prem">Premium<span>Chất lượng cao</span></th><th scope="col" class="gt-c gt-pro">Pro<span>Chuyên nghiệp cao cấp</span></th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td class="gt-prem"><span class="gt-n">10 – 12 triệu</span></td><td class="gt-pro"><span class="gt-n">13 – 16 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td class="gt-prem"><span class="gt-n">14 – 16 triệu</span></td><td class="gt-pro"><span class="gt-n">17 – 21 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td class="gt-prem"><span class="gt-n">19 – 22 triệu</span></td><td class="gt-pro"><span class="gt-n">24 – 29 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td class="gt-prem"><span class="gt-n">26 – 30 triệu</span></td><td class="gt-pro"><span class="gt-n">34 – 42 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td class="gt-prem"><span class="gt-n">28 triệu</span></td><td class="gt-pro"><span class="gt-n">38 triệu</span></td></tr><tr><th scope="row">So với Standard</th><td class="gt-prem"><span class="gt-n">+27,27%</span></td><td class="gt-pro"><span class="gt-n">+72,73%</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td class="gt-prem"><span class="gt-n">50.000 – 60.000</span> <small>đ/giờ</small></td><td class="gt-pro"><span class="gt-n">70.000 – 90.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td class="gt-prem"><span class="gt-n">75.000 – 90.000</span> <small>đ/giờ</small></td><td class="gt-pro"><span class="gt-n">100.000 – 150.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
+<div class="gia-tbl gia-tabcard"><div class="gt-head"><p class="gt-tt">Bảng giá dịch vụ bảo vệ</p><span class="gt-sub">Đơn giá cho 1 vị trí trực 7 ngày/tuần, chưa gồm VAT</span><img class="gt-logo" src="wp-content/uploads/2022/09/logo-nds-slogan.png" alt="" width="200" height="58" loading="lazy" decoding="async"></div>
+<div class="gt-tabs" role="tablist" aria-label="Gói dịch vụ"><button type="button" role="tab" id="gt-t-standard" aria-controls="gt-p-standard" aria-selected="true" data-goi="standard">Standard</button><button type="button" role="tab" id="gt-t-premium" aria-controls="gt-p-premium" aria-selected="false" tabindex="-1" data-goi="premium">Premium</button><button type="button" role="tab" id="gt-t-pro" aria-controls="gt-p-pro" aria-selected="false" tabindex="-1" data-goi="pro">Pro</button></div>
+<div class="gt-panel" role="tabpanel" id="gt-p-standard" aria-labelledby="gt-t-standard"><table><caption>Bảng giá gói Standard</caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c">Standard</th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td><span class="gt-n">8 – 9 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td><span class="gt-n">11 – 12 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td><span class="gt-n">15 – 17 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td><span class="gt-n">21 – 23 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td><span class="gt-n">22 triệu</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td><span class="gt-n">40.000 – 45.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td><span class="gt-n">55.000 – 65.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
+<div class="gt-panel" role="tabpanel" id="gt-p-premium" aria-labelledby="gt-t-premium" hidden><table><caption>Bảng giá gói Premium (chất lượng cao)</caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c">Premium<span>Chất lượng cao</span></th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td><span class="gt-n">10 – 12 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td><span class="gt-n">14 – 16 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td><span class="gt-n">19 – 22 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td><span class="gt-n">26 – 30 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td><span class="gt-n">28 triệu</span></td></tr><tr><th scope="row">So với Standard</th><td><span class="gt-n">+27,27%</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td><span class="gt-n">50.000 – 60.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td><span class="gt-n">75.000 – 90.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
+<div class="gt-panel" role="tabpanel" id="gt-p-pro" aria-labelledby="gt-t-pro" hidden><table><caption>Bảng giá gói Pro (chuyên nghiệp cao cấp)</caption><thead><tr><th scope="col">Thời gian / đơn giá</th><th scope="col" class="gt-c">Pro<span>Chuyên nghiệp cao cấp</span></th></tr></thead><tbody><tr><th scope="row">8 giờ/ngày</th><td><span class="gt-n">13 – 16 triệu</span></td></tr><tr><th scope="row">12 giờ/ngày</th><td><span class="gt-n">17 – 21 triệu</span></td></tr><tr><th scope="row">16 giờ/ngày</th><td><span class="gt-n">24 – 29 triệu</span></td></tr><tr><th scope="row">24 giờ/ngày</th><td><span class="gt-n">34 – 42 triệu</span></td></tr><tr><th scope="row">Giá mục tiêu 24/7</th><td><span class="gt-n">38 triệu</span></td></tr><tr><th scope="row">So với Standard</th><td><span class="gt-n">+72,73%</span></td></tr><tr><th scope="row">Giờ phát sinh</th><td><span class="gt-n">70.000 – 90.000</span> <small>đ/giờ</small></td></tr><tr><th scope="row">Bảo vệ sự kiện</th><td><span class="gt-n">100.000 – 150.000</span> <small>đ/giờ</small></td></tr></tbody></table></div>
 </div>
-</details>
 <p class="g2-note">Giá chưa gồm VAT, không phát sinh chi phí khác. Mức chính xác phụ thuộc số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu, được chốt sau khi công ty khảo sát thực tế.</p>
 </div>
 <div class="gia-calc">
@@ -3115,6 +3135,39 @@ document.addEventListener('click', function (e) {
   d.querySelector('.hp-dlg-x').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   d.addEventListener('close', function () { box.replaceChildren(); });
+})();
+</script>
+<script id="ban-sao-gia-tab">
+(function () {
+  var list = document.querySelector('#bang-gia .gt-tabs'); if (!list) return;
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  var f = document.querySelector('#bang-gia .gc-form');
+  function chon(tab, dongBo) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) t.removeAttribute('tabindex'); else t.setAttribute('tabindex', '-1');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    var r = dongBo && f && f.querySelector('input[name="gc-goi"][value="' + tab.dataset.goi + '"]');
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  list.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) chon(t, true); });
+  list.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement), j;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = tabs.length - 1;
+    else return;
+    e.preventDefault(); tabs[j].focus(); chon(tabs[j], true);
+  });
+  if (f) f.addEventListener('change', function (e) {
+    if (e.target.name !== 'gc-goi') return;
+    var t = list.querySelector('[data-goi="' + e.target.value + '"]');
+    if (t && t.getAttribute('aria-selected') !== 'true') chon(t, false);
+  });
 })();
 </script>
 </body>
