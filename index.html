@@ -1381,7 +1381,7 @@ html body .nds #bang-gia p.gia-more a { color:var(--brand-accent-hover); font-we
 }
 </style>
 <style id="ban-sao-svc-btn">
-html body .nds #dich-vu-bao-ve h3.svc-title { align-self:stretch; text-align:left; font-weight:800 !important; }
+html body .nds #dich-vu-bao-ve h3.svc-title { align-self:stretch; text-align:left; font-weight:800 !important; text-transform:uppercase; }
 html body .nds #dich-vu-bao-ve .svc-btns { display:flex; gap:10px; width:100%; margin-top:12px; }
 html body .nds #dich-vu-bao-ve .svc-card::before { background:linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.38) 62%, rgba(0,0,0,.72) 100%); }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn { position:relative; z-index:1; flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center;
@@ -1393,6 +1393,11 @@ html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg { border:2px solid transp
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg:hover { filter:brightness(1.12); color:#fff; }
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
 html body .nds section#bang-gia { scroll-margin-top:calc(-1 * var(--nds-toc-h, 56px)); }
+</style>
+<style id="ban-sao-kh-logo">
+html body .nds .cm-item img.cm-sq { height:64px; max-width:none; margin:-8px 0; }
+html body .nds #khach-hang-tieu-bieu .cm-title { font-size:17px !important; }
+@media (max-width:767px) { html body .nds #khach-hang-tieu-bieu .cm-title { font-size:16px !important; } }
 </style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
@@ -1549,6 +1554,8 @@ html body .nds section#bang-gia { scroll-margin-top:calc(-1 * var(--nds-toc-h, 5
 <section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="t-khach-hang">
 <div class="wrap">
 <p class="cm-title" id="t-khach-hang">Doanh nghiệp đã sử dụng dịch vụ bảo vệ Ngày &amp; Đêm</p><div class="cm"><ul class="cm-track">
+<li><figure class="cm-item"><img class="cm-sq" width="150" height="150" src="ban-sao/logo-toyota.png" alt="Toyota" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Toyota</span><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
+<li><figure class="cm-item"><img class="cm-sq" width="150" height="150" src="ban-sao/logo-v-box.png" alt="V-Box Self Storage" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">V-Box Self Storage</span><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li>
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="Protrade International Tech Park" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Protrade International Tech Park</span><span>Khu công nghiệp quốc tế tại Bến Cát</span></figcaption></figure></li>
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="Cadivi" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Cadivi</span><span>Công ty CP Dây cáp điện Việt Nam</span></figcaption></figure></li>
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="Vietcombank" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Vietcombank</span><span>Ngân hàng TMCP Ngoại thương Việt Nam</span></figcaption></figure></li>
@@ -1587,8 +1594,8 @@ html body .nds section#bang-gia { scroll-margin-top:calc(-1 * var(--nds-toc-h, 5
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="Nestlé" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Nestlé</span><span>Tập đoàn thực phẩm, đồ uống Thụy Sĩ</span></figcaption></figure></li>
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="LaVie" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">LaVie</span><span>Thương hiệu nước khoáng</span></figcaption></figure></li>
 <li><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="Bia Sài Gòn" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Bia Sài Gòn</span><span>Tổng công ty Bia – Rượu – NGK Sài Gòn (Sabeco)</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="Toyota" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">Toyota</span><span>Thương hiệu ô tô Nhật Bản</span></figcaption></figure></li>
-<li><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="V-Box" loading="lazy" decoding="async"><figcaption class="cm-cap"><span class="cm-n">V-Box</span><span>Dịch vụ kho tự quản (self storage)</span></figcaption></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img class="cm-sq" width="150" height="150" src="ban-sao/logo-toyota.png" alt="" loading="lazy" decoding="async"></figure></li>
+<li aria-hidden="true"><figure class="cm-item"><img class="cm-sq" width="150" height="150" src="ban-sao/logo-v-box.png" alt="" loading="lazy" decoding="async"></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo1.png" alt="" loading="lazy" decoding="async"></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo2.png" alt="" loading="lazy" decoding="async"></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo3.png" alt="" loading="lazy" decoding="async"></figure></li>
@@ -1626,9 +1633,7 @@ html body .nds section#bang-gia { scroll-margin-top:calc(-1 * var(--nds-toc-h, 5
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo35.png" alt="" loading="lazy" decoding="async"></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo36.png" alt="" loading="lazy" decoding="async"></figure></li>
 <li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo37.png" alt="" loading="lazy" decoding="async"></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-toyota.png" alt="" loading="lazy" decoding="async"></figure></li>
-<li aria-hidden="true"><figure class="cm-item"><img width="150" height="150" src="ban-sao/logo-v-box.png" alt="" loading="lazy" decoding="async"></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
+<li aria-hidden="true"><figure class="cm-item"><img width="282" height="116" src="wp-content/uploads/2024/08/logo38.png" alt="" loading="lazy" decoding="async"></figure></li></ul></div><div class="cm-tip" aria-hidden="true"></div></div></section>
 <section id="dich-vu-bao-ve" class="band svc" aria-labelledby="h2-dich-vu">
 <div class="wrap">
 <div class="sec-head">
