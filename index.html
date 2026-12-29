@@ -1466,6 +1466,40 @@ html body .hp-dlg .hp-dlg-x { position:absolute; top:-48px; right:0; display:fle
 html body .hp-dlg .hp-dlg-x:hover { background:rgba(255,255,255,.28); }
 html body .hp-dlg .hp-dlg-x svg { width:20px; height:20px; }
 </style>
+<style id="ban-sao-info-strip">
+html body .nds #thong-tin-cong-ty .ti-row { grid-template-columns:1fr; gap:14px; }
+html body .nds #thong-tin-cong-ty .ti-strip { display:grid; grid-template-columns:1.25fr 1.45fr .85fr 1.75fr .9fr; gap:1px; margin:0; background:var(--brand-border);
+  border:1px solid var(--brand-border); border-radius:16px; overflow:hidden; box-shadow:0 6px 18px rgba(3,34,75,.08); }
+html body .nds #thong-tin-cong-ty .ti-i { min-width:0; padding:14px 16px; background:var(--brand-bg); }
+html body .nds #thong-tin-cong-ty .ti-strip dt { margin:0 0 4px; font-size:11px; line-height:1.3; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-muted); }
+html body .nds #thong-tin-cong-ty .ti-strip dd { margin:0; font-size:14px; line-height:1.45; color:var(--brand-text); overflow-wrap:break-word; }
+html body .nds #thong-tin-cong-ty .ti-strip dd a { font-weight:700; color:var(--brand-accent-hover); text-decoration:none; }
+html body .nds #thong-tin-cong-ty .ti-strip dd a:hover { text-decoration:underline; text-underline-offset:3px; }
+html body .nds #thong-tin-cong-ty .ti-strip dd a:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; border-radius:3px; }
+@media (min-width:768px) {
+  html body .nds #thong-tin-cong-ty .hp-card { flex-direction:row; align-items:center; gap:14px; width:100%; max-width:760px; margin:0 auto; padding:10px 14px 10px 10px; border-radius:16px; }
+  html body .nds #thong-tin-cong-ty .hp-video { flex:0 0 250px; display:flex; align-items:center; gap:10px; }
+  html body .nds #thong-tin-cong-ty .hp-video button.yt-lite { flex:none; width:128px; border-radius:10px; }
+  html body .nds #thong-tin-cong-ty .hp-video .yt-play { transform:scale(.5); }
+  html body .nds #thong-tin-cong-ty .hp-video figcaption { margin:0; font-size:13px; line-height:1.4; }
+  html body .nds #thong-tin-cong-ty .hp-stats { flex:1 1 auto; min-width:0; margin:0; padding:0 0 0 14px; border-top:0; border-left:1px solid var(--brand-border); }
+}
+@media (max-width:1099px) {
+  html body .nds #thong-tin-cong-ty .ti-strip { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  html body .nds #thong-tin-cong-ty .ti-name, html body .nds #thong-tin-cong-ty .ti-addr { grid-column:span 3; }
+  html body .nds #thong-tin-cong-ty .ti-tel, html body .nds #thong-tin-cong-ty .ti-mail, html body .nds #thong-tin-cong-ty .ti-mst { grid-column:span 2; }
+}
+@media (max-width:900px) { html body .nds #thong-tin-cong-ty .hp-card { order:0; } }
+@media (max-width:767px) {
+  html body .nds #thong-tin-cong-ty .ti-row { gap:12px; }
+  html body .nds #thong-tin-cong-ty .ti-strip { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:14px; }
+  html body .nds #thong-tin-cong-ty .ti-name, html body .nds #thong-tin-cong-ty .ti-addr, html body .nds #thong-tin-cong-ty .ti-mail { grid-column:span 2; }
+  html body .nds #thong-tin-cong-ty .ti-tel, html body .nds #thong-tin-cong-ty .ti-mst { grid-column:span 1; }
+  html body .nds #thong-tin-cong-ty .ti-mst { order:4; }
+  html body .nds #thong-tin-cong-ty .ti-mail { order:5; }
+  html body .nds #thong-tin-cong-ty .ti-i { padding:11px 14px; }
+}
+</style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
@@ -1609,16 +1643,12 @@ html body .hp-dlg .hp-dlg-x svg { width:20px; height:20px; }
 </div>
 </section>
 <section id="thong-tin-cong-ty" class="info" aria-labelledby="h2-thong-tin">
-<div class="ti-row"><div class="wrap info-grid">
-<div class="info-panel">
-<p id="h2-thong-tin" class="info-title">Thông tin công ty</p>
-<div class="accent-line" aria-hidden="true"></div>
-<table class="info-tbl" aria-labelledby="h2-thong-tin"><tbody>
-<tr><th scope="row">Tên công ty</th><td class="info-name">Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr>
-<tr><th scope="row">Địa chỉ</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr>
-<tr><th scope="row">Số điện thoại</th><td><a href="tel:0931638768">0931 638 768</a></td></tr>
-<tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr>
-<tr><th scope="row">MST</th><td>0303023616-031</td></tr></tbody></table></div></div>
+<div class="ti-row"><div class="ti-strip-wrap"><p id="h2-thong-tin" class="bs-vh">Thông tin công ty</p><dl class="ti-strip" aria-labelledby="h2-thong-tin">
+<div class="ti-i ti-name"><dt>Tên công ty</dt><dd>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</dd></div>
+<div class="ti-i ti-addr"><dt>Địa chỉ</dt><dd>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</dd></div>
+<div class="ti-i ti-tel"><dt>Số điện thoại</dt><dd><a href="tel:0931638768">0931 638 768</a></dd></div>
+<div class="ti-i ti-mail"><dt>Email</dt><dd><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></dd></div>
+<div class="ti-i ti-mst"><dt>MST</dt><dd>0303023616-031</dd></div></dl></div>
 <div class="hp-card"><figure class="hp-video"><button type="button" class="yt-lite" data-yt="DoR4fOJobP0" aria-label="Phát video: Trung tâm Giám sát An ninh 24/7 của Bảo vệ Ngày &amp; Đêm"><img src="ban-sao/yt-DoR4fOJobP0.jpg" width="960" height="540" sizes="(max-width:767px) 120px, 400px" loading="lazy" decoding="async" alt="Trung tâm Giám sát An ninh 24/7 của Bảo vệ Ngày &amp; Đêm"><span class="yt-play" aria-hidden="true"></span></button><figcaption>Video: Trung tâm Giám sát An ninh 24/7 của Bảo vệ Ngày &amp; Đêm</figcaption></figure><div class="hp-stats"><p class="hp-label">Hệ thống Bảo vệ Ngày &amp; Đêm</p><div class="tb-stats trust-strip"><p class="tb-stat"><strong><span class="cnt" data-to="23">23</span>+ năm</strong><small>Kinh nghiệm<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-10" aria-label="Giải thích: kinh nghiệm">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-10">Kinh nghiệm tổ chức và vận hành dịch vụ bảo vệ cho doanh nghiệp, tổ chức và cá nhân.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="20">20</span>+</strong><small>Chi nhánh và đơn vị thành viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-11" aria-label="Giải thích: chi nhánh và đơn vị thành viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-11">Mạng lưới điều phối nhân sự, triển khai và giám sát hoạt động bảo vệ tại nhiều khu vực.</span></span></small></p><p class="tb-stat"><strong><span class="cnt" data-to="1000">1.000</span>+</strong><small>Nhân viên<span class="tip"><button class="tip-btn" type="button" aria-describedby="tb-tip-12" aria-label="Giải thích: nhân viên">i</button><span class="tip-bubble" role="tooltip" id="tb-tip-12">Đội ngũ nhân viên bảo vệ được tuyển chọn, đào tạo và điều phối theo từng mục tiêu.</span></span></small></p></div></div></div></div>
 </section>
 <section id="khach-hang-tieu-bieu" class="band cust" aria-labelledby="t-khach-hang">
