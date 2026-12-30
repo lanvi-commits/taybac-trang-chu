@@ -730,7 +730,7 @@
     if (card) {
       var sec = card.closest('section');
       var real = Array.prototype.slice.call(sec.querySelectorAll('.sl-item:not(.sl-clone) .cert-card'));
-      var items = real.map(function (c) { return [src(q('img', c)), ((q('figcaption', c) || {}).textContent || '').trim()]; });
+      var items = real.map(function (c) { return [src(q('img', c)), ((q('figcaption', c) || {}).textContent || q('img', c).alt || '').trim()]; });
       var idx = real.indexOf(card);
       if (idx < 0) idx = items.map(function (x) { return x[0]; }).indexOf(src(q('img', card)));
       open(items, idx);
