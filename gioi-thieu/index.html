@@ -1227,10 +1227,10 @@ html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px s
 html body .nds section#dang-ky { scroll-margin-top:calc(-1 * var(--nds-toc-h, 56px)); }
 </style>
 <style id="ban-sao-tl-panel">
-html body .nds #triet-ly-kinh-doanh .tl-quote { margin:0; background:linear-gradient(var(--brand-accent-soft),var(--brand-accent-soft)),var(--brand-bg); border:1px solid var(--brand-border); border-bottom:0; border-radius:var(--brand-radius-lg) var(--brand-radius-lg) 0 0; box-shadow:none; }
-html body .nds #triet-ly-kinh-doanh .tl-quote span { color:var(--brand-accent-hover); }
+html body .nds #triet-ly-kinh-doanh .tl-quote { margin:0 0 16px; background:none; border:0; border-radius:0; box-shadow:none; }
+html body .nds #triet-ly-kinh-doanh .tl-quote span { color:var(--brand-accent-hover); font-size:clamp(20px,1.9vw,23px); font-style:italic; }
 html body .nds #triet-ly-kinh-doanh .tl-quote svg { display:none; }
-html body .nds #triet-ly-kinh-doanh .tl-pillars { gap:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:0 0 var(--brand-radius-lg) var(--brand-radius-lg); }
+html body .nds #triet-ly-kinh-doanh .tl-pillars { gap:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:var(--brand-radius-lg); }
 html body .nds #triet-ly-kinh-doanh .tl-pillar { border:0; border-radius:0; box-shadow:-1px -1px 0 var(--brand-border); transition:background-color .2s ease-out; }
 html body .nds #triet-ly-kinh-doanh .tl-pillar:hover { transform:none; box-shadow:-1px -1px 0 var(--brand-border); background:var(--brand-accent-soft) !important; }
 @media (max-width:899px) {
@@ -1281,9 +1281,9 @@ html body .nds #ban-sac-van-hoa .bs-big { display:none; }
   html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn { grid-template-columns:36px minmax(0,1fr); min-height:52px; padding:10px 16px; border:0; border-radius:12px; transition:background-color .2s ease-out, box-shadow .2s ease-out; }
   html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-chev { display:none; }
   html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn:hover { background:rgba(255,255,255,.65); }
-  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn[aria-expanded="true"] { background:var(--brand-bg); box-shadow:inset 4px 0 0 var(--brand-accent), 0 2px 10px rgba(3,34,75,.06); }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn[aria-expanded="true"] { background:var(--brand-bg); box-shadow:0 2px 10px rgba(3,34,75,.06); }
   html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn[aria-expanded="true"] .bs-t { color:var(--brand-accent-hover); }
-  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-big { display:block; margin:0 0 10px; font:800 44px/1 var(--brand-heading, inherit); color:var(--brand-accent); opacity:.18; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-big { display:block; margin:0 0 10px; font:800 19px/1 var(--brand-heading, inherit); color:var(--brand-accent); opacity:.18; }
   html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-p p { font-size:16px !important; line-height:1.75 !important; }
 }
 @keyframes bsMo { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
@@ -1324,6 +1324,13 @@ html body .pm-tip.is-on { opacity:1; transform:none; }
 html body .pm-tip::after { content:""; position:absolute; left:var(--ax, 50%); bottom:-7px; width:14px; height:14px; margin-left:-7px; background:#fff; transform:rotate(45deg); border-radius:0 0 3px 0; }
 html body .pm-tip b { display:block; margin-top:8px; text-align:right; font-weight:700; color:#026792; }
 @media (prefers-reduced-motion: reduce) { html body .pm-tip { transition:none; transform:none; } }
+</style>
+<style id="ban-sao-cert-khung">
+html body .nds #chung-chi .cert-card, html body .nds #chung-chi .cert-card .cert-frame { background:transparent !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; }
+html body .nds #chung-chi .cert-card .cert-frame img { padding:0 !important; background:transparent !important; object-fit:contain; object-position:50% 50%;
+  filter:drop-shadow(0 4px 10px rgba(2,52,76,.14)); }
+html body .nds #chung-chi .cert-card:hover, html body .nds #chung-chi .cert-card:focus { box-shadow:none !important; }
+html body .nds #chung-chi .cert-card:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; }
 </style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
