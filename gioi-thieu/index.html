@@ -1190,40 +1190,6 @@ html body .nds #gia-tri-cot-loi h3, html body .nds #ban-sac-van-hoa h3 { color:v
 html body .nds #ban-sac-van-hoa .core-card { align-items:start; }
 html body .nds #ban-sac-van-hoa .core-card h3 { align-self:center; }
 </style>
-<style id="ban-sao-bsvh-list">
-html body .nds #ban-sac-van-hoa ol.bs-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; margin:8px 0 0; padding:0; list-style:none; }
-html body .nds #ban-sac-van-hoa .bs-item { margin:0; padding:24px 0; border-top:1px solid var(--brand-border); }
-html body .nds #ban-sac-van-hoa .bs-item:nth-child(-n+2) { border-top:0; padding-top:8px; }
-html body .nds #ban-sac-van-hoa .bs-d summary { display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:baseline; list-style:none; cursor:default; }
-html body .nds #ban-sac-van-hoa .bs-d summary::-webkit-details-marker { display:none; }
-html body .nds #ban-sac-van-hoa .bs-n { font:800 24px/1 var(--brand-heading, inherit); letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--brand-accent); }
-html body .nds #ban-sac-van-hoa h3.bs-t { margin:0 !important; font-size:20px !important; line-height:1.35 !important; font-weight:700; text-wrap:balance; color:var(--brand-text) !important; }
-html body .nds #ban-sac-van-hoa .bs-chev { display:none; }
-html body .nds #ban-sac-van-hoa .bs-body { padding:10px 0 0 40px; }
-html body .nds #ban-sac-van-hoa .bs-body p, html body .nds #ban-sac-van-hoa .bs-body li { margin:0; font-size:15px !important; line-height:1.65 !important; color:var(--brand-text); }
-html body .nds #ban-sac-van-hoa .bs-body ul { margin:0; padding:0; list-style:none; }
-html body .nds #ban-sac-van-hoa .bs-body li { position:relative; padding-left:18px; }
-html body .nds #ban-sac-van-hoa .bs-body li + li { margin-top:8px; }
-html body .nds #ban-sac-van-hoa .bs-body li::before { content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--brand-accent); }
-html body .nds #ban-sac-van-hoa .bs-body strong { font-weight:700; color:var(--brand-accent-hover); }
-@media (max-width:767px) {
-  html body .nds #ban-sac-van-hoa ol.bs-list { grid-template-columns:1fr; margin-top:4px; }
-  html body .nds #ban-sac-van-hoa .bs-item, html body .nds #ban-sac-van-hoa .bs-item:nth-child(-n+2) { padding:0; border-top:1px solid var(--brand-border); }
-  html body .nds #ban-sac-van-hoa .bs-item:first-child { border-top:0; }
-  html body .nds #ban-sac-van-hoa .bs-d summary { grid-template-columns:32px minmax(0,1fr) 32px; align-items:center; gap:0 4px; min-height:56px; padding:12px 0; cursor:pointer; }
-  html body .nds #ban-sac-van-hoa .bs-d summary:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; border-radius:6px; }
-  html body .nds #ban-sac-van-hoa .bs-n { font-size:19px; }
-  html body .nds #ban-sac-van-hoa h3.bs-t { margin:0 !important; font-size:17px !important; }
-  html body .nds #ban-sac-van-hoa .bs-chev { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--brand-bg); color:var(--brand-text); transition:transform .25s ease; }
-  html body .nds #ban-sac-van-hoa .bs-chev svg { width:18px; height:18px; }
-  html body .nds #ban-sac-van-hoa .bs-d[open] .bs-chev { transform:rotate(180deg); }
-  html body .nds #ban-sac-van-hoa .bs-body { padding:0 0 16px 36px; }
-  html body .nds #ban-sac-van-hoa .bs-d[open] > .bs-body { animation:bsMo .3s ease-out; }
-}
-@media (max-width:479px) { html body .nds #ban-sac-van-hoa .bs-body { padding-left:0; } }
-@keyframes bsMo { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
-@media (prefers-reduced-motion: reduce) { html body .nds #ban-sac-van-hoa .bs-chev { transition:none; } html body .nds #ban-sac-van-hoa .bs-d[open] > .bs-body { animation:none; } }
-</style>
 <style id="ban-sao-zebra">
 html body .nds section#ve-tong-cong-ty { background:var(--brand-bg) !important; }
 html body .nds section#chi-nhanh-tay-bac { background:var(--brand-bg-band) !important; }
@@ -1281,6 +1247,48 @@ html body .nds #tam-nhin-su-menh .vm-card h3 { color:var(--brand-accent-hover) !
 html body .nds #tam-nhin-su-menh .vm-card p { color:var(--brand-text) !important; }
 html body .nds #tam-nhin-su-menh .vm-ico { background:var(--brand-bg) !important; border-color:var(--brand-accent-line) !important; color:var(--brand-accent) !important; }
 html body .nds #tam-nhin-su-menh .vm-wm { color:var(--brand-accent) !important; opacity:.1 !important; }
+</style>
+<style id="ban-sao-bsvh-tab">
+html body .nds #ban-sac-van-hoa .bs-acc { margin:8px 0 0; }
+html body .nds #ban-sac-van-hoa h3.bs-h { margin:0 !important; font-size:inherit !important; line-height:inherit !important; }
+html body .nds #ban-sac-van-hoa .bs-btn { display:grid; grid-template-columns:36px minmax(0,1fr) 32px; align-items:center; gap:0 4px; width:100%; min-height:56px; margin:0; padding:12px 0;
+  border:0; border-top:1px solid var(--brand-border); border-radius:0; background:none; box-shadow:none; text-align:left; font:inherit; color:var(--brand-text); cursor:pointer; }
+html body .nds #ban-sac-van-hoa .bs-h:first-child .bs-btn { border-top:0; }
+html body .nds #ban-sac-van-hoa .bs-btn:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; border-radius:8px; }
+html body .nds #ban-sac-van-hoa .bs-n { font:800 19px/1 var(--brand-heading, inherit); font-variant-numeric:tabular-nums; color:var(--brand-accent); }
+html body .nds #ban-sac-van-hoa .bs-t { font-size:17px; line-height:1.35; font-weight:700; color:var(--brand-text); text-wrap:balance; }
+html body .nds #ban-sac-van-hoa .bs-chev { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--brand-bg); color:var(--brand-text); transition:transform .25s ease; }
+html body .nds #ban-sac-van-hoa .bs-chev svg { width:18px; height:18px; }
+html body .nds #ban-sac-van-hoa .bs-btn[aria-expanded="true"] .bs-chev { transform:rotate(180deg); }
+html body .nds #ban-sac-van-hoa .bs-p { padding:0 0 16px 40px; }
+html body .nds #ban-sac-van-hoa .bs-p[hidden] { display:none; }
+html body .nds #ban-sac-van-hoa .bs-p p { margin:0; font-size:15px !important; line-height:1.65 !important; color:var(--brand-text); }
+html body .nds #ban-sac-van-hoa .bs-big { display:none; }
+@media (max-width:767px) { html body .nds #ban-sac-van-hoa .bs-p:not([hidden]) { animation:bsMo .3s ease-out; } }
+@media (max-width:479px) { html body .nds #ban-sac-van-hoa .bs-p { padding-left:0; } }
+@media (min-width:768px) {
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:4px 32px; align-items:start; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h { grid-column:1; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(1) { grid-row:1; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(2) { grid-row:2; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(3) { grid-row:3; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(4) { grid-row:4; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(5) { grid-row:5; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-h:nth-of-type(6) { grid-row:6; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-p { grid-column:2; grid-row:1 / span 6; align-self:stretch; position:relative; overflow:hidden; padding:28px 32px;
+    background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:var(--brand-radius-lg); box-shadow:0 6px 20px rgba(3,34,75,.07); }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js > .bs-p:not([hidden]) { animation:bsFade .3s ease-out; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn { grid-template-columns:36px minmax(0,1fr); min-height:52px; padding:10px 16px; border:0; border-radius:12px; transition:background-color .2s ease-out, box-shadow .2s ease-out; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-chev { display:none; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn:hover { background:rgba(255,255,255,.65); }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn[aria-expanded="true"] { background:var(--brand-bg); box-shadow:inset 4px 0 0 var(--brand-accent), 0 2px 10px rgba(3,34,75,.06); }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-btn[aria-expanded="true"] .bs-t { color:var(--brand-accent-hover); }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-big { display:block; margin:0 0 10px; font:800 44px/1 var(--brand-heading, inherit); color:var(--brand-accent); opacity:.18; }
+  html body .nds #ban-sac-van-hoa .bs-acc.is-js .bs-p p { font-size:16px !important; line-height:1.75 !important; }
+}
+@keyframes bsMo { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+@keyframes bsFade { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { html body .nds #ban-sac-van-hoa .bs-chev, html body .nds #ban-sac-van-hoa .bs-btn { transition:none; } html body .nds #ban-sac-van-hoa .bs-p:not([hidden]) { animation:none !important; } }
 </style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
@@ -1514,14 +1522,20 @@ html body .nds #tam-nhin-su-menh .vm-wm { color:var(--brand-accent) !important; 
 <h2 id="h2-ban-sac-van-hoa">Bản sắc văn hóa</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Bản sắc văn hóa của Bảo vệ Ngày &amp; Đêm gồm 6 nguyên tắc hành động, áp dụng cho toàn bộ cán bộ nhân viên, từ ban lãnh đạo đến nhân viên bảo vệ tại mục tiêu:</p></div>
-<ol class="bs-list">
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">01</span><h3 class="bs-t">Luôn hành động để khách hàng yên tâm</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Với cam kết đặt lợi ích khách hàng lên hàng đầu, chúng tôi luôn duy trì chất lượng dịch vụ đồng bộ, nhất quán trên toàn quốc. Bằng năng lực chuyên môn, chúng tôi không ngừng tối ưu giải pháp nhằm tiết giảm chi phí, nâng cao chất lượng dịch vụ. Đồng thời, cam kết duy trì tác phong chuyên nghiệp mỗi giờ, mỗi ngày và chủ động xử lý, khắc phục ngay mọi sự cố, dù nhỏ nhất, vào bất kỳ thời điểm nào, đảm bảo hoạt động sản xuất kinh doanh của khách hàng luôn xuyên suốt.</p></div></details></li>
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">02</span><h3 class="bs-t">Hình ảnh mạnh mẽ, nghiệp vụ tinh thông</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Với đội ngũ nhân viên có thể lực tốt, diện mạo mạnh mẽ, hiện đại và tác phong chuyên nghiệp, chúng tôi luôn chú trọng đào tạo, nâng cao trình độ nghiệp vụ và kỹ năng chuyên môn, đảm bảo mỗi nhân viên đều đáp ứng tốt yêu cầu công việc và mang đến sự an tâm cho khách hàng.</p></div></details></li>
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">03</span><h3 class="bs-t">Không ngừng sáng tạo, đổi mới để nâng cao chất lượng dịch vụ</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Chúng tôi luôn chủ động kiểm soát, hoàn thiện các quy trình quản lý nghiệp vụ, không ngừng sáng tạo và đổi mới trong phương thức vận hành. Đồng thời, đẩy mạnh ứng dụng công nghệ tiên tiến nhằm nâng cao chất lượng dịch vụ, tối ưu hiệu quả quản lý và gia tăng giá trị bền vững cho khách hàng cũng như doanh nghiệp.</p></div></details></li>
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">04</span><h3 class="bs-t">Lấy con người làm trung tâm, đảm bảo quyền lợi xứng đáng</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Chúng tôi lấy con người làm nền tảng phát triển, xem thu nhập và phúc lợi của người lao động là ưu tiên hàng đầu. Xây dựng môi trường làm việc minh bạch, thân thiện, đề cao tinh thần đoàn kết, tận tâm và trách nhiệm; đồng thời không ngừng cải thiện đời sống vật chất, tinh thần để mỗi thành viên cùng phát triển và đóng góp vào thành công chung của doanh nghiệp.</p></div></details></li>
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">05</span><h3 class="bs-t">Lãnh đạo gương mẫu, dẫn dắt bằng hành động vì sứ mệnh chung</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Đội ngũ lãnh đạo luôn đề cao năng lực chuyên môn, tinh thần trách nhiệm và vai trò tiên phong trong mọi hoạt động. Bằng sự gương mẫu trong hành động, tư duy đổi mới và phương pháp điều hành hiệu quả, chúng tôi tạo động lực, định hướng và dẫn dắt tập thể cùng hướng đến mục tiêu chung.</p></div></details></li>
-<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">06</span><h3 class="bs-t">Phát triển toàn diện, bền vững</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Chúng tôi lấy lợi ích dài hạn làm định hướng, lợi ích của đối tác làm nền tảng đồng hành và sự phát triển của người lao động làm trọng tâm. Không ngừng nâng cao năng lực, chất lượng dịch vụ và hiệu quả hoạt động để tạo dựng giá trị bền vững cho khách hàng, đối tác, người lao động và doanh nghiệp.</p></div></details></li>
-</ol></div></section>
+<div class="bs-acc">
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t1" aria-expanded="true" aria-controls="bs-p1"><span class="bs-n" aria-hidden="true">01</span><span class="bs-t">Luôn hành động để khách hàng yên tâm</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p1" role="region" aria-labelledby="bs-t1"><span class="bs-big" aria-hidden="true">01</span><p>Với cam kết đặt lợi ích khách hàng lên hàng đầu, chúng tôi luôn duy trì chất lượng dịch vụ đồng bộ, nhất quán trên toàn quốc. Bằng năng lực chuyên môn, chúng tôi không ngừng tối ưu giải pháp nhằm tiết giảm chi phí, nâng cao chất lượng dịch vụ. Đồng thời, cam kết duy trì tác phong chuyên nghiệp mỗi giờ, mỗi ngày và chủ động xử lý, khắc phục ngay mọi sự cố, dù nhỏ nhất, vào bất kỳ thời điểm nào, đảm bảo hoạt động sản xuất kinh doanh của khách hàng luôn xuyên suốt.</p></div>
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t2" aria-expanded="true" aria-controls="bs-p2"><span class="bs-n" aria-hidden="true">02</span><span class="bs-t">Hình ảnh mạnh mẽ, nghiệp vụ tinh thông</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p2" role="region" aria-labelledby="bs-t2"><span class="bs-big" aria-hidden="true">02</span><p>Với đội ngũ nhân viên có thể lực tốt, diện mạo mạnh mẽ, hiện đại và tác phong chuyên nghiệp, chúng tôi luôn chú trọng đào tạo, nâng cao trình độ nghiệp vụ và kỹ năng chuyên môn, đảm bảo mỗi nhân viên đều đáp ứng tốt yêu cầu công việc và mang đến sự an tâm cho khách hàng.</p></div>
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t3" aria-expanded="true" aria-controls="bs-p3"><span class="bs-n" aria-hidden="true">03</span><span class="bs-t">Không ngừng sáng tạo, đổi mới để nâng cao chất lượng dịch vụ</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p3" role="region" aria-labelledby="bs-t3"><span class="bs-big" aria-hidden="true">03</span><p>Chúng tôi luôn chủ động kiểm soát, hoàn thiện các quy trình quản lý nghiệp vụ, không ngừng sáng tạo và đổi mới trong phương thức vận hành. Đồng thời, đẩy mạnh ứng dụng công nghệ tiên tiến nhằm nâng cao chất lượng dịch vụ, tối ưu hiệu quả quản lý và gia tăng giá trị bền vững cho khách hàng cũng như doanh nghiệp.</p></div>
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t4" aria-expanded="true" aria-controls="bs-p4"><span class="bs-n" aria-hidden="true">04</span><span class="bs-t">Lấy con người làm trung tâm, đảm bảo quyền lợi xứng đáng</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p4" role="region" aria-labelledby="bs-t4"><span class="bs-big" aria-hidden="true">04</span><p>Chúng tôi lấy con người làm nền tảng phát triển, xem thu nhập và phúc lợi của người lao động là ưu tiên hàng đầu. Xây dựng môi trường làm việc minh bạch, thân thiện, đề cao tinh thần đoàn kết, tận tâm và trách nhiệm; đồng thời không ngừng cải thiện đời sống vật chất, tinh thần để mỗi thành viên cùng phát triển và đóng góp vào thành công chung của doanh nghiệp.</p></div>
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t5" aria-expanded="true" aria-controls="bs-p5"><span class="bs-n" aria-hidden="true">05</span><span class="bs-t">Lãnh đạo gương mẫu, dẫn dắt bằng hành động vì sứ mệnh chung</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p5" role="region" aria-labelledby="bs-t5"><span class="bs-big" aria-hidden="true">05</span><p>Đội ngũ lãnh đạo luôn đề cao năng lực chuyên môn, tinh thần trách nhiệm và vai trò tiên phong trong mọi hoạt động. Bằng sự gương mẫu trong hành động, tư duy đổi mới và phương pháp điều hành hiệu quả, chúng tôi tạo động lực, định hướng và dẫn dắt tập thể cùng hướng đến mục tiêu chung.</p></div>
+<h3 class="bs-h"><button type="button" class="bs-btn" id="bs-t6" aria-expanded="true" aria-controls="bs-p6"><span class="bs-n" aria-hidden="true">06</span><span class="bs-t">Phát triển toàn diện, bền vững</span><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
+<div class="bs-p" id="bs-p6" role="region" aria-labelledby="bs-t6"><span class="bs-big" aria-hidden="true">06</span><p>Chúng tôi lấy lợi ích dài hạn làm định hướng, lợi ích của đối tác làm nền tảng đồng hành và sự phát triển của người lao động làm trọng tâm. Không ngừng nâng cao năng lực, chất lượng dịch vụ và hiệu quả hoạt động để tạo dựng giá trị bền vững cho khách hàng, đối tác, người lao động và doanh nghiệp.</p></div>
+</div></div></section>
 <section id="dich-vu-bao-ve" class="svc" aria-labelledby="h2-dich-vu">
 <div class="wrap">
 <div class="sec-head">
@@ -2558,15 +2572,29 @@ document.addEventListener('click', function (e) {
   });
 });
 </script>
-<script id="ban-sao-bsvh-list">
+<script id="ban-sao-bsvh-tab">
 (function () {
-  var ds = document.querySelectorAll('#ban-sac-van-hoa .bs-d'); if (!ds.length) return;
-  var mq = window.matchMedia('(max-width:767px)');
-  function apDung() { Array.prototype.forEach.call(ds, function (d, i) { d.open = !mq.matches || i === 0; }); }
-  Array.prototype.forEach.call(ds, function (d) {
-    d.querySelector('summary').addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); });
+  var acc = document.querySelector('#ban-sac-van-hoa .bs-acc'); if (!acc) return;
+  var btns = Array.prototype.slice.call(acc.querySelectorAll('.bs-btn'));
+  var mq = window.matchMedia('(min-width:768px)'), hover = window.matchMedia('(hover:hover) and (pointer:fine)'), t;
+  function dat(b, mo) { b.setAttribute('aria-expanded', mo ? 'true' : 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = !mo; }
+  function chiMo(b) { btns.forEach(function (x) { dat(x, x === b); }); }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (mq.matches) chiMo(b); else dat(b, b.getAttribute('aria-expanded') !== 'true');
+    });
+    b.addEventListener('mouseenter', function () {
+      if (!mq.matches || !hover.matches) return;
+      clearTimeout(t); t = setTimeout(function () { chiMo(b); }, 120);
+    });
+    b.addEventListener('mouseleave', function () { clearTimeout(t); });
   });
-  apDung();
+  function apDung() {
+    if (!mq.matches) return;
+    var mo = btns.filter(function (x) { return x.getAttribute('aria-expanded') === 'true'; });
+    chiMo(mo[0] || btns[0]);
+  }
+  acc.classList.add('is-js'); chiMo(btns[0]);
   if (mq.addEventListener) mq.addEventListener('change', apDung);
 })();
 </script>
