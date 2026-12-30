@@ -1551,6 +1551,24 @@ html body .pm-tip b { display:block; margin-top:8px; text-align:right; font-weig
 <style id="ban-sao-nv-pa">
 @media (min-width:768px) { html body .nds #nghiep-vu-bao-ve ul.bn { grid-template-columns:repeat(4,minmax(0,1fr)); } html body .nds #nghiep-vu-bao-ve ul.bn > li { grid-column:span 2; } html body .nds #nghiep-vu-bao-ve ul.bn > li:nth-child(5) { grid-column:2 / 4; } }
 </style>
+<style id="ban-sao-svc-doc">
+html body .nds #dich-vu-bao-ve .svc-card { display:flex !important; flex-direction:column; aspect-ratio:auto !important; height:100%; overflow:hidden;
+  background:var(--brand-bg) !important; border:1px solid var(--brand-border) !important; box-shadow:0 6px 18px rgba(2,52,76,.08); }
+html body .nds #dich-vu-bao-ve .svc-card::before, html body .nds #dich-vu-bao-ve .svc-card::after { display:none !important; }
+html body .nds #dich-vu-bao-ve .svc-card img { position:static !important; flex:none; width:100%; height:auto !important; aspect-ratio:8/5 !important; object-fit:cover; z-index:auto; }
+html body .nds #dich-vu-bao-ve .svc-card:hover img, html body .nds #dich-vu-bao-ve .svc-card:focus-within img { transform:none !important; }
+html body .nds #dich-vu-bao-ve .svc-card:hover, html body .nds #dich-vu-bao-ve .svc-card:focus-within { box-shadow:0 14px 30px rgba(2,52,76,.16); }
+html body .nds #dich-vu-bao-ve .svc-body { position:static !important; flex:1 1 auto; display:flex; flex-direction:column; align-items:stretch !important; padding:14px 16px 16px !important; text-align:left !important; }
+html body .nds #dich-vu-bao-ve .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:hover .svc-desc, html body .nds #dich-vu-bao-ve .svc-card:focus-within .svc-desc, html body .nds #dich-vu-bao-ve .svc-card.is-open .svc-desc {
+  max-height:none !important; opacity:1 !important; margin:0 !important; color:var(--brand-text) !important; font-size:14.5px; line-height:1.55;
+  display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:3 !important; line-clamp:3; overflow:hidden; transition:none; }
+html body .nds #dich-vu-bao-ve .svc-btns { margin-top:auto !important; padding-top:14px; }
+html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct { background:var(--brand-bg) !important; border:1px solid var(--brand-accent) !important; color:var(--brand-accent-hover) !important; }
+html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct:hover { background:var(--brand-accent-soft) !important; border-color:var(--brand-accent-hover) !important; color:var(--brand-accent-hover) !important; }
+html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg { border:1px solid var(--brand-accent) !important; }
+html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px solid var(--brand-accent); }
+html body .nds #dich-vu-bao-ve .sl-track > li.svc-card { height:auto; }
+</style>
 </head>
 <body class="home wp-singular page-template page-template-page-templates page-template-nds-home page-template-page-templatesnds-home-php page page-id-5961 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771">
 
