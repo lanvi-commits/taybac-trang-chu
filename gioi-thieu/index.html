@@ -1291,13 +1291,6 @@ html body .nds #ban-sac-van-hoa .bs-big { display:none; }
 @keyframes bsFade { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion: reduce) { html body .nds #ban-sac-van-hoa .bs-chev, html body .nds #ban-sac-van-hoa .bs-btn { transition:none; } html body .nds #ban-sac-van-hoa .bs-p:not([hidden]) { animation:none !important; } }
 </style>
-<style id="ban-sao-svc-img">
-html body .nds #dich-vu-bao-ve h3.svc-title { position:absolute !important; width:1px; height:1px; margin:-1px !important; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
-html body .nds #dich-vu-bao-ve .svc-card::before { background:linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(0,0,0,.55) 100%); }
-html body .nds #dich-vu-bao-ve .svc-card { aspect-ratio:8/5 !important; }
-html body .nds #dich-vu-bao-ve .svc-card img { object-fit:cover; object-position:center; }
-html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct, html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg { border-width:1px; }
-</style>
 <style id="ban-sao-cert-lb">
 html body .nds-lb { width:auto; max-width:min(94vw,1000px); overflow:hidden; }
 html body .nds-lb figure { display:flex; flex-direction:column; align-items:center; padding:52px 64px 4px; }
@@ -1347,6 +1340,19 @@ html body .nds :is(#tai-sao-chon, #tai-sao-nen-chon) .hotline-pill { zoom:.86; }
 </style>
 <style id="ban-sao-logo-neo">
 html body .nds :is(#tai-sao-chon, #tai-sao-nen-chon, #tieu-chi-hoat-dong) img:not([src*="chung-nhan"]) { object-position:0 0 !important; transform-origin:0 0; }
+</style>
+<style id="ban-sao-svc-thin">
+html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--ct, html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg { border-width:1px; }
+</style>
+<style id="ban-sao-svc-pos">
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-khu-cong-nghiep."] { object-position:0% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-kho-xuong."] { object-position:0% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-nha-may-xi-nghiep."] { object-position:75% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-chung-cu."] { object-position:100% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-toa-nha."] { object-position:0% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-van-phong."] { object-position:100% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-bai-giu-xe."] { object-position:0% 30% !important; }
+html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-ngay-tet."] { object-position:100% 30% !important; }
 </style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
@@ -1604,42 +1610,42 @@ html body .nds :is(#tai-sao-chon, #tai-sao-nen-chon, #tieu-chi-hoat-dong) img:no
 <div class="sl-stage">
 <ul class="sl-track svc-grid" tabindex="0" aria-label="Dịch vụ bảo vệ — vuốt ngang để xem thêm">
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-khu-cong-nghiep.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ khu công nghiệp" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-khu-cong-nghiep.webp" alt="Đội nhân viên bảo vệ Ngày &amp; Đêm xếp hàng nhận nhiệm vụ tại khu công nghiệp" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></h3>
 <p class="svc-desc">Lực lượng bảo vệ chuyên nghiệp giữ an toàn tài sản, con người và trật tự cho nhà máy, kho bãi, xưởng sản xuất trong khu công nghiệp.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ khu công nghiệp">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-kho-xuong.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ kho xưởng" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-kho-xuong.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm tuần tra giữa các kệ hàng trong kho xưởng" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></h3>
 <p class="svc-desc">Nhân viên bảo vệ chuyên nghiệp giữ an ninh, bảo vệ tài sản và hàng hóa tại kho hàng, nhà xưởng và cơ sở sản xuất của doanh nghiệp.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ kho xưởng">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-nha-may-xi-nghiep.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ nhà máy xí nghiệp" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-nha-may-xi-nghiep.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm kiểm soát người ra vào tại cổng nhà máy" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/">Dịch vụ bảo vệ nhà máy xí nghiệp</a></h3>
 <p class="svc-desc">Hệ thống giải pháp an ninh tích hợp, thiết lập và duy trì vành đai an toàn nghiêm ngặt cho nhà máy, xí nghiệp sản xuất.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-nha-may-xi-nghiep/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ nhà máy xí nghiệp">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-chung-cu.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ chung cư" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-chung-cu.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm trực tại sân chung cư khi cư dân đi lại" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></h3>
 <p class="svc-desc">Kiểm tra, giám sát 24/7, bảo đảm an toàn tính mạng, tài sản và giữ trật tự cho cư dân tại các khu chung cư, căn hộ.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ chung cư">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-toa-nha.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ tòa nhà" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-toa-nha.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm liên lạc bộ đàm trước tòa cao ốc" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ tòa nhà</a></h3>
 <p class="svc-desc">Đội bảo vệ được đào tạo bài bản, bảo vệ con người và tài sản tại tòa nhà, cao ốc văn phòng và trung tâm thương mại.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ tòa nhà">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-van-phong.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ văn phòng" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-van-phong.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm cầm bộ đàm trực trong văn phòng công ty" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></h3>
 <p class="svc-desc">Nhân sự bảo vệ chuyên nghiệp giữ an ninh, trật tự, bảo vệ tài sản và nhân viên đang làm việc tại văn phòng công ty.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ văn phòng công ty">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-bai-giu-xe.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ bãi giữ xe" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-bai-giu-xe.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm kiểm tra xe trong khu vực nhà xe" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></h3>
 <p class="svc-desc">Trông giữ an toàn xe máy, xe điện, ô tô trong bãi; kiểm soát an ninh khu vực, ngăn chặn hành vi trộm cắp và phá hoại tài sản.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ bãi giữ xe">Báo giá</a></div></div></article></li>
 <li class="svc-card sl-item"><article class="svc-art">
-<img src="ban-sao/svc/banner-dich-vu-bao-ve-ngay-tet.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm, ảnh giới thiệu dịch vụ bảo vệ ngày Tết" loading="lazy" decoding="async" width="800" height="500">
+<img src="ban-sao/svc/that-bao-ve-ngay-tet.webp" alt="Nhân viên bảo vệ Ngày &amp; Đêm kiểm tra lại các thiết bị để đảm bảo an toàn" loading="lazy" decoding="async" width="800" height="500">
 <div class="svc-body">
 <h3 class="svc-title"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">Dịch vụ bảo vệ ngày Tết</a></h3>
 <p class="svc-desc">Giải pháp bảo vệ toàn diện, giữ an toàn tài sản và duy trì an ninh cho doanh nghiệp, khu dân cư trong giai đoạn nhạy cảm nhất của năm.</p><div class="svc-btns"><a class="svc-btn svc-btn--ct" href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/" tabindex="-1" aria-hidden="true">Chi tiết</a><a class="svc-btn svc-btn--bg" href="#dang-ky" aria-label="Báo giá dịch vụ bảo vệ ngày Tết">Báo giá</a></div></div></article></li></ul></div>
