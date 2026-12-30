@@ -1255,6 +1255,20 @@ html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn--bg:hover { filter:brightness
 html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
 html body .nds section#dang-ky { scroll-margin-top:calc(-1 * var(--nds-toc-h, 56px)); }
 </style>
+<style id="ban-sao-tl-panel">
+html body .nds #triet-ly-kinh-doanh .tl-quote { margin:0; background:var(--brand-bg); border:1px solid var(--brand-border); border-bottom:0; border-radius:var(--brand-radius-lg) var(--brand-radius-lg) 0 0; box-shadow:none; }
+html body .nds #triet-ly-kinh-doanh .tl-quote span { color:var(--brand-accent-hover); }
+html body .nds #triet-ly-kinh-doanh .tl-quote svg { color:var(--brand-accent); opacity:.08; }
+html body .nds #triet-ly-kinh-doanh .tl-pillars { gap:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:0 0 var(--brand-radius-lg) var(--brand-radius-lg); }
+html body .nds #triet-ly-kinh-doanh .tl-pillar { border:0; border-radius:0; box-shadow:-1px -1px 0 var(--brand-border); transition:background-color .2s ease-out; }
+html body .nds #triet-ly-kinh-doanh .tl-pillar:hover { transform:none; box-shadow:-1px -1px 0 var(--brand-border); background:var(--brand-accent-soft) !important; }
+@media (max-width:899px) {
+  html body .nds #triet-ly-kinh-doanh .tl-pillars { gap:0; }
+  html body .nds #triet-ly-kinh-doanh .tl-pillar { flex:1 1 33.34%; }
+}
+@media (max-width:599px) { html body .nds #triet-ly-kinh-doanh .tl-pillar { flex:1 1 50%; } }
+@media (prefers-reduced-motion: reduce) { html body .nds #triet-ly-kinh-doanh .tl-pillar { transition:none; } }
+</style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
 
