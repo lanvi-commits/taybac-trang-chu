@@ -1354,6 +1354,27 @@ html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-van-phong."] { ob
 html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-bai-giu-xe."] { object-position:0% 30% !important; }
 html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-ngay-tet."] { object-position:100% 30% !important; }
 </style>
+<style id="ban-sao-tc-card">
+html body .nds #tieu-chi-hoat-dong ol.tc-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin:8px 0 0; padding:0; list-style:none; }
+html body .nds #tieu-chi-hoat-dong .tc-card { display:flex; flex-direction:column; margin:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border);
+  border-radius:var(--brand-radius-lg); box-shadow:0 6px 18px rgba(3,34,75,.06); transition:transform .25s ease-out, box-shadow .25s ease-out; }
+html body .nds #tieu-chi-hoat-dong .tc-card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(3,34,75,.12); }
+html body .nds #tieu-chi-hoat-dong .tc-pic { margin:0; overflow:hidden; aspect-ratio:3/2; }
+html body .nds #tieu-chi-hoat-dong .tc-pic img { display:block; width:100%; height:100%; object-fit:cover; object-position:0 0; transform-origin:0 0; transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+html body .nds #tieu-chi-hoat-dong .tc-card:hover .tc-pic img { transform:scale(1.05); }
+html body .nds #tieu-chi-hoat-dong .tc-body { flex:1 1 auto; padding:16px 20px 22px; }
+html body .nds #tieu-chi-hoat-dong .tc-n { display:block; margin:0 0 6px; font:800 22px/1 var(--brand-heading, inherit); font-variant-numeric:tabular-nums; color:var(--brand-accent); }
+html body .nds #tieu-chi-hoat-dong h3.tc-t { margin:0 0 8px !important; font-size:20px !important; line-height:1.3 !important; font-weight:700 !important; color:var(--brand-accent-hover) !important; text-wrap:balance; }
+html body .nds #tieu-chi-hoat-dong .tc-body p { margin:0; font-size:15px !important; line-height:1.65 !important; color:var(--brand-text); }
+@media (max-width:1099px) { html body .nds #tieu-chi-hoat-dong ol.tc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:767px) { html body .nds #tieu-chi-hoat-dong h3.tc-t { font-size:18px !important; } }
+@media (max-width:599px) { html body .nds #tieu-chi-hoat-dong ol.tc-grid { grid-template-columns:1fr; gap:16px; } }
+@media (prefers-reduced-motion: reduce) { html body .nds #tieu-chi-hoat-dong .tc-card, html body .nds #tieu-chi-hoat-dong .tc-pic img { transition:none; } html body .nds #tieu-chi-hoat-dong .tc-card:hover { transform:none; } html body .nds #tieu-chi-hoat-dong .tc-card:hover .tc-pic img { transform:none; } }
+</style>
+<style id="ban-sao-svc-trai">
+html body .nds #dich-vu-bao-ve .svc-body { text-align:left; }
+html body .nds #dich-vu-bao-ve .svc-desc { align-self:stretch; text-align:left; }
+</style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
 
@@ -1660,37 +1681,12 @@ html body .nds #dich-vu-bao-ve .svc-card img[src*="that-bao-ve-ngay-tet."] { obj
 <h2 id="h2-tieu-chi">Tiêu chí hoạt động</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Công ty Bảo vệ Ngày &amp; Đêm hoạt động dựa trên 4 tiêu chí chặt chẽ được thống nhất cho toàn hệ thống Bảo vệ Ngày và Đêm, mang đến dịch vụ bảo vệ chuyên nghiệp, đảm bảo an ninh và cam kết an toàn tuyệt đối cho khách hàng:</p></div>
-<div class="why-grid">
-<div class="why-media">
-<figure data-vs-slot="1">
-<img src="wp-content/uploads/2023/12/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ trao đổi với công nhân để khảo sát thực tế khu vực mục tiêu"></figure>
-<figure data-vs-slot="2" hidden>
-<img src="wp-content/uploads/2023/12/bao-ve-tai-cong-chinh-co-quan.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ trực tại phòng giám sát camera"></figure>
-<figure data-vs-slot="3" hidden>
-<img src="wp-content/uploads/2023/12/bao-ve-ngay-va-dem-cung-cap-phuong-an-bao-ve-toi-uu-cho-co-quan1.webp" width="750" height="500" loading="lazy" decoding="async" alt="Đội nhân viên bảo vệ mặc đồng phục chỉnh tề đứng trước tòa nhà"></figure>
-<figure data-vs-slot="4" hidden>
-<img src="wp-content/uploads/2023/12/su-can-thiet-cua-phuong-an-bao-ve-co-quan.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đứng gác tại sảnh kính của tòa nhà"></figure></div>
-<ul class="acc">
-<li class="acc-item is-open" data-vs-slot="1">
-<p class="acc-q" id="tchd-1">
-<button class="acc-btn" type="button" id="tchdb-1" aria-expanded="true" aria-controls="tchdp-1">1. Xây dựng phương án bảo vệ khoa học, tối ưu</button></p>
-<div class="acc-panel" id="tchdp-1" role="region" aria-labelledby="tchdb-1">
-<p>Chúng tôi nghiên cứu kỹ lưỡng đặc điểm của từng mục tiêu, từ đó xây dựng phương án bảo vệ an ninh chặt chẽ, tối ưu hóa nguồn lực và liên tục điều chỉnh để đảm bảo hiệu quả bảo vệ cao nhất.</p></div></li>
-<li class="acc-item" data-vs-slot="2">
-<p class="acc-q" id="tchd-2">
-<button class="acc-btn" type="button" id="tchdb-2" aria-expanded="false" aria-controls="tchdp-2">2. Làm việc 24/7, kể cả ngày lễ, không phụ phí</button></p>
-<div class="acc-panel" id="tchdp-2" role="region" aria-labelledby="tchdb-2" hidden>
-<p>Hệ thống bảo vệ hoạt động liên tục ngày và đêm, sẵn sàng ứng phó mọi tình huống khẩn cấp, giúp khách hàng an tâm tuyệt đối mà không phát sinh thêm chi phí trong các ngày lễ, tết.</p></div></li>
-<li class="acc-item" data-vs-slot="3">
-<p class="acc-q" id="tchd-3">
-<button class="acc-btn" type="button" id="tchdb-3" aria-expanded="false" aria-controls="tchdp-3">3. Trang bị đồng phục, công cụ hỗ trợ đúng quy định</button></p>
-<div class="acc-panel" id="tchdp-3" role="region" aria-labelledby="tchdb-3" hidden>
-<p>Nhân viên bảo vệ được trang bị đồng phục chuyên nghiệp và công cụ hỗ trợ theo đúng quy định của Bộ Công an, đảm bảo hiệu quả trong quá trình làm việc.</p></div></li>
-<li class="acc-item" data-vs-slot="4">
-<p class="acc-q" id="tchd-4">
-<button class="acc-btn" type="button" id="tchdb-4" aria-expanded="false" aria-controls="tchdp-4">4. Cam kết bồi thường 100% thiệt hại do lỗi nhân viên</button></p>
-<div class="acc-panel" id="tchdp-4" role="region" aria-labelledby="tchdb-4" hidden>
-<p>Công ty chịu trách nhiệm bồi thường đầy đủ các thiệt hại do nhân viên gây ra, hợp tác với bảo hiểm và thực hiện quy trình giải quyết bồi thường nhanh chóng, minh bạch.</p></div></li></ul></div></div></section>
+<ol class="tc-grid">
+<li class="tc-card"><figure class="tc-pic"><img src="wp-content/uploads/2023/12/danh-gia-tinh-hinh-thuc-te-cua-muc-tieu-bao-ve-3.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ trao đổi với công nhân để khảo sát thực tế khu vực mục tiêu"></figure><div class="tc-body"><span class="tc-n" aria-hidden="true">01</span><h3 class="tc-t">Xây dựng phương án bảo vệ khoa học, tối ưu</h3><p>Chúng tôi nghiên cứu kỹ lưỡng đặc điểm của từng mục tiêu, từ đó xây dựng phương án bảo vệ an ninh chặt chẽ, tối ưu hóa nguồn lực và liên tục điều chỉnh để đảm bảo hiệu quả bảo vệ cao nhất.</p></div></li>
+<li class="tc-card"><figure class="tc-pic"><img src="wp-content/uploads/2023/12/bao-ve-tai-cong-chinh-co-quan.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ trực tại phòng giám sát camera"></figure><div class="tc-body"><span class="tc-n" aria-hidden="true">02</span><h3 class="tc-t">Làm việc 24/7, kể cả ngày lễ, không phụ phí</h3><p>Hệ thống bảo vệ hoạt động liên tục ngày và đêm, sẵn sàng ứng phó mọi tình huống khẩn cấp, giúp khách hàng an tâm tuyệt đối mà không phát sinh thêm chi phí trong các ngày lễ, tết.</p></div></li>
+<li class="tc-card"><figure class="tc-pic"><img src="wp-content/uploads/2023/12/bao-ve-ngay-va-dem-cung-cap-phuong-an-bao-ve-toi-uu-cho-co-quan1.webp" width="750" height="500" loading="lazy" decoding="async" alt="Đội nhân viên bảo vệ mặc đồng phục chỉnh tề đứng trước tòa nhà"></figure><div class="tc-body"><span class="tc-n" aria-hidden="true">03</span><h3 class="tc-t">Trang bị đồng phục, công cụ hỗ trợ đúng quy định</h3><p>Nhân viên bảo vệ được trang bị đồng phục chuyên nghiệp và công cụ hỗ trợ theo đúng quy định của Bộ Công an, đảm bảo hiệu quả trong quá trình làm việc.</p></div></li>
+<li class="tc-card"><figure class="tc-pic"><img src="wp-content/uploads/2023/12/su-can-thiet-cua-phuong-an-bao-ve-co-quan.webp" width="750" height="500" loading="lazy" decoding="async" alt="Nhân viên bảo vệ đứng gác tại sảnh kính của tòa nhà"></figure><div class="tc-body"><span class="tc-n" aria-hidden="true">04</span><h3 class="tc-t">Cam kết bồi thường 100% thiệt hại do lỗi nhân viên</h3><p>Công ty chịu trách nhiệm bồi thường đầy đủ các thiệt hại do nhân viên gây ra, hợp tác với bảo hiểm và thực hiện quy trình giải quyết bồi thường nhanh chóng, minh bạch.</p></div></li>
+</ol></div></section>
 <section id="cam-ket-chat-luong" class="qc" aria-labelledby="h2-cam-ket">
 <div class="wrap">
 <div class="sec-head">
