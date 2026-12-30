@@ -1190,6 +1190,40 @@ html body .nds #gia-tri-cot-loi h3, html body .nds #ban-sac-van-hoa h3 { color:v
 html body .nds #ban-sac-van-hoa .core-card { align-items:start; }
 html body .nds #ban-sac-van-hoa .core-card h3 { align-self:center; }
 </style>
+<style id="ban-sao-bsvh-list">
+html body .nds #ban-sac-van-hoa ol.bs-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; margin:8px 0 0; padding:0; list-style:none; }
+html body .nds #ban-sac-van-hoa .bs-item { margin:0; padding:24px 0; border-top:1px solid var(--brand-border); }
+html body .nds #ban-sac-van-hoa .bs-item:nth-child(-n+2) { border-top:0; padding-top:8px; }
+html body .nds #ban-sac-van-hoa .bs-d summary { display:grid; grid-template-columns:64px minmax(0,1fr) auto; align-items:start; list-style:none; cursor:default; }
+html body .nds #ban-sac-van-hoa .bs-d summary::-webkit-details-marker { display:none; }
+html body .nds #ban-sac-van-hoa .bs-n { font:800 44px/1 var(--brand-heading, inherit); letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--brand-accent); }
+html body .nds #ban-sac-van-hoa h3.bs-t { margin:4px 0 0 !important; font-size:20px !important; line-height:1.35 !important; font-weight:700; text-wrap:balance; color:var(--brand-text) !important; }
+html body .nds #ban-sac-van-hoa .bs-chev { display:none; }
+html body .nds #ban-sac-van-hoa .bs-body { padding:10px 0 0 64px; }
+html body .nds #ban-sac-van-hoa .bs-body p, html body .nds #ban-sac-van-hoa .bs-body li { margin:0; font-size:15px !important; line-height:1.65 !important; color:var(--brand-text); }
+html body .nds #ban-sac-van-hoa .bs-body ul { margin:0; padding:0; list-style:none; }
+html body .nds #ban-sac-van-hoa .bs-body li { position:relative; padding-left:18px; }
+html body .nds #ban-sac-van-hoa .bs-body li + li { margin-top:8px; }
+html body .nds #ban-sac-van-hoa .bs-body li::before { content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--brand-accent); }
+html body .nds #ban-sac-van-hoa .bs-body strong { font-weight:700; color:var(--brand-accent-hover); }
+@media (max-width:767px) {
+  html body .nds #ban-sac-van-hoa ol.bs-list { grid-template-columns:1fr; margin-top:4px; }
+  html body .nds #ban-sac-van-hoa .bs-item, html body .nds #ban-sac-van-hoa .bs-item:nth-child(-n+2) { padding:0; border-top:1px solid var(--brand-border); }
+  html body .nds #ban-sac-van-hoa .bs-item:first-child { border-top:0; }
+  html body .nds #ban-sac-van-hoa .bs-d summary { grid-template-columns:44px minmax(0,1fr) 32px; align-items:center; gap:0 4px; min-height:56px; padding:12px 0; cursor:pointer; }
+  html body .nds #ban-sac-van-hoa .bs-d summary:focus-visible { outline:3px solid var(--brand-accent); outline-offset:2px; border-radius:6px; }
+  html body .nds #ban-sac-van-hoa .bs-n { font-size:28px; }
+  html body .nds #ban-sac-van-hoa h3.bs-t { margin:0 !important; font-size:17px !important; }
+  html body .nds #ban-sac-van-hoa .bs-chev { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--brand-bg); color:var(--brand-text); transition:transform .25s ease; }
+  html body .nds #ban-sac-van-hoa .bs-chev svg { width:18px; height:18px; }
+  html body .nds #ban-sac-van-hoa .bs-d[open] .bs-chev { transform:rotate(180deg); }
+  html body .nds #ban-sac-van-hoa .bs-body { padding:0 0 16px 48px; }
+  html body .nds #ban-sac-van-hoa .bs-d[open] > .bs-body { animation:bsMo .3s ease-out; }
+}
+@media (max-width:479px) { html body .nds #ban-sac-van-hoa .bs-body { padding-left:0; } }
+@keyframes bsMo { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) { html body .nds #ban-sac-van-hoa .bs-chev { transition:none; } html body .nds #ban-sac-van-hoa .bs-d[open] > .bs-body { animation:none; } }
+</style>
 </head>
 <body class="wp-singular page-template page-template-page-templates page-template-nds-about page-template-page-templatesnds-about-php page page-id-2828 wp-custom-logo wp-theme-hello-elementor wp-child-theme-hello-elementor-child elementor-default elementor-kit-771 has-ftoc">
 
@@ -1422,32 +1456,14 @@ html body .nds #ban-sac-van-hoa .core-card h3 { align-self:center; }
 <h2 id="h2-ban-sac-van-hoa">Bản sắc văn hóa</h2>
 <div class="accent-line" aria-hidden="true"></div>
 <p>Bản sắc văn hóa của Bảo vệ Ngày &amp; Đêm gồm 6 nguyên tắc hành động, áp dụng cho toàn bộ cán bộ nhân viên, từ ban lãnh đạo đến nhân viên bảo vệ tại mục tiêu:</p></div>
-<div class="sl sl--core" data-sl>
-<div class="sl-stage">
-<ul class="sl-track core-grid" tabindex="0" aria-label="6 nguyên tắc văn hóa — vuốt ngang để xem thêm">
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-<h3>Luôn hành động để khách hàng yên tâm</h3>
-<p>Bảo vệ Ngày &amp; Đêm kiểm soát chất lượng dịch vụ đồng đều ở mọi khu vực hoạt động trong nước, giữ tác phong chuyên nghiệp mỗi giờ, mỗi ngày trong suốt quá trình sản xuất kinh doanh của khách hàng. Công ty dùng giải pháp chuyên môn để giảm chi phí, nâng chất lượng dịch vụ và khắc phục ngay mọi sự cố, kể cả sự cố nhỏ nhất, vào bất kỳ thời điểm nào trong ca trực.</p></li>
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-<h3>Hình ảnh phải mạnh mẽ, nghiệp vụ phải tinh thông</h3>
-<p>Nhân viên bảo vệ Ngày &amp; Đêm có thể hình, sức khỏe đạt chuẩn, diện mạo mạnh mẽ và tác phong chuyên nghiệp. Về nghiệp vụ, nhân viên được đào tạo bài bản cả lý thuyết lẫn thực hành tại công ty, đơn vị được Bộ Công an cấp phép đào tạo và cấp chứng chỉ nghiệp vụ bảo vệ.</p></li>
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
-<h3>Luôn sáng tạo, đổi mới để kiểm soát chất lượng dịch vụ</h3>
-<p>Bảo vệ Ngày &amp; Đêm kiểm soát thường xuyên, liên tục mọi quy trình quản lý nghiệp vụ và không ngừng đổi mới cách làm. Công ty áp dụng giải pháp công nghệ mới để nâng chất lượng dịch vụ một cách bền vững, tạo thêm giá trị cho khách hàng và cho chính doanh nghiệp.</p></li>
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
-<h3>Lấy con người làm trung tâm, đảm bảo quyền lợi xứng đáng</h3>
-<p>Người lao động là yếu tố cốt lõi tại Bảo vệ Ngày &amp; Đêm. Thu nhập là động lực, tinh thần đoàn kết, thương yêu là nền tảng cho môi trường làm việc minh bạch, thân thiện, và chế độ đãi ngộ, phúc lợi, đời sống vật chất của nhân viên tăng dần theo thời gian. Tập thể cán bộ nhân viên làm việc tận tâm, đam mê, không ngại khó khăn, lấy hiệu quả làm động lực và sự phát triển của công ty làm mục tiêu.</p></li>
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg></span>
-<h3>Đội ngũ lãnh đạo phải là điển hình, dẫn dắt bằng hành động vì sứ mệnh chung</h3>
-<p>Ban lãnh đạo Bảo vệ Ngày &amp; Đêm có trình độ, kỹ năng chuyên môn phù hợp và làm gương mọi lúc, mọi nơi. Lãnh đạo đi đầu trong đổi mới, dẫn dắt bằng tư duy khác biệt để đạt hiệu quả điều hành cao nhất.</p></li>
-<li class="core-card sl-item"><span class="core-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7"/></svg></span>
-<h3>Phát triển toàn diện, bền vững</h3>
-<p>Bảo vệ Ngày &amp; Đêm phát triển theo 3 nguyên tắc: lấy lợi ích dài hạn làm định hướng, lấy lợi ích của đối tác làm nền tảng đồng hành, và lấy thu nhập của người lao động làm mục tiêu trọng yếu.</p></li>
-</ul></div>
-<div class="rel-nav">
-<button class="sl-prev" type="button" aria-label="Xem thẻ trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<button class="sl-next" type="button" aria-label="Xem thẻ tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-<div class="rel-bar" aria-hidden="true"><span class="rel-bar-fill"></span></div></div></div></div></section>
+<ol class="bs-list">
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">01</span><h3 class="bs-t">Luôn hành động để khách hàng yên tâm</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Kiểm soát chất lượng đồng đều, nhất quán trên tất cả các khu vực trong nước, thể hiện sự chuyên nghiệp mỗi giờ, mỗi ngày và xuyên suốt quá trình hoạt động sản xuất kinh doanh của khách hàng. Đảm bảo quyền lợi tốt nhất cho khách hàng bằng các giải pháp chuyên môn để tối thiểu hóa chi phí, tối đa hóa chất lượng dịch vụ. Cam kết và khắc phục ngay lập tức mọi sự cố dù nhỏ nhất vào bất cứ thời gian nào trong quá trình tác nghiệp.</p></div></details></li>
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">02</span><h3 class="bs-t">Hình ảnh phải mạnh mẽ, nghiệp vụ phải tinh thông</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><ul><li><strong>Hình ảnh phải mạnh mẽ:</strong> Nhân viên có thể hình, sức khỏe đạt chuẩn, diện mạo mạnh mẽ, hiện đại, tác phong chuyên nghiệp.</li><li><strong>Nghiệp vụ phải tinh thông:</strong> Nhân viên được đào tạo bài bản cả lý thuyết lẫn thực hành tại công ty, đơn vị được Bộ Công an cấp phép đào tạo và cấp chứng chỉ nghiệp vụ bảo vệ.</li></ul></div></details></li>
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">03</span><h3 class="bs-t">Luôn sáng tạo, đổi mới để kiểm soát chất lượng dịch vụ</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><ul><li>Thường xuyên, liên tục kiểm soát mọi quy trình quản lý nghiệp vụ.</li><li>Luôn sáng tạo và không ngừng đổi mới.</li><li>Áp dụng các giải pháp công nghệ tiên tiến để nâng cao chất lượng dịch vụ một cách bền vững và gia tăng giá trị cho khách hàng cũng như cho chính Bảo vệ Ngày &amp; Đêm.</li></ul></div></details></li>
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">04</span><h3 class="bs-t">Lấy con người làm trung tâm, đảm bảo quyền lợi xứng đáng</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Lấy con người làm trọng tâm, thu nhập của người lao động là động lực, đoàn kết thương yêu làm nền tảng để có môi trường làm việc minh bạch, thân thiện, chế độ đãi ngộ, phúc lợi và đời sống vật chất luôn phải tăng theo thời gian. Tập thể cán bộ nhân viên Bảo vệ Ngày &amp; Đêm không nề hà khó khăn, làm việc với sự tận tâm, đam mê và trách nhiệm cao nhất, lấy hiệu quả làm động lực, lấy sự phát triển của doanh nghiệp làm mục tiêu phấn đấu.</p></div></details></li>
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">05</span><h3 class="bs-t">Đội ngũ lãnh đạo phải là điển hình, dẫn dắt bằng hành động vì sứ mệnh chung</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Tập thể lãnh đạo công ty có trình độ, kỹ năng chuyên môn phù hợp là đội ngũ gương mẫu mọi lúc, mọi nơi, đi đầu trong đổi mới sáng tạo với tư duy dẫn dắt khác biệt để đạt được hiệu quả điều hành cao nhất.</p></div></details></li>
+<li class="bs-item"><details class="bs-d" open><summary><span class="bs-n" aria-hidden="true">06</span><h3 class="bs-t">Phát triển toàn diện, bền vững</h3><span class="bs-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="bs-body"><p>Lấy lợi ích dài hạn là định hướng. Lấy lợi ích của đối tác làm nền tảng đồng hành. Lấy thu nhập của người lao động là mục tiêu trọng yếu để hướng đến sự phát triển toàn diện, bền vững.</p></div></details></li>
+</ol></div></section>
 <section id="dich-vu-bao-ve" class="svc" aria-labelledby="h2-dich-vu">
 <div class="wrap">
 <div class="sec-head">
@@ -2483,6 +2499,18 @@ document.addEventListener('click', function (e) {
     if (t !== cur) { t.classList.remove('is-open'); t.classList.add('is-dismissed'); }
   });
 });
+</script>
+<script id="ban-sao-bsvh-list">
+(function () {
+  var ds = document.querySelectorAll('#ban-sac-van-hoa .bs-d'); if (!ds.length) return;
+  var mq = window.matchMedia('(max-width:767px)');
+  function apDung() { Array.prototype.forEach.call(ds, function (d, i) { d.open = !mq.matches || i === 0; }); }
+  Array.prototype.forEach.call(ds, function (d) {
+    d.querySelector('summary').addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); });
+  });
+  apDung();
+  if (mq.addEventListener) mq.addEventListener('change', apDung);
+})();
 </script>
 </body>
 </html>
