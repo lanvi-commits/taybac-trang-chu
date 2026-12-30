@@ -1240,6 +1240,11 @@ html body .nds section#y-kien-khach-hang { background:var(--brand-bg-band) !impo
 html body .nds section#bao-chi { background:var(--brand-bg) !important; }
 html body .nds section#dang-ky { background:var(--brand-bg-band) !important; }
 html body .nds #triet-ly-kinh-doanh .tl-pillar { background:var(--brand-bg) !important; }
+html body .nds #chi-nhanh-tay-bac .cn-tbl { border-collapse:separate; border-spacing:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:var(--brand-radius-lg); }
+html body .nds #chi-nhanh-tay-bac .cn-tbl th { padding:12px 16px 12px 18px; }
+html body .nds #chi-nhanh-tay-bac .cn-tbl td { padding:12px 18px 12px 0; }
+html body .nds #chi-nhanh-tay-bac .cn-tbl tr:last-child th, html body .nds #chi-nhanh-tay-bac .cn-tbl tr:last-child td { border-bottom:0; }
+@media (max-width:767px) { html body .nds #chi-nhanh-tay-bac .cn-tbl { table-layout:fixed; } html body .nds #chi-nhanh-tay-bac .cn-tbl th { width:36%; padding:11px 10px 11px 14px; } html body .nds #chi-nhanh-tay-bac .cn-tbl td { padding:11px 14px 11px 0; overflow-wrap:break-word; } }
 </style>
 <style id="ban-sao-svc-btn">
 html body .nds #dich-vu-bao-ve h3.svc-title { align-self:stretch; text-align:left; font-weight:800 !important; text-transform:uppercase; font-size:18px !important; }
@@ -1256,9 +1261,9 @@ html body .nds #dich-vu-bao-ve .svc-btns a.svc-btn:focus-visible { outline:3px s
 html body .nds section#dang-ky { scroll-margin-top:calc(-1 * var(--nds-toc-h, 56px)); }
 </style>
 <style id="ban-sao-tl-panel">
-html body .nds #triet-ly-kinh-doanh .tl-quote { margin:0; background:var(--brand-bg); border:1px solid var(--brand-border); border-bottom:0; border-radius:var(--brand-radius-lg) var(--brand-radius-lg) 0 0; box-shadow:none; }
+html body .nds #triet-ly-kinh-doanh .tl-quote { margin:0; background:linear-gradient(var(--brand-accent-soft),var(--brand-accent-soft)),var(--brand-bg); border:1px solid var(--brand-border); border-bottom:0; border-radius:var(--brand-radius-lg) var(--brand-radius-lg) 0 0; box-shadow:none; }
 html body .nds #triet-ly-kinh-doanh .tl-quote span { color:var(--brand-accent-hover); }
-html body .nds #triet-ly-kinh-doanh .tl-quote svg { color:var(--brand-accent); opacity:.08; }
+html body .nds #triet-ly-kinh-doanh .tl-quote svg { display:none; }
 html body .nds #triet-ly-kinh-doanh .tl-pillars { gap:0; overflow:hidden; background:var(--brand-bg); border:1px solid var(--brand-border); border-radius:0 0 var(--brand-radius-lg) var(--brand-radius-lg); }
 html body .nds #triet-ly-kinh-doanh .tl-pillar { border:0; border-radius:0; box-shadow:-1px -1px 0 var(--brand-border); transition:background-color .2s ease-out; }
 html body .nds #triet-ly-kinh-doanh .tl-pillar:hover { transform:none; box-shadow:-1px -1px 0 var(--brand-border); background:var(--brand-accent-soft) !important; }
@@ -1443,7 +1448,7 @@ html body .nds #tam-nhin-su-menh .vm-wm { color:var(--brand-accent) !important; 
 <div class="cn-info">
 <h3 class="cn-h3">Thông tin chi nhánh</h3>
 <table class="cn-tbl"><tbody>
-<tr><th scope="row">Tên đơn vị</th><td>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr><tr><th scope="row">Tổng công ty</th><td>Tổng Công ty Cổ phần Thương mại Dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr><tr><th scope="row">Trụ sở</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr><tr><th scope="row">Giám đốc chi nhánh</th><td>Mr. Nghĩa</td></tr><tr><th scope="row">Hotline</th><td><a href="tel:0931638768">0931 638 768</a></td></tr><tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@nightdaysecurity.com</a></td></tr><tr><th scope="row">Mã số thuế</th><td>0303023616-031</td></tr>
+<tr><th scope="row">Tên đơn vị</th><td>Chi nhánh công ty Cổ phần thương mại dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr><tr><th scope="row">Tổng công ty</th><td>Tổng Công ty Cổ phần Thương mại Dịch vụ Bảo vệ Ngày &amp; Đêm</td></tr><tr><th scope="row">Trụ sở</th><td>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn, TP. Hồ Chí Minh</td></tr><tr><th scope="row">Giám đốc chi nhánh</th><td>Mr. Nghĩa</td></tr><tr><th scope="row">Hotline</th><td><a href="tel:0931638768">0931 638 768</a></td></tr><tr><th scope="row">Email</th><td><a href="mailto:nghia.nguyen@nightdaysecurity.com">nghia.nguyen@<wbr>nightdaysecurity.com</a></td></tr><tr><th scope="row">Mã số thuế</th><td>0303023616-031</td></tr>
 </tbody></table>
 <div class="cn-cta">
 <button type="button" class="cn-btn cn-btn--call ob" onclick="location.href='tel:0931638768'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/></svg><span>Gọi 0931 638 768</span></button>
